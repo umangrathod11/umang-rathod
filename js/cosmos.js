@@ -93,7 +93,7 @@ class CosmosEngine {
         try {
             // Scene & Camera
             this.scene = new THREE.Scene();
-            this.scene.fog = new THREE.FogExp2(0x060714, 0.0035);
+            this.scene.fog = new THREE.FogExp2(0x000000, 0.003);
 
             this.camera = new THREE.PerspectiveCamera(
                 60,

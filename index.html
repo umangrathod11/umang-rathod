@@ -44,278 +44,309 @@
     <div id="cosmos-canvas-container"></div>
     <div class="ambient-glow-mesh"></div>
 
-    <!-- FUTURISTIC SCI-FI HUD NAVIGATION -->
-    <header class="hud-nav" id="hud-nav">
-        <a href="#hero" class="hud-brand">
-            <div class="brand-icon">UR</div>
-            <div class="brand-info">
-                <span class="brand-name">UMANG RATHOD</span>
-                <span class="brand-tag">// COSMOS DEV</span>
-            </div>
-        </a>
+    <!-- Mobile Floating Sidebar Toggler -->
+    <button type="button" class="mobile-sidebar-toggle" id="mobile-sidebar-toggle" aria-label="Toggle navigation sidebar">
+        <i class="fa fa-bars"></i>
+    </button>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-        <!-- Desktop Navigation Menu -->
-        <ul class="hud-menu" id="hud-menu">
-            <li><a href="#hero" class="hud-link active"><i class="fa fa-compass"></i> Orbit</a></li>
-            <li><a href="#about" class="hud-link"><i class="fa fa-user-astronaut"></i> Dossier</a></li>
-            <li><a href="#skills" class="hud-link"><i class="fa fa-atom"></i> Tech</a></li>
-            <li><a href="#services" class="hud-link"><i class="fa fa-cubes"></i> Services</a></li>
-            <li><a href="#portfolio" class="hud-link"><i class="fa fa-layer-group"></i> Missions</a></li>
-            <li><a href="#explorer" class="hud-link"><i class="fa fa-globe"></i> Planets</a></li>
-            <li><a href="#blog" class="hud-link"><i class="fa fa-satellite"></i> Insights</a></li>
-            <li><a href="#contact" class="hud-link"><i class="fa fa-paper-plane"></i> Transmit</a></li>
-        </ul>
+    <!-- MAIN APP LAYOUT (SIDEBAR + CONTENT) -->
+    <div class="cosmos-app-layout">
 
-        <!-- HUD Controls & Toggles -->
-        <div class="hud-controls">
-            <!-- System Status -->
-            <div class="hud-status-badge">
-                <span class="pulse-dot"></span>
-                <span>OPEN TO WORK</span>
-            </div>
-
-            <!-- Hyperdrive Warp Speed Button -->
-            <button type="button" class="hud-btn" id="warp-toggle-btn" title="Toggle Hyperspace Warp Speed">
-                <i class="fa fa-rocket"></i> <span>Hyperdrive</span>
-            </button>
-
-            <!-- Procedural Audio Synth Toggle -->
-            <button type="button" class="hud-btn hud-btn-icon" id="audio-toggle-btn" title="Toggle Space Audio Drone">
-                <i class="fa fa-volume-mute"></i>
-            </button>
-
-            <!-- Theme Color Selector -->
-            <div class="theme-dropdown">
-                <button type="button" class="hud-btn hud-btn-icon" id="theme-toggle-btn" title="Cosmic Nebula Colors">
-                    <i class="fa fa-palette"></i>
-                </button>
-                <div class="theme-palette-menu" id="theme-palette-menu">
-                    <button type="button" class="theme-option" data-set-theme="violet">
-                        <span class="theme-dot" style="background:#8b5cf6; color:#8b5cf6;"></span> Cosmic Violet
-                    </button>
-                    <button type="button" class="theme-option" data-set-theme="cyan">
-                        <span class="theme-dot" style="background:#06b6d4; color:#06b6d4;"></span> Cyber Cyan
-                    </button>
-                    <button type="button" class="theme-option" data-set-theme="gold">
-                        <span class="theme-dot" style="background:#f59e0b; color:#f59e0b;"></span> Solar Gold
-                    </button>
-                    <button type="button" class="theme-option" data-set-theme="emerald">
-                        <span class="theme-dot" style="background:#10b981; color:#10b981;"></span> Emerald Pulsar
-                    </button>
-                    <button type="button" class="theme-option" data-set-theme="crimson">
-                        <span class="theme-dot" style="background:#f43f5e; color:#f43f5e;"></span> Supernova Red
-                    </button>
+        <!-- =============================================================
+             FUTURISTIC SIDEBAR NAVIGATION
+             ============================================================= -->
+        <aside class="cosmic-sidebar" id="cosmic-sidebar">
+            
+            <!-- Sidebar Profile Header -->
+            <div class="sidebar-profile">
+                <div class="sidebar-avatar-wrap">
+                    <img src="images/umang.jpeg" alt="Umang Rathod">
+                </div>
+                <h2 class="sidebar-name">UMANG RATHOD</h2>
+                <span class="sidebar-tagline">Web Developer // Cosmos</span>
+                <div class="sidebar-status-pill">
+                    <span class="pulse-dot"></span>
+                    <span>OPEN TO WORK</span>
                 </div>
             </div>
 
-            <!-- Mobile Hamburger Toggle -->
-            <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
-                <i class="fa fa-bars"></i>
-            </button>
-        </div>
-    </header>
+            <!-- Navigation Links -->
+            <ul class="sidebar-menu" id="sidebar-menu">
+                <li><a href="#hero" class="sidebar-link active"><i class="fa fa-compass"></i> Orbit Deck</a></li>
+                <li><a href="#about" class="sidebar-link"><i class="fa fa-user-astronaut"></i> Mission Dossier</a></li>
+                <li><a href="#skills" class="sidebar-link"><i class="fa fa-atom"></i> Tech Constellation</a></li>
+                <li><a href="#services" class="sidebar-link"><i class="fa fa-cubes"></i> Stellar Services</a></li>
+                <li><a href="#portfolio" class="sidebar-link"><i class="fa fa-layer-group"></i> Galactic Missions</a></li>
+                <li><a href="#explorer" class="sidebar-link"><i class="fa fa-globe"></i> Planet Discovery</a></li>
+                <li><a href="#testimonials" class="sidebar-link"><i class="fa fa-star"></i> Endorsements</a></li>
+                <li><a href="#blog" class="sidebar-link"><i class="fa fa-satellite"></i> Transmissions</a></li>
+                <li><a href="#contact" class="sidebar-link"><i class="fa fa-paper-plane"></i> Transmission Base</a></li>
+            </ul>
 
-    <!-- MAIN COSMOS CONTAINER -->
-    <main class="cosmos-app">
-
-        <!-- =================================================================
-             HERO COMMAND DECK SECTION
-             ================================================================= -->
-        <section class="hero-section" id="hero">
-            <div class="container">
-                <div class="hero-grid">
-                    
-                    <!-- Left: Hero Text & Information -->
-                    <div class="hero-content">
-                        <div class="hero-meta-badge">
-                            <span class="pulse-dot"></span>
-                            <span>DEPLOYED ON EARTH // SURAT, GUJARAT, IN</span>
-                        </div>
-
-                        <h1 class="hero-title">
-                            HI, I'M <span class="gradient-text">UMANG RATHOD</span>
-                        </h1>
-
-                        <div class="hero-typing-wrap">
-                            <span class="typing-prefix">>_</span>
-                            <span class="typed-target" id="typing-text">Full Stack Web Developer</span>
-                            <span class="cursor-blink">|</span>
-                        </div>
-
-                        <p class="hero-bio">
-                            Passionate Full-Stack Engineer & Creative Web Architect crafting ultra-fast web applications, modern React ecosystems, custom Shopify e-commerce solutions, and high-converting interactive digital experiences.
-                        </p>
-
-                        <!-- Action Buttons -->
-                        <div class="hero-cta-group">
-                            <a href="#portfolio" class="btn-cosmic-primary">
-                                <i class="fa fa-meteor"></i> Explore Missions
-                            </a>
-                            <a href="#contact" class="btn-cosmic-glass">
-                                <i class="fa fa-satellite-dish"></i> Initiate Contact
-                            </a>
-                            <a href="umang rathod.pdf" download="Umang_Rathod_CV.pdf" class="btn-cosmic-glass" id="download-cv-btn">
-                                <i class="fa fa-download"></i> Download CV
-                            </a>
-                        </div>
-
-                        <!-- Quick Metric Telemetry -->
-                        <div class="hero-metrics">
-                            <div class="metric-item">
-                                <div class="metric-num" data-target="2" data-suffix="+">2<span>+</span></div>
-                                <span class="metric-label">Years Pro Experience</span>
-                            </div>
-                            <div class="metric-item">
-                                <div class="metric-num" data-target="25" data-suffix="+">25<span>+</span></div>
-                                <span class="metric-label">Completed Missions</span>
-                            </div>
-                            <div class="metric-item">
-                                <div class="metric-num" data-target="99" data-suffix=".8%">99<span>.8%</span></div>
-                                <span class="metric-label">Client Satisfaction</span>
-                            </div>
-                        </div>
-
-                        <!-- Universe Dock Telemetry Bar -->
-                        <div class="universe-dock">
-                            <div class="dock-info">
-                                <i class="fa fa-clock dock-icon"></i>
-                                <span class="dock-text" id="live-ist-clock">IST --:--:-- • Surat, IN</span>
-                            </div>
-                            <div class="dock-actions">
-                                <button type="button" class="hud-btn" id="dock-warp-btn">
-                                    <i class="fa fa-bolt"></i> Warp Mode
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: 3D Holographic Avatar Frame -->
-                    <div class="hero-avatar-wrap">
-                        <div class="avatar-orbit-card" id="avatar-card">
-                            <div class="avatar-img-container">
-                                <img src="images/umang.jpeg" alt="Umang Rathod" class="avatar-photo">
-                                <div class="avatar-orbital-ring"></div>
-                                <div class="avatar-orbital-ring-2"></div>
-                            </div>
-                            <div class="avatar-badge-status">
-                                <i class="fa fa-shield-halved" style="color: var(--secondary-light);"></i> Verified Engineer
-                            </div>
-
-                            <!-- Orbiting Tech Badges -->
-                            <div class="orbit-badge badge-react">
-                                <i class="fab fa-react"></i> React.js
-                            </div>
-                            <div class="orbit-badge badge-shopify">
-                                <i class="fab fa-shopify"></i> Shopify
-                            </div>
-                            <div class="orbit-badge badge-js">
-                                <i class="fab fa-js"></i> JavaScript ES6+
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             ABOUT & MISSION DOSSIER SECTION
-             ================================================================= -->
-        <section class="section" id="about">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-user-astronaut"></i> // 01. MISSION DOSSIER</div>
-                    <h2 class="section-title">Architecting <span class="gradient-text">Next-Gen Web Realities</span></h2>
-                    <p class="section-desc">Transforming ideas into resilient, scalable, and visually captivating digital applications.</p>
+            <!-- Sidebar Controls (Warp, Audio, Theme) -->
+            <div class="sidebar-controls">
+                <div class="sidebar-btn-row">
+                    <!-- Warp Speed Button -->
+                    <button type="button" class="sidebar-control-btn" id="warp-toggle-btn" title="Toggle Hyperspace Warp Speed">
+                        <i class="fa fa-rocket"></i> <span>Warp</span>
+                    </button>
+                    <!-- Audio Synth Toggle -->
+                    <button type="button" class="sidebar-control-btn" id="audio-toggle-btn" title="Toggle Space Audio Drone">
+                        <i class="fa fa-volume-mute"></i> <span>Audio</span>
+                    </button>
                 </div>
 
-                <div class="about-grid">
-                    <!-- Left: Biographical Dossier -->
-                    <div class="glass-card">
-                        <h3 class="dossier-heading"><i class="fa fa-id-card"></i> Personal Telemetry</h3>
-                        <p class="dossier-bio-text">
-                            Hello! I am <strong>Umang Rathod</strong>, a dedicated Web Developer based in <strong>Surat, Gujarat, India</strong>. With a formal Bachelor's Degree in Computer Applications (BCA) and 2+ years of professional development experience, I specialize in crafting full-spectrum web solutions — from responsive frontend architectures to robust e-commerce ecosystems and API integrations.
-                        </p>
-
-                        <div class="telemetry-grid">
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Designation</span>
-                                <span class="telemetry-val">Web & Frontend Developer</span>
-                            </div>
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Academic Degree</span>
-                                <span class="telemetry-val">BCA (VNSGU University)</span>
-                            </div>
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Location</span>
-                                <span class="telemetry-val">Surat, Gujarat, India</span>
-                            </div>
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Availability</span>
-                                <span class="telemetry-val" style="color: #34d399;">Available for Freelance & Full-time</span>
-                            </div>
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Contact Phone</span>
-                                <span class="telemetry-val">+91 63536 26531</span>
-                            </div>
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Languages</span>
-                                <span class="telemetry-val">English, Hindi, Gujarati</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Engineering Principles & Core Strengths -->
-                    <div class="glass-card">
-                        <h3 class="dossier-heading"><i class="fa fa-microchip"></i> Core Engineering Pillars</h3>
-                        <p class="dossier-bio-text">
-                            Every digital product I build is governed by high standards in performance, accessibility, fluid motion, and conversion ergonomics.
-                        </p>
-
-                        <div class="philosophy-grid">
-                            <div class="philo-card">
-                                <i class="fa fa-code"></i>
-                                <h5>Clean Architecture</h5>
-                                <p>Modular, reusable code with maintainable component design patterns.</p>
-                            </div>
-                            <div class="philo-card">
-                                <i class="fa fa-gauge-high"></i>
-                                <h5>Lightning Performance</h5>
-                                <p>Optimized Core Web Vitals, asset compression, and instant load speeds.</p>
-                            </div>
-                            <div class="philo-card">
-                                <i class="fa fa-wand-magic-sparkles"></i>
-                                <h5>Modern UI/UX Motion</h5>
-                                <p>Fluid 3D interactions, micro-animations, and glassmorphic depth.</p>
-                            </div>
-                            <div class="philo-card">
-                                <i class="fa fa-chart-line"></i>
-                                <h5>Conversion Focus</h5>
-                                <p>High-converting checkout funnels, SEO rankings, and responsive layout.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Interactive Trajectory Timelines (Experience & Education) -->
-                <div class="timeline-section-wrap">
-                    <div class="timeline-nav-tabs">
-                        <button type="button" class="timeline-tab-btn active" data-tab="experience">
-                            <i class="fa fa-briefcase"></i> Work Experience
+                <!-- Theme Color Selector -->
+                <div class="theme-dropdown">
+                    <button type="button" class="sidebar-control-btn" id="theme-toggle-btn" style="width: 100%;" title="Cosmic Nebula Colors">
+                        <i class="fa fa-palette"></i> <span>Nebula Theme</span>
+                    </button>
+                    <div class="theme-palette-menu" id="theme-palette-menu">
+                        <button type="button" class="theme-option" data-set-theme="violet">
+                            <span class="theme-dot" style="background:#8b5cf6; color:#8b5cf6;"></span> Cosmic Violet
                         </button>
-                        <button type="button" class="timeline-tab-btn" data-tab="education">
-                            <i class="fa fa-graduation-cap"></i> Academic Trajectory
+                        <button type="button" class="theme-option" data-set-theme="cyan">
+                            <span class="theme-dot" style="background:#06b6d4; color:#06b6d4;"></span> Cyber Cyan
+                        </button>
+                        <button type="button" class="theme-option" data-set-theme="gold">
+                            <span class="theme-dot" style="background:#f59e0b; color:#f59e0b;"></span> Solar Gold
+                        </button>
+                        <button type="button" class="theme-option" data-set-theme="emerald">
+                            <span class="theme-dot" style="background:#10b981; color:#10b981;"></span> Emerald Pulsar
+                        </button>
+                        <button type="button" class="theme-option" data-set-theme="crimson">
+                            <span class="theme-dot" style="background:#f43f5e; color:#f43f5e;"></span> Supernova Red
                         </button>
                     </div>
+                </div>
+            </div>
 
-                    <!-- Experience Content -->
-                    <div class="timeline-tab-content active" id="timeline-experience">
-                        <div class="timeline-card">
-                            <div class="timeline-meta">
-                                <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2023 - 2024</span>
-                                <span class="timeline-role-badge">Full Time</span>
+            <!-- Social Links Cluster -->
+            <div class="sidebar-social-links">
+                <a href="https://www.linkedin.com/in/umang-rathod-48a07a26b/" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="LinkedIn Profile">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://x.com/Umangrathod11_" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="Twitter / X Profile">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+                <a href="https://www.instagram.com/umangrathod11_/" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="Instagram Profile">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=100047874570612" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="Facebook Profile">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+
+            <!-- Sidebar Copyright -->
+            <div class="sidebar-copyright">
+                &copy; 2026 Umang Rathod
+            </div>
+        </aside>
+
+        <!-- =============================================================
+             MAIN CONTENT WRAPPER
+             ============================================================= -->
+        <div class="main-content-wrap">
+
+            <!-- =========================================================
+                 HERO COMMAND DECK SECTION
+                 ========================================================= -->
+            <section class="hero-section" id="hero">
+                <div class="container">
+                    <div class="hero-grid">
+                        
+                        <!-- Left: Hero Text & Information -->
+                        <div class="hero-content">
+                            <div class="hero-meta-badge">
+                                <span class="pulse-dot"></span>
+                                <span>DEPLOYED ON EARTH // SURAT, GUJARAT, IN</span>
                             </div>
-                            <div class="timeline-body">
+
+                            <h1 class="hero-title">
+                                HI, I'M <span class="gradient-text">UMANG RATHOD</span>
+                            </h1>
+
+                            <div class="hero-typing-wrap">
+                                <span class="typing-prefix">>_</span>
+                                <span class="typed-target" id="typing-text">Full Stack Web Developer</span>
+                                <span class="cursor-blink">|</span>
+                            </div>
+
+                            <p class="hero-bio">
+                                Passionate Full-Stack Engineer & Creative Web Architect crafting ultra-fast web applications, modern React ecosystems, custom Shopify e-commerce solutions, and high-converting interactive digital experiences.
+                            </p>
+
+                            <!-- Action Buttons -->
+                            <div class="hero-cta-group">
+                                <a href="#portfolio" class="btn-cosmic-primary">
+                                    <i class="fa fa-meteor"></i> Explore Missions
+                                </a>
+                                <a href="#contact" class="btn-cosmic-glass">
+                                    <i class="fa fa-satellite-dish"></i> Initiate Contact
+                                </a>
+                                <a href="umang rathod.pdf" download="Umang_Rathod_CV.pdf" class="btn-cosmic-glass" id="download-cv-btn">
+                                    <i class="fa fa-download"></i> Download CV
+                                </a>
+                            </div>
+
+                            <!-- Quick Metric Telemetry -->
+                            <div class="hero-metrics">
+                                <div class="metric-item">
+                                    <div class="metric-num" data-target="2" data-suffix="+">2<span>+</span></div>
+                                    <span class="metric-label">Years Pro Experience</span>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-num" data-target="25" data-suffix="+">25<span>+</span></div>
+                                    <span class="metric-label">Completed Missions</span>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-num" data-target="99" data-suffix=".8%">99<span>.8%</span></div>
+                                    <span class="metric-label">Client Satisfaction</span>
+                                </div>
+                            </div>
+
+                            <!-- Universe Dock Telemetry Bar -->
+                            <div class="universe-dock">
+                                <div class="dock-info">
+                                    <i class="fa fa-clock dock-icon"></i>
+                                    <span class="dock-text" id="live-ist-clock">IST --:--:-- • Surat, IN</span>
+                                </div>
+                                <div class="dock-actions">
+                                    <button type="button" class="sidebar-control-btn" id="dock-warp-btn">
+                                        <i class="fa fa-bolt"></i> Warp Mode
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: 3D Holographic Avatar Frame -->
+                        <div class="hero-avatar-wrap">
+                            <div class="avatar-orbit-card" id="avatar-card">
+                                <div class="avatar-img-container">
+                                    <img src="images/umang.jpeg" alt="Umang Rathod" class="avatar-photo">
+                                    <div class="avatar-orbital-ring"></div>
+                                    <div class="avatar-orbital-ring-2"></div>
+                                </div>
+                                <div class="avatar-badge-status">
+                                    <i class="fa fa-shield-halved" style="color: var(--secondary-light);"></i> Verified Engineer
+                                </div>
+
+                                <!-- Orbiting Tech Badges -->
+                                <div class="orbit-badge badge-react">
+                                    <i class="fab fa-react"></i> React.js
+                                </div>
+                                <div class="orbit-badge badge-shopify">
+                                    <i class="fab fa-shopify"></i> Shopify
+                                </div>
+                                <div class="orbit-badge badge-js">
+                                    <i class="fab fa-js"></i> JavaScript ES6+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 ABOUT & MISSION DOSSIER SECTION
+                 ========================================================= -->
+            <section class="section" id="about">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-badge"><i class="fa fa-user-astronaut"></i> // 01. MISSION DOSSIER</div>
+                        <h2 class="section-title">Architecting <span class="gradient-text">Next-Gen Web Realities</span></h2>
+                        <p class="section-desc">Transforming ideas into resilient, scalable, and visually captivating digital applications.</p>
+                    </div>
+
+                    <div class="about-grid">
+                        <!-- Left: Biographical Dossier -->
+                        <div class="glass-card">
+                            <h3 class="dossier-heading"><i class="fa fa-id-card"></i> Personal Telemetry</h3>
+                            <p class="dossier-bio-text">
+                                Hello! I am <strong>Umang Rathod</strong>, a dedicated Web Developer based in <strong>Surat, Gujarat, India</strong>. With a formal Bachelor's Degree in Computer Applications (BCA) and 2+ years of professional development experience, I specialize in crafting full-spectrum web solutions — from responsive frontend architectures to robust e-commerce ecosystems and API integrations.
+                            </p>
+
+                            <div class="telemetry-grid">
+                                <div class="telemetry-item">
+                                    <span class="telemetry-key">Designation</span>
+                                    <span class="telemetry-val">Web & Frontend Developer</span>
+                                </div>
+                                <div class="telemetry-item">
+                                    <span class="telemetry-key">Academic Degree</span>
+                                    <span class="telemetry-val">BCA (VNSGU University)</span>
+                                </div>
+                                <div class="telemetry-item">
+                                    <span class="telemetry-key">Location</span>
+                                    <span class="telemetry-val">Surat, Gujarat, India</span>
+                                </div>
+                                <div class="telemetry-item">
+                                    <span class="telemetry-key">Availability</span>
+                                    <span class="telemetry-val" style="color: #34d399;">Available for Freelance & Full-time</span>
+                                </div>
+                                <div class="telemetry-item">
+                                    <span class="telemetry-key">Contact Phone</span>
+                                    <span class="telemetry-val">+91 63536 26531</span>
+                                </div>
+                                <div class="telemetry-item">
+                                    <span class="telemetry-key">Languages</span>
+                                    <span class="telemetry-val">English, Hindi, Gujarati</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Engineering Principles & Core Strengths -->
+                        <div class="glass-card">
+                            <h3 class="dossier-heading"><i class="fa fa-microchip"></i> Core Engineering Pillars</h3>
+                            <p class="dossier-bio-text">
+                                Every digital product I build is governed by high standards in performance, accessibility, fluid motion, and conversion ergonomics.
+                            </p>
+
+                            <div class="philosophy-grid">
+                                <div class="philo-card">
+                                    <i class="fa fa-code"></i>
+                                    <h5>Clean Architecture</h5>
+                                    <p>Modular, reusable code with maintainable component design patterns.</p>
+                                </div>
+                                <div class="philo-card">
+                                    <i class="fa fa-gauge-high"></i>
+                                    <h5>Lightning Performance</h5>
+                                    <p>Optimized Core Web Vitals, asset compression, and instant load speeds.</p>
+                                </div>
+                                <div class="philo-card">
+                                    <i class="fa fa-wand-magic-sparkles"></i>
+                                    <h5>Modern UI/UX Motion</h5>
+                                    <p>Fluid 3D interactions, micro-animations, and glassmorphic depth.</p>
+                                </div>
+                                <div class="philo-card">
+                                    <i class="fa fa-chart-line"></i>
+                                    <h5>Conversion Focus</h5>
+                                    <p>High-converting checkout funnels, SEO rankings, and responsive layout.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Trajectory Timelines -->
+                    <div class="timeline-section-wrap">
+                        <div class="timeline-nav-tabs">
+                            <button type="button" class="timeline-tab-btn active" data-tab="experience">
+                                <i class="fa fa-briefcase"></i> Work Experience
+                            </button>
+                            <button type="button" class="timeline-tab-btn" data-tab="education">
+                                <i class="fa fa-graduation-cap"></i> Academic Trajectory
+                            </button>
+                        </div>
+
+                        <!-- Experience Content -->
+                        <div class="timeline-tab-content active" id="timeline-experience">
+                            <div class="timeline-card">
+                                <div class="timeline-meta">
+                                    <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2023 - 2024</span>
+                                    <span class="timeline-role-badge">Full Time</span>
+                                </div>
+                                <div class="timeline-body">
                                 <h4>Frontend Web Developer</h4>
                                 <div class="timeline-org">Gomzi Consulting Services — Katargam, Surat</div>
                                 <p class="timeline-desc">
@@ -388,9 +419,9 @@
             </div>
         </section>
 
-        <!-- =================================================================
+        <!-- =========================================================
              SKILLS CONSTELLATION SECTION
-             ================================================================= -->
+             ========================================================= -->
         <section class="section" id="skills">
             <div class="container">
                 <div class="section-header">
@@ -588,9 +619,9 @@
             </div>
         </section>
 
-        <!-- =================================================================
+        <!-- =========================================================
              SERVICES ORBIT SECTION
-             ================================================================= -->
+             ========================================================= -->
         <section class="section" id="services">
             <div class="container">
                 <div class="section-header">
@@ -675,9 +706,9 @@
             </div>
         </section>
 
-        <!-- =================================================================
+        <!-- =========================================================
              GALACTIC PROJECTS / PORTFOLIO SHOWCASE
-             ================================================================= -->
+             ========================================================= -->
         <section class="section" id="portfolio">
             <div class="container">
                 <div class="section-header">
@@ -879,9 +910,9 @@
             </div>
         </section>
 
-        <!-- =================================================================
-             COSMIC PLANET EXPLORER (Interactive Mini-Mission)
-             ================================================================= -->
+        <!-- =========================================================
+             COSMIC PLANET EXPLORER
+             ========================================================= -->
         <section class="section" id="explorer">
             <div class="container">
                 <div class="section-header">
@@ -932,9 +963,9 @@
             </div>
         </section>
 
-        <!-- =================================================================
+        <!-- =========================================================
              TESTIMONIALS & MISSION ENDORSEMENTS
-             ================================================================= -->
+             ========================================================= -->
         <section class="section" id="testimonials">
             <div class="container">
                 <div class="section-header">
@@ -995,9 +1026,9 @@
             </div>
         </section>
 
-        <!-- =================================================================
+        <!-- =========================================================
              BLOG & TRANSMISSION INSIGHTS
-             ================================================================= -->
+             ========================================================= -->
         <section class="section" id="blog">
             <div class="container">
                 <div class="section-header">
@@ -1058,9 +1089,9 @@
             </div>
         </section>
 
-        <!-- =================================================================
+        <!-- =========================================================
              TRANSMISSION STATION / CONTACT SECTION
-             ================================================================= -->
+             ========================================================= -->
         <section class="section" id="contact">
             <div class="container">
                 <div class="section-header">
@@ -1103,22 +1134,6 @@
                                 <span class="channel-value">78, Swaminarayan Soc, Bombay Market, Surat-395010</span>
                             </div>
                         </div>
-
-                        <!-- Social Nodes Cluster -->
-                        <div class="social-cluster">
-                            <a href="https://www.linkedin.com/in/umang-rathod-48a07a26b/" target="_blank" rel="noopener noreferrer" class="social-node-btn" title="LinkedIn Profile">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                            <a href="https://x.com/Umangrathod11_" target="_blank" rel="noopener noreferrer" class="social-node-btn" title="Twitter / X Profile">
-                                <i class="fab fa-x-twitter"></i>
-                            </a>
-                            <a href="https://www.instagram.com/umangrathod11_/" target="_blank" rel="noopener noreferrer" class="social-node-btn" title="Instagram Profile">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://www.facebook.com/profile.php?id=100047874570612" target="_blank" rel="noopener noreferrer" class="social-node-btn" title="Facebook Profile">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                        </div>
                     </div>
 
                     <!-- Right: Direct Message Form -->
@@ -1154,9 +1169,9 @@
             </div>
         </section>
 
-        <!-- =================================================================
+        <!-- =========================================================
              COSMIC FOOTER & DOCKING STATION
-             ================================================================= -->
+             ========================================================= -->
         <footer class="cosmic-footer">
             <div class="container">
                 <div class="footer-content">
@@ -1167,7 +1182,7 @@
                     <div class="footer-telemetry">
                         <span>🚀 MISSION STATUS: NOMINAL</span>
                         <span>•</span>
-                        <span>BUILT WITH THREE.JS & PASSION</span>
+                        <span>PURE BLACK THREE.JS UNIVERSE</span>
                     </div>
 
                     <button type="button" class="footer-rocket-btn" id="rocket-top-btn" title="Rocket to Space Deck">
@@ -1177,17 +1192,21 @@
             </div>
         </footer>
 
-    </main>
+        </div>
+        <!-- Main Content Wrap End -->
 
-    <!-- =================================================================
+    </div>
+    <!-- Cosmos App Layout End -->
+
+    <!-- =============================================================
          MODAL WINDOWS & POPUPS
-         ================================================================= -->
+         ============================================================= -->
     <!-- 1. Planet Details Modal -->
     <div class="cosmic-modal-overlay" id="planet-modal">
         <div class="cosmic-modal-box">
             <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
             <div class="section-badge" id="planet-modal-category">Celestial Body</div>
-            <h3 id="planet-modal-title" style="font-size: 1.6rem; margin: 12px 0;">Planet Core</h3>
+            <h3 id="planet-modal-title" style="font-size: 1.5rem; margin: 12px 0;">Planet Core</h3>
             <p id="planet-modal-desc" style="color: var(--text-muted); line-height: 1.7; margin-bottom: 20px;">
                 Planetary specifications and technological architecture overview.
             </p>
@@ -1201,7 +1220,7 @@
         <div class="cosmic-modal-box">
             <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
             <div class="section-badge"><i class="fa fa-info-circle"></i> MISSION INSPECTION</div>
-            <h3 id="project-modal-title" style="font-size: 1.6rem; margin: 12px 0;">Mission Title</h3>
+            <h3 id="project-modal-title" style="font-size: 1.5rem; margin: 12px 0;">Mission Title</h3>
             <p id="project-modal-desc" style="color: var(--text-muted); line-height: 1.7; margin-bottom: 20px;">
                 Detailed architectural analysis and project deliverables.
             </p>

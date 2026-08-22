@@ -91,28 +91,21 @@ function initTypingEffect() {
 }
 
 /* ==========================================================================
-   3. HUD NAVIGATION & SCROLL SPY
+   3. SIDEBAR NAVIGATION & SCROLL SPY
    ========================================================================== */
 function initNavigation() {
-    const hudNav = document.querySelector('.hud-nav');
-    const navLinks = document.querySelectorAll('.hud-link');
+    const sidebar = document.getElementById('cosmic-sidebar');
+    const navLinks = document.querySelectorAll('.sidebar-link');
     const sections = document.querySelectorAll('section[id]');
-    const mobileToggle = document.querySelector('.mobile-nav-toggle');
-    const hudMenu = document.querySelector('.hud-menu');
+    const mobileToggle = document.getElementById('mobile-sidebar-toggle');
+    const backdrop = document.getElementById('sidebar-backdrop');
     const rocketBtn = document.getElementById('rocket-top-btn');
 
-    // Scroll Navbar blur effect
+    // Scroll Section Spy
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 40) {
-            hudNav.classList.add('scrolled');
-        } else {
-            hudNav.classList.remove('scrolled');
-        }
-
-        // Section Spy
         let currentSectionId = '';
         sections.forEach(sec => {
-            const top = sec.offsetTop - 150;
+            const top = sec.offsetTop - 200;
             const height = sec.offsetHeight;
             if (window.scrollY >= top && window.scrollY < top + height) {
                 currentSectionId = sec.getAttribute('id');
@@ -127,16 +120,25 @@ function initNavigation() {
         });
     });
 
-    // Mobile Menu Toggle
-    if (mobileToggle && hudMenu) {
+    // Mobile Sidebar Toggle
+    if (mobileToggle && sidebar) {
         mobileToggle.addEventListener('click', () => {
-            hudMenu.classList.toggle('mobile-open');
+            sidebar.classList.toggle('mobile-open');
+            if (backdrop) backdrop.classList.toggle('active');
             if (window.cosmicAudio) window.cosmicAudio.playClick();
         });
 
+        if (backdrop) {
+            backdrop.addEventListener('click', () => {
+                sidebar.classList.remove('mobile-open');
+                backdrop.classList.remove('active');
+            });
+        }
+
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
-                hudMenu.classList.remove('mobile-open');
+                sidebar.classList.remove('mobile-open');
+                if (backdrop) backdrop.classList.remove('active');
                 if (window.cosmicAudio) window.cosmicAudio.playHover();
             });
         });
