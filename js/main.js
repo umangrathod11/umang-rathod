@@ -50,11 +50,11 @@ function initTypingEffect() {
     if (!target) return;
 
     const phrases = [
-        'Full Stack Web Developer',
-        'React & Next.js Specialist',
-        'Shopify E-Commerce Architect',
-        'UI/UX & Creative Frontend Engineer',
-        'Performance & SEO Strategist'
+        'Web Designer & Developer',
+        'React.js Web Developer',
+        'Shopify E-Commerce Specialist',
+        'WordPress & WooCommerce Expert',
+        'BCA Graduate (VNSGU University)'
     ];
 
     let phraseIndex = 0;
@@ -120,13 +120,25 @@ function initNavigation() {
         });
     });
 
-    // Mobile Sidebar Toggle
-    if (mobileToggle && sidebar) {
-        mobileToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('mobile-open');
-            if (backdrop) backdrop.classList.toggle('active');
-            if (window.cosmicAudio) window.cosmicAudio.playClick();
-        });
+    // Mobile Sidebar Toggle & Close Controls
+    const closeBtn = document.getElementById('sidebar-close-btn');
+
+    if (sidebar) {
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+                if (backdrop) backdrop.classList.toggle('active');
+                if (window.cosmicAudio) window.cosmicAudio.playClick();
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                sidebar.classList.remove('mobile-open');
+                if (backdrop) backdrop.classList.remove('active');
+                if (window.cosmicAudio) window.cosmicAudio.playClick();
+            });
+        }
 
         if (backdrop) {
             backdrop.addEventListener('click', () => {
@@ -296,32 +308,51 @@ function initSkillFilters() {
 }
 
 /* ==========================================================================
-   8. PROJECTS FILTERING & 3D TILT EFFECT
+   8. PROJECTS FILTERING & LIVE SEARCH
    ========================================================================== */
 function initProjectFilters() {
     const filterBtns = document.querySelectorAll('.portfolio-filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
+    const searchInput = document.getElementById('project-search');
+
+    let currentFilter = 'all';
+    let currentQuery = '';
+
+    const applyFilters = () => {
+        projectCards.forEach(card => {
+            const cardCat = card.getAttribute('data-category') || '';
+            const cardKeywords = (card.getAttribute('data-keywords') || '') + ' ' + card.innerText.toLowerCase();
+
+            const matchesCategory = (currentFilter === 'all' || cardCat.includes(currentFilter));
+            const matchesSearch = (!currentQuery || cardKeywords.toLowerCase().includes(currentQuery.toLowerCase()));
+
+            if (matchesCategory && matchesSearch) {
+                card.style.display = 'flex';
+                card.style.animation = 'fadeIn 0.35s ease';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    };
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            const filter = btn.getAttribute('data-project-filter');
+            currentFilter = btn.getAttribute('data-project-filter');
 
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
-            projectCards.forEach(card => {
-                const cardFilter = card.getAttribute('data-category');
-                if (filter === 'all' || cardFilter.includes(filter)) {
-                    card.style.display = 'flex';
-                    card.style.animation = 'fadeIn 0.4s ease';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
+            applyFilters();
             if (window.cosmicAudio) window.cosmicAudio.playClick();
         });
     });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            currentQuery = e.target.value.trim();
+            applyFilters();
+        });
+    }
 }
 
 /* ==========================================================================

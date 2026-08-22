@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Umang Rathod | 3D Cosmic Portfolio | Full Stack & Creative Web Developer</title>
+    <title>Umang Rathod | Web Designer & Developer Portfolio</title>
     
     <!-- Meta & SEO Optimization -->
-    <meta name="description" content="Official 3D Universe Portfolio of Umang Rathod — Full Stack Web Developer, React & Next.js Specialist, Shopify E-Commerce Architect, and Creative Frontend Engineer based in Surat, Gujarat.">
-    <meta name="keywords" content="Umang Rathod, Web Developer Surat, React Developer, Shopify Expert, Frontend Engineer, 3D Portfolio, Three.js Portfolio">
+    <meta name="description" content="Official 3D Portfolio of Umang Rathod — Web Designer & Developer specializing in React.js, Shopify, and WordPress. Class of 2023 BCA Graduate based in Surat, Gujarat.">
+    <meta name="keywords" content="Umang Rathod, Web Designer, Web Developer Surat, React.js Developer, Shopify Expert, WordPress Developer, Sutex Bank College, VNSGU">
     <meta name="author" content="Umang Rathod">
-    <meta property="og:title" content="Umang Rathod | 3D Cosmic Portfolio">
-    <meta property="og:description" content="Explore the interactive 3D universe portfolio of Umang Rathod. Full Stack Web & Shopify Developer.">
+    <meta property="og:title" content="Umang Rathod | Web Designer & Developer">
+    <meta property="og:description" content="Explore live React.js, Shopify, and WordPress projects built by Umang Rathod.">
     <meta property="og:type" content="website">
     <link rel="icon" href="images/u.png" type="image/png">
 
@@ -44,32 +44,44 @@
     <div id="cosmos-canvas-container"></div>
     <div class="ambient-glow-mesh"></div>
 
-    <!-- Mobile Floating Sidebar Toggler -->
-    <button type="button" class="mobile-sidebar-toggle" id="mobile-sidebar-toggle" aria-label="Toggle navigation sidebar">
-        <i class="fa fa-bars"></i>
-    </button>
+    <!-- Modern Mobile Header Top Bar -->
+    <header class="mobile-top-bar" id="mobile-top-bar">
+        <button type="button" class="mobile-menu-trigger" id="mobile-sidebar-toggle" aria-label="Open navigation sidebar">
+            <i class="fa fa-bars"></i>
+        </button>
+        <div class="mobile-brand-title">
+            <span class="gradient-text">UMANG RATHOD</span>
+        </div>
+        <a href="#contact" class="mobile-top-action-btn" title="Contact Umang">
+            <i class="fa fa-paper-plane"></i>
+        </a>
+    </header>
+
+    <!-- Sidebar Backdrop Overlay -->
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-    <!-- MAIN APP LAYOUT (SIDEBAR + CONTENT) -->
-    <div class="cosmos-app-layout">
+    <!-- =============================================================
+         FUTURISTIC SIDEBAR NAVIGATION (Top Level Component)
+         ============================================================= -->
+    <aside class="cosmic-sidebar" id="cosmic-sidebar">
+        
+        <!-- Mobile Close Button inside drawer -->
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close sidebar">
+            <i class="fa fa-times"></i>
+        </button>
 
-        <!-- =============================================================
-             FUTURISTIC SIDEBAR NAVIGATION
-             ============================================================= -->
-        <aside class="cosmic-sidebar" id="cosmic-sidebar">
-            
-            <!-- Sidebar Profile Header -->
-            <div class="sidebar-profile">
-                <div class="sidebar-avatar-wrap">
-                    <img src="images/umang.jpeg" alt="Umang Rathod">
-                </div>
-                <h2 class="sidebar-name">UMANG RATHOD</h2>
-                <span class="sidebar-tagline">Web Developer // Cosmos</span>
-                <div class="sidebar-status-pill">
-                    <span class="pulse-dot"></span>
-                    <span>OPEN TO WORK</span>
-                </div>
+        <!-- Sidebar Profile Header -->
+        <div class="sidebar-profile">
+            <div class="sidebar-avatar-wrap">
+                <img src="images/umang.jpeg" alt="Umang Rathod">
             </div>
+            <h2 class="sidebar-name">UMANG RATHOD</h2>
+            <span class="sidebar-tagline">Web Designer & Developer</span>
+            <div class="sidebar-status-pill">
+                <span class="pulse-dot"></span>
+                <span>OPEN TO WORK</span>
+            </div>
+        </div>
 
             <!-- Navigation Links -->
             <ul class="sidebar-menu" id="sidebar-menu">
@@ -77,7 +89,7 @@
                 <li><a href="#about" class="sidebar-link"><i class="fa fa-user-astronaut"></i> Mission Dossier</a></li>
                 <li><a href="#skills" class="sidebar-link"><i class="fa fa-atom"></i> Tech Constellation</a></li>
                 <li><a href="#services" class="sidebar-link"><i class="fa fa-cubes"></i> Stellar Services</a></li>
-                <li><a href="#portfolio" class="sidebar-link"><i class="fa fa-layer-group"></i> Galactic Missions</a></li>
+                <li><a href="#portfolio" class="sidebar-link"><i class="fa fa-layer-group"></i> Live Projects</a></li>
                 <li><a href="#explorer" class="sidebar-link"><i class="fa fa-globe"></i> Planet Discovery</a></li>
                 <li><a href="#testimonials" class="sidebar-link"><i class="fa fa-star"></i> Endorsements</a></li>
                 <li><a href="#blog" class="sidebar-link"><i class="fa fa-satellite"></i> Transmissions</a></li>
@@ -87,11 +99,9 @@
             <!-- Sidebar Controls (Warp, Audio, Theme) -->
             <div class="sidebar-controls">
                 <div class="sidebar-btn-row">
-                    <!-- Warp Speed Button -->
                     <button type="button" class="sidebar-control-btn" id="warp-toggle-btn" title="Toggle Hyperspace Warp Speed">
                         <i class="fa fa-rocket"></i> <span>Warp</span>
                     </button>
-                    <!-- Audio Synth Toggle -->
                     <button type="button" class="sidebar-control-btn" id="audio-toggle-btn" title="Toggle Space Audio Drone">
                         <i class="fa fa-volume-mute"></i> <span>Audio</span>
                     </button>
@@ -154,6 +164,16 @@
                  ========================================================= -->
             <section class="hero-section" id="hero">
                 <div class="container">
+                    
+                    <!-- Cosmic Slogan Ticker Banner -->
+                    <div class="cosmic-banner-ticker">
+                        <span><i class="fa fa-sparkles" style="color: var(--accent);"></i> <span class="ticker-highlight-emerald">WEB DESIGNER & DEVELOPER</span></span>
+                        <span class="ticker-dot">•</span>
+                        <span><span class="ticker-highlight">REACT.JS • SHOPIFY • WORDPRESS</span></span>
+                        <span class="ticker-dot">•</span>
+                        <span><span style="color: var(--primary-light);">SURAT, GUJARAT, IN</span></span>
+                    </div>
+
                     <div class="hero-grid">
                         
                         <!-- Left: Hero Text & Information -->
@@ -169,40 +189,44 @@
 
                             <div class="hero-typing-wrap">
                                 <span class="typing-prefix">>_</span>
-                                <span class="typed-target" id="typing-text">Full Stack Web Developer</span>
+                                <span class="typed-target" id="typing-text">Web Designer & Developer</span>
                                 <span class="cursor-blink">|</span>
                             </div>
 
                             <p class="hero-bio">
-                                Passionate Full-Stack Engineer & Creative Web Architect crafting ultra-fast web applications, modern React ecosystems, custom Shopify e-commerce solutions, and high-converting interactive digital experiences.
+                                BCA Graduate specializing in creating visually appealing, responsive, and user-friendly websites with <strong>React.js</strong>, <strong>Shopify</strong>, and <strong>WordPress</strong> that drive real results.
                             </p>
 
                             <!-- Action Buttons -->
                             <div class="hero-cta-group">
                                 <a href="#portfolio" class="btn-cosmic-primary">
-                                    <i class="fa fa-meteor"></i> Explore Missions
+                                    <i class="fa fa-meteor"></i> View Live Projects
+                                </a>
+                                <a href="umang rathod.pdf" download="Umang_Rathod_Resume.pdf" class="btn-cosmic-glass" id="download-cv-btn">
+                                    <i class="fa fa-file-pdf"></i> Download Resume
                                 </a>
                                 <a href="#contact" class="btn-cosmic-glass">
-                                    <i class="fa fa-satellite-dish"></i> Initiate Contact
-                                </a>
-                                <a href="umang rathod.pdf" download="Umang_Rathod_CV.pdf" class="btn-cosmic-glass" id="download-cv-btn">
-                                    <i class="fa fa-download"></i> Download CV
+                                    <i class="fa fa-satellite-dish"></i> Contact Me
                                 </a>
                             </div>
 
-                            <!-- Quick Metric Telemetry -->
+                            <!-- High-Impact Metric Telemetry -->
                             <div class="hero-metrics">
                                 <div class="metric-item">
                                     <div class="metric-num" data-target="2" data-suffix="+">2<span>+</span></div>
-                                    <span class="metric-label">Years Pro Experience</span>
+                                    <span class="metric-label">Years Experience</span>
                                 </div>
                                 <div class="metric-item">
-                                    <div class="metric-num" data-target="25" data-suffix="+">25<span>+</span></div>
-                                    <span class="metric-label">Completed Missions</span>
+                                    <div class="metric-num" data-target="100" data-suffix="%">100<span>%</span></div>
+                                    <span class="metric-label" style="color: #34d399; font-weight: 700;">Responsive Design</span>
                                 </div>
                                 <div class="metric-item">
-                                    <div class="metric-num" data-target="99" data-suffix=".8%">99<span>.8%</span></div>
-                                    <span class="metric-label">Client Satisfaction</span>
+                                    <div class="metric-num" data-target="9" data-suffix="+">9<span>+</span></div>
+                                    <span class="metric-label" style="color: var(--secondary-light); font-weight: 700;">Live Client Sites</span>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-num" data-target="3" data-suffix="">3</div>
+                                    <span class="metric-label">Core Stacks</span>
                                 </div>
                             </div>
 
@@ -214,7 +238,7 @@
                                 </div>
                                 <div class="dock-actions">
                                     <button type="button" class="sidebar-control-btn" id="dock-warp-btn">
-                                        <i class="fa fa-bolt"></i> Warp Mode
+                                        <i class="fa fa-bolt"></i> Warp Speed
                                     </button>
                                 </div>
                             </div>
@@ -229,18 +253,18 @@
                                     <div class="avatar-orbital-ring-2"></div>
                                 </div>
                                 <div class="avatar-badge-status">
-                                    <i class="fa fa-shield-halved" style="color: var(--secondary-light);"></i> Verified Engineer
+                                    <i class="fa fa-shield-halved" style="color: var(--secondary-light);"></i> Web Designer & Developer
                                 </div>
 
                                 <!-- Orbiting Tech Badges -->
-                                <div class="orbit-badge badge-react">
-                                    <i class="fab fa-react"></i> React.js
-                                </div>
                                 <div class="orbit-badge badge-shopify">
                                     <i class="fab fa-shopify"></i> Shopify
                                 </div>
+                                <div class="orbit-badge badge-react">
+                                    <i class="fab fa-react"></i> React.js
+                                </div>
                                 <div class="orbit-badge badge-js">
-                                    <i class="fab fa-js"></i> JavaScript ES6+
+                                    <i class="fab fa-wordpress"></i> WordPress
                                 </div>
                             </div>
                         </div>
@@ -256,941 +280,1102 @@
                 <div class="container">
                     <div class="section-header">
                         <div class="section-badge"><i class="fa fa-user-astronaut"></i> // 01. MISSION DOSSIER</div>
-                        <h2 class="section-title">Architecting <span class="gradient-text">Next-Gen Web Realities</span></h2>
-                        <p class="section-desc">Transforming ideas into resilient, scalable, and visually captivating digital applications.</p>
+                        <h2 class="section-title">Professional <span class="gradient-text">About & Background</span></h2>
+                        <p class="section-desc">Combining creativity and technical expertise to deliver engaging, result-driven web solutions.</p>
                     </div>
 
-                    <div class="about-grid">
-                        <!-- Left: Biographical Dossier -->
+                    <div class="about-grid" style="grid-template-columns: 0.85fr 1.15fr; gap: 28px; align-items: start; margin-bottom: 28px;">
+                        <!-- Left: Creative Portrait Card -->
+                        <div class="glass-card" style="padding: 16px; text-align: center; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 100%; height: 350px; border-radius: var(--radius-md); overflow: hidden; position: relative; border: 1px solid var(--glass-border);">
+                                <img src="images/about.jpg" alt="Umang Rathod Creative" style="width: 100%; height: 100%; object-fit: cover; object-position: top center;">
+                                <div style="position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); padding: 5px 16px; border-radius: var(--radius-full); font-size: 0.75rem; font-family: var(--font-heading); color: var(--secondary-light); white-space: nowrap;">
+                                    <i class="fa fa-code"></i> Umang Rathod // Web Designer
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Biographical Dossier & Telemetry -->
                         <div class="glass-card">
-                            <h3 class="dossier-heading"><i class="fa fa-id-card"></i> Personal Telemetry</h3>
+                            <h3 class="dossier-heading"><i class="fa fa-id-card"></i> About Me</h3>
                             <p class="dossier-bio-text">
-                                Hello! I am <strong>Umang Rathod</strong>, a dedicated Web Developer based in <strong>Surat, Gujarat, India</strong>. With a formal Bachelor's Degree in Computer Applications (BCA) and 2+ years of professional development experience, I specialize in crafting full-spectrum web solutions — from responsive frontend architectures to robust e-commerce ecosystems and API integrations.
+                                Hello, I'm <strong>Umang Rathod</strong>, a BCA graduate from the class of 2023 with expertise in web design, <strong>Shopify</strong>, <strong>React.js</strong>, and <strong>WordPress</strong> development. I specialize in creating visually appealing and user-friendly websites that drive results. My goal is to contribute to your organization's growth by combining creativity and technical expertise. I'm eager to take on challenging opportunities that allow me to grow professionally while making a meaningful impact.
                             </p>
 
                             <div class="telemetry-grid">
-                                <div class="telemetry-item">
-                                    <span class="telemetry-key">Designation</span>
-                                    <span class="telemetry-val">Web & Frontend Developer</span>
-                                </div>
-                                <div class="telemetry-item">
-                                    <span class="telemetry-key">Academic Degree</span>
-                                    <span class="telemetry-val">BCA (VNSGU University)</span>
-                                </div>
-                                <div class="telemetry-item">
-                                    <span class="telemetry-key">Location</span>
-                                    <span class="telemetry-val">Surat, Gujarat, India</span>
-                                </div>
-                                <div class="telemetry-item">
-                                    <span class="telemetry-key">Availability</span>
-                                    <span class="telemetry-val" style="color: #34d399;">Available for Freelance & Full-time</span>
-                                </div>
                                 <div class="telemetry-item">
                                     <span class="telemetry-key">Contact Phone</span>
                                     <span class="telemetry-val">+91 63536 26531</span>
                                 </div>
                                 <div class="telemetry-item">
+                                    <span class="telemetry-key">Email Address</span>
+                                    <span class="telemetry-val">umangrathod1979@gmail.com</span>
+                                </div>
+                                <div class="telemetry-item">
+                                    <span class="telemetry-key">Location</span>
+                                    <span class="telemetry-val">Bombay Market, Surat-395010</span>
+                                </div>
+                                <div class="telemetry-item">
+                                    <span class="telemetry-key">LinkedIn</span>
+                                    <span class="telemetry-val"><a href="https://www.linkedin.com/in/umang-rathod-48a07a26b/" target="_blank" rel="noopener noreferrer" style="color: var(--secondary-light); text-decoration: underline;">linkedin.com/in/umang-rathod</a></span>
+                                </div>
+                                <div class="telemetry-item">
                                     <span class="telemetry-key">Languages</span>
-                                    <span class="telemetry-val">English, Hindi, Gujarati</span>
+                                    <span class="telemetry-val" style="color: #34d399;">English, Hindi, Gujarati</span>
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- Right: Engineering Principles & Core Strengths -->
-                        <div class="glass-card">
-                            <h3 class="dossier-heading"><i class="fa fa-microchip"></i> Core Engineering Pillars</h3>
-                            <p class="dossier-bio-text">
-                                Every digital product I build is governed by high standards in performance, accessibility, fluid motion, and conversion ergonomics.
-                            </p>
-
-                            <div class="philosophy-grid">
-                                <div class="philo-card">
-                                    <i class="fa fa-code"></i>
-                                    <h5>Clean Architecture</h5>
-                                    <p>Modular, reusable code with maintainable component design patterns.</p>
-                                </div>
-                                <div class="philo-card">
-                                    <i class="fa fa-gauge-high"></i>
-                                    <h5>Lightning Performance</h5>
-                                    <p>Optimized Core Web Vitals, asset compression, and instant load speeds.</p>
-                                </div>
-                                <div class="philo-card">
-                                    <i class="fa fa-wand-magic-sparkles"></i>
-                                    <h5>Modern UI/UX Motion</h5>
-                                    <p>Fluid 3D interactions, micro-animations, and glassmorphic depth.</p>
-                                </div>
-                                <div class="philo-card">
-                                    <i class="fa fa-chart-line"></i>
-                                    <h5>Conversion Focus</h5>
-                                    <p>High-converting checkout funnels, SEO rankings, and responsive layout.</p>
+                                <div class="telemetry-item">
+                                    <span class="telemetry-key">Soft Skills</span>
+                                    <span class="telemetry-val" style="color: var(--accent);">Teamwork, Creativity</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Interactive Trajectory Timelines -->
+                    <!-- Core Engineering Principles Pillars (Full Width Card) -->
+                    <div class="glass-card" style="margin-bottom: 36px;">
+                        <h3 class="dossier-heading"><i class="fa fa-microchip"></i> Core Competencies & Capabilities</h3>
+                        <p class="dossier-bio-text">
+                            End-to-end web engineering covering custom UI design, responsive layouts, API integrations, and hosting management.
+                        </p>
+
+                        <div class="philosophy-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                            <div class="philo-card">
+                                <i class="fab fa-react" style="color: var(--secondary-light);"></i>
+                                <h5>React.js Web Apps</h5>
+                                <p>Dynamic, component-driven user interfaces, state management, efficient routing, and RESTful API integration.</p>
+                            </div>
+                            <div class="philo-card">
+                                <i class="fab fa-shopify" style="color: #34d399;"></i>
+                                <h5>Shopify E-Commerce</h5>
+                                <p>Custom storefront design, payment gateway integration, delivery setup, and third-party app optimizations.</p>
+                            </div>
+                            <div class="philo-card">
+                                <i class="fab fa-wordpress" style="color: #38bdf8;"></i>
+                                <h5>WordPress & WooCommerce</h5>
+                                <p>Custom theme design, plugin integration, SEO optimization, speed enhancement, and secure hosting setups.</p>
+                            </div>
+                            <div class="philo-card">
+                                <i class="fa fa-server" style="color: var(--accent);"></i>
+                                <h5>Domain & Hosting</h5>
+                                <p>Domain DNS configuration, SSL setup, Git version control, deployment, and cross-browser responsiveness.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Trajectory Timelines (Experience, Education, Certifications) -->
                     <div class="timeline-section-wrap">
                         <div class="timeline-nav-tabs">
                             <button type="button" class="timeline-tab-btn active" data-tab="experience">
-                                <i class="fa fa-briefcase"></i> Work Experience
+                                <i class="fa fa-briefcase"></i> Experience & Certifications
                             </button>
                             <button type="button" class="timeline-tab-btn" data-tab="education">
-                                <i class="fa fa-graduation-cap"></i> Academic Trajectory
+                                <i class="fa fa-graduation-cap"></i> Academic Education
                             </button>
                         </div>
 
                         <!-- Experience Content -->
                         <div class="timeline-tab-content active" id="timeline-experience">
+                            
+                            <!-- Work Experience -->
                             <div class="timeline-card">
                                 <div class="timeline-meta">
-                                    <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2023 - 2024</span>
-                                    <span class="timeline-role-badge">Full Time</span>
+                                    <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2024 - 2025</span>
+                                    <span class="timeline-role-badge">Current Role</span>
                                 </div>
                                 <div class="timeline-body">
-                                <h4>Frontend Web Developer</h4>
-                                <div class="timeline-org">Gomzi Consulting Services — Katargam, Surat</div>
-                                <p class="timeline-desc">
-                                    Engineered responsive commercial websites and web applications, integrated custom UI components, improved cross-browser compatibility, and collaborated with client stakeholders to achieve seamless brand deployments.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="timeline-card">
-                            <div class="timeline-meta">
-                                <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2023 - 2024</span>
-                                <span class="timeline-role-badge">Advanced Track</span>
-                            </div>
-                            <div class="timeline-body">
-                                <h4>React.js & Modern Web Engineer</h4>
-                                <div class="timeline-org">Reno-Techno Academy — Surat</div>
-                                <p class="timeline-desc">
-                                    Intensive 7-month specialization covering modern React ecosystem, state architectures (Redux/Context), REST API integration, asynchronous JavaScript, and component lifecycle optimization.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="timeline-card">
-                            <div class="timeline-meta">
-                                <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2023 - 2024</span>
-                                <span class="timeline-role-badge">Specialization</span>
-                            </div>
-                            <div class="timeline-body">
-                                <h4>Shopify & E-Commerce Developer</h4>
-                                <div class="timeline-org">Webozsoft Technologies — Surat</div>
-                                <p class="timeline-desc">
-                                    Engineered custom Shopify Liquid templates, optimized storefront checkout flows, integrated custom apps, and implemented high-converting e-commerce design systems.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Education Content -->
-                    <div class="timeline-tab-content" id="timeline-education">
-                        <div class="timeline-card">
-                            <div class="timeline-meta">
-                                <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2020 - 2023</span>
-                                <span class="timeline-role-badge">Graduation Degree</span>
-                            </div>
-                            <div class="timeline-body">
-                                <h4>Bachelor of Computer Applications (BCA)</h4>
-                                <div class="timeline-org">Veer Narmad South Gujarat University (VNSGU)</div>
-                                <p class="timeline-desc">
-                                    Comprehensive 3-year degree in Software Engineering & Computer Applications covering Data Structures, Web Technologies, Database Management Systems, Object-Oriented Programming, and Software Project Methodologies.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="timeline-card">
-                            <div class="timeline-meta">
-                                <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2018 - 2020</span>
-                                <span class="timeline-role-badge">Higher Secondary</span>
-                            </div>
-                            <div class="timeline-body">
-                                <h4>Higher Secondary Certificate (11th - 12th Commerce)</h4>
-                                <div class="timeline-org">Arpan Vidhya Sankul — Surat, Gujarat</div>
-                                <p class="timeline-desc">
-                                    Focused on Business Administration, Accountancy, Statistics, and foundational computing principles.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SKILLS CONSTELLATION SECTION
-             ========================================================= -->
-        <section class="section" id="skills">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-atom"></i> // 02. TECH CONSTELLATION</div>
-                    <h2 class="section-title">Technical <span class="gradient-text">Arsenal & Competencies</span></h2>
-                    <p class="section-desc">Cutting-edge technologies, frameworks, and developer toolchains utilized to build modern digital products.</p>
-                </div>
-
-                <!-- Category Filters -->
-                <div class="skills-filter-bar">
-                    <button type="button" class="skill-filter-btn active" data-skill-filter="all">All Tech Systems</button>
-                    <button type="button" class="skill-filter-btn" data-skill-filter="frontend">Frontend & Frameworks</button>
-                    <button type="button" class="skill-filter-btn" data-skill-filter="ecommerce">Shopify & CMS</button>
-                    <button type="button" class="skill-filter-btn" data-skill-filter="tools">Tools & Architecture</button>
-                </div>
-
-                <!-- Skill Cards Grid -->
-                <div class="skills-grid">
-                    <!-- React -->
-                    <div class="skill-node-card" data-category="frontend">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon"><i class="fab fa-react"></i></div>
-                                <div class="skill-title">React.js & Next.js</div>
-                            </div>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 90%;"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Hooks</span>
-                            <span class="tech-pill">Virtual DOM</span>
-                            <span class="tech-pill">State Mgmt</span>
-                            <span class="tech-pill">Vite</span>
-                        </div>
-                    </div>
-
-                    <!-- Shopify -->
-                    <div class="skill-node-card" data-category="ecommerce">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon"><i class="fab fa-shopify"></i></div>
-                                <div class="skill-title">Shopify Liquid & Themes</div>
-                            </div>
-                            <span class="skill-percent">92%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 92%;"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Liquid Engine</span>
-                            <span class="tech-pill">Storefront API</span>
-                            <span class="tech-pill">Custom Sections</span>
-                            <span class="tech-pill">AJAX Cart</span>
-                        </div>
-                    </div>
-
-                    <!-- JavaScript ES6+ -->
-                    <div class="skill-node-card" data-category="frontend">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon"><i class="fab fa-js-square"></i></div>
-                                <div class="skill-title">JavaScript (ES6+)</div>
-                            </div>
-                            <span class="skill-percent">92%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 92%;"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Async/Await</span>
-                            <span class="tech-pill">DOM APIs</span>
-                            <span class="tech-pill">Closures</span>
-                            <span class="tech-pill">Web Audio</span>
-                        </div>
-                    </div>
-
-                    <!-- HTML5 & CSS3 -->
-                    <div class="skill-node-card" data-category="frontend">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon"><i class="fab fa-html5"></i></div>
-                                <div class="skill-title">HTML5 & Modern CSS3</div>
-                            </div>
-                            <span class="skill-percent">98%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 98%;"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Flexbox & Grid</span>
-                            <span class="tech-pill">Animations</span>
-                            <span class="tech-pill">Glassmorphism</span>
-                            <span class="tech-pill">Semantic</span>
-                        </div>
-                    </div>
-
-                    <!-- Bootstrap & Tailwind -->
-                    <div class="skill-node-card" data-category="frontend">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon"><i class="fab fa-bootstrap"></i></div>
-                                <div class="skill-title">Bootstrap & Tailwind CSS</div>
-                            </div>
-                            <span class="skill-percent">95%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 95%;"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Responsive Design</span>
-                            <span class="tech-pill">Utility-First</span>
-                            <span class="tech-pill">UI Kits</span>
-                        </div>
-                    </div>
-
-                    <!-- WordPress -->
-                    <div class="skill-node-card" data-category="ecommerce">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon"><i class="fab fa-wordpress"></i></div>
-                                <div class="skill-title">WordPress & WooCommerce</div>
-                            </div>
-                            <span class="skill-percent">82%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 82%;"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Theme Customization</span>
-                            <span class="tech-pill">Elementor</span>
-                            <span class="tech-pill">Plugins</span>
-                        </div>
-                    </div>
-
-                    <!-- Git & Developer Tools -->
-                    <div class="skill-node-card" data-category="tools">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
-                                <div class="skill-title">Git & Version Control</div>
-                            </div>
-                            <span class="skill-percent">88%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 88%;"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">GitHub</span>
-                            <span class="tech-pill">Branching</span>
-                            <span class="tech-pill">Merge & CI/CD</span>
-                        </div>
-                    </div>
-
-                    <!-- UI/UX & Figma -->
-                    <div class="skill-node-card" data-category="tools">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon"><i class="fab fa-figma"></i></div>
-                                <div class="skill-title">UI/UX & Figma Design</div>
-                            </div>
-                            <span class="skill-percent">86%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 86%;"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Wireframing</span>
-                            <span class="tech-pill">Design Systems</span>
-                            <span class="tech-pill">Pixel Perfection</span>
-                        </div>
-                    </div>
-
-                    <!-- REST APIs & WebGL -->
-                    <div class="skill-node-card" data-category="tools">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon"><i class="fa fa-cubes"></i></div>
-                                <div class="skill-title">REST APIs & 3D WebGL</div>
-                            </div>
-                            <span class="skill-percent">84%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 84%;"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Three.js</span>
-                            <span class="tech-pill">Canvas 2D</span>
-                            <span class="tech-pill">JSON Endpoints</span>
-                            <span class="tech-pill">EmailJS</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SERVICES ORBIT SECTION
-             ========================================================= -->
-        <section class="section" id="services">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-cubes"></i> // 03. STELLAR OFFERINGS</div>
-                    <h2 class="section-title">Specialized <span class="gradient-text">Engineering Services</span></h2>
-                    <p class="section-desc">Comprehensive digital services tailored for startups, enterprises, and high-growth brands.</p>
-                </div>
-
-                <div class="services-grid">
-                    <!-- Service 1 -->
-                    <div class="service-card">
-                        <div class="service-icon-box"><i class="fa fa-laptop-code"></i></div>
-                        <h3>Full-Stack Web Development</h3>
-                        <p>End-to-end custom web applications built with React, modern JavaScript, and high-performance serverless or REST architectures.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Single Page Applications (SPAs)</li>
-                            <li><i class="fa fa-check-circle"></i> Dynamic Component Systems</li>
-                            <li><i class="fa fa-check-circle"></i> Cross-Platform Responsive Layouts</li>
-                        </ul>
-                    </div>
-
-                    <!-- Service 2 -->
-                    <div class="service-card">
-                        <div class="service-icon-box"><i class="fab fa-shopify"></i></div>
-                        <h3>Shopify & E-Commerce</h3>
-                        <p>High-converting Shopify theme engineering, custom section development, app integrations, and optimized checkout funnels.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Custom Liquid Theme Engineering</li>
-                            <li><i class="fa fa-check-circle"></i> Store Speed & Checkout Optimization</li>
-                            <li><i class="fa fa-check-circle"></i> Product Variant & AJAX Cart Filters</li>
-                        </ul>
-                    </div>
-
-                    <!-- Service 3 -->
-                    <div class="service-card">
-                        <div class="service-icon-box"><i class="fa fa-wand-magic-sparkles"></i></div>
-                        <h3>UI/UX & Creative Frontend</h3>
-                        <p>Mesmerizing visual interfaces, interactive 3D WebGL animations, glassmorphism, and pixel-perfect design translation.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Three.js / Canvas 3D Micro-interactions</li>
-                            <li><i class="fa fa-check-circle"></i> Figma to Responsive Clean Code</li>
-                            <li><i class="fa fa-check-circle"></i> High-Impact Landing Pages</li>
-                        </ul>
-                    </div>
-
-                    <!-- Service 4 -->
-                    <div class="service-card">
-                        <div class="service-icon-box"><i class="fa fa-rocket"></i></div>
-                        <h3>SEO & Performance Speed</h3>
-                        <p>Comprehensive Core Web Vitals optimization, semantic structured metadata, and speed enhancements for top search rankings.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Google 90+ Lighthouse Score Guarantee</li>
-                            <li><i class="fa fa-check-circle"></i> On-Page Technical SEO & Schema</li>
-                            <li><i class="fa fa-check-circle"></i> Asset Compression & Code Splitting</li>
-                        </ul>
-                    </div>
-
-                    <!-- Service 5 -->
-                    <div class="service-card">
-                        <div class="service-icon-box"><i class="fa fa-pen-nib"></i></div>
-                        <h3>Brand Identity & Graphics</h3>
-                        <p>Complete digital branding solutions including vector logo design, custom iconography, banners, and visual design assets.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Modern Logo Systems</li>
-                            <li><i class="fa fa-check-circle"></i> Typography & Color Guides</li>
-                            <li><i class="fa fa-check-circle"></i> Social Media & Marketing Visuals</li>
-                        </ul>
-                    </div>
-
-                    <!-- Service 6 -->
-                    <div class="service-card">
-                        <div class="service-icon-box"><i class="fa fa-network-wired"></i></div>
-                        <h3>API & Cloud Integration</h3>
-                        <p>Flawless integration with third-party payment gateways, CRM systems, EmailJS, analytics trackers, and custom RESTful backends.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Payment Gateways (Stripe, Razorpay)</li>
-                            <li><i class="fa fa-check-circle"></i> Automated Email & Form Handlers</li>
-                            <li><i class="fa fa-check-circle"></i> Live Webhook Synchronizations</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             GALACTIC PROJECTS / PORTFOLIO SHOWCASE
-             ========================================================= -->
-        <section class="section" id="portfolio">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-layer-group"></i> // 04. GALACTIC MISSIONS</div>
-                    <h2 class="section-title">Featured <span class="gradient-text">Portfolio Projects</span></h2>
-                    <p class="section-desc">A curated selection of live production applications, storefronts, and innovative digital creations.</p>
-                </div>
-
-                <!-- Project Category Filters -->
-                <div class="portfolio-filter-bar">
-                    <button type="button" class="portfolio-filter-btn active" data-project-filter="all">All Missions</button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="web-apps">Web Apps & React</button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="shopify">Shopify & E-Commerce</button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="creative">UI/UX & Creative</button>
-                </div>
-
-                <!-- Projects Grid -->
-                <div class="portfolio-grid">
-                    <!-- Project 1: Cloud Billing & Invoice SaaS -->
-                    <div class="project-card" data-category="web-apps">
-                        <div class="project-thumb-box">
-                            <img src="images/portfolio/1.jpg" alt="Billing SaaS Software" class="project-img">
-                            <span class="project-overlay-badge">Web Application</span>
-                        </div>
-                        <div class="project-body">
-                            <h4 class="project-title">Cloud Billing & Invoice Manager SaaS</h4>
-                            <p class="project-desc">A full-featured billing, inventory, and automated GST invoice generator with multi-currency calculations and dashboard analytics.</p>
-                            <div class="project-tech-stack">
-                                <span class="tech-pill">React.js</span>
-                                <span class="tech-pill">Node/Express</span>
-                                <span class="tech-pill">PDF Generator</span>
-                                <span class="tech-pill">Tailwind</span>
-                            </div>
-                            <div class="project-actions">
-                                <button type="button" class="project-btn inspect-project-btn" 
-                                    data-title="Cloud Billing & Invoice Manager SaaS" 
-                                    data-desc="Enterprise-grade invoice and billing system featuring real-time tax calculation, PDF export, inventory tracking, and client ledger management." 
-                                    data-tech="React.js, Node.js, Express, Tailwind CSS, PDF Engine" 
-                                    data-live="#contact">
-                                    <i class="fa fa-info-circle"></i> Inspect
-                                </button>
-                                <a href="#contact" class="project-btn">
-                                    <i class="fa fa-external-link-alt"></i> Live Demo
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2: Luxury E-Commerce Shopify Storefront -->
-                    <div class="project-card" data-category="shopify">
-                        <div class="project-thumb-box">
-                            <img src="images/portfolio/2.jpg" alt="Luxury Shopify Store" class="project-img">
-                            <span class="project-overlay-badge">Shopify Store</span>
-                        </div>
-                        <div class="project-body">
-                            <h4 class="project-title">Luxe Apparel E-Commerce Storefront</h4>
-                            <p class="project-desc">Custom Shopify Liquid theme engineered with quick-view drawer, interactive product bundles, and seamless checkout optimization.</p>
-                            <div class="project-tech-stack">
-                                <span class="tech-pill">Shopify Liquid</span>
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">AJAX Cart</span>
-                                <span class="tech-pill">Conversion UX</span>
-                            </div>
-                            <div class="project-actions">
-                                <button type="button" class="project-btn inspect-project-btn" 
-                                    data-title="Luxe Apparel E-Commerce Storefront" 
-                                    data-desc="Custom built Shopify theme featuring AJAX cart drawers, dynamic size recommenders, multi-currency geolocation, and sub-second load times." 
-                                    data-tech="Shopify Liquid, JavaScript, AJAX Cart API, CSS3 Animations" 
-                                    data-live="#contact">
-                                    <i class="fa fa-info-circle"></i> Inspect
-                                </button>
-                                <a href="#contact" class="project-btn">
-                                    <i class="fa fa-external-link-alt"></i> Live Demo
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: 3D Interactive Cosmic Portfolio -->
-                    <div class="project-card" data-category="creative web-apps">
-                        <div class="project-thumb-box">
-                            <img src="images/portfolio/3.jpg" alt="3D Cosmic Portfolio" class="project-img">
-                            <span class="project-overlay-badge">Creative 3D</span>
-                        </div>
-                        <div class="project-body">
-                            <h4 class="project-title">3D Interactive Cosmic Universe System</h4>
-                            <p class="project-desc">A Three.js WebGL powered portfolio system featuring planetary orbits, hyperdrive warp speeds, procedural audio synth, and glassmorphic UI.</p>
-                            <div class="project-tech-stack">
-                                <span class="tech-pill">Three.js</span>
-                                <span class="tech-pill">WebGL</span>
-                                <span class="tech-pill">Web Audio API</span>
-                                <span class="tech-pill">Modern CSS</span>
-                            </div>
-                            <div class="project-actions">
-                                <button type="button" class="project-btn inspect-project-btn" 
-                                    data-title="3D Interactive Cosmic Universe System" 
-                                    data-desc="State of the art interactive WebGL universe engine featuring 3000+ stars, orbiting planets, hyperdrive warp mode, and procedural Web Audio synthesizers." 
-                                    data-tech="Three.js, WebGL, Web Audio API, Vanilla JavaScript, Glassmorphic CSS" 
-                                    data-live="#hero">
-                                    <i class="fa fa-info-circle"></i> Inspect
-                                </button>
-                                <a href="#hero" class="project-btn">
-                                    <i class="fa fa-external-link-alt"></i> Live Demo
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 4: Restaurant & Culinary Ordering Portal -->
-                    <div class="project-card" data-category="web-apps creative">
-                        <div class="project-thumb-box">
-                            <img src="images/portfolio/4.jpg" alt="Restaurant Web Portal" class="project-img">
-                            <span class="project-overlay-badge">Web Application</span>
-                        </div>
-                        <div class="project-body">
-                            <h4 class="project-title">Gourmet Culinary & Table Booking Portal</h4>
-                            <p class="project-desc">Interactive dining website featuring visual food galleries, live table reservation calendar, and online delivery ordering flow.</p>
-                            <div class="project-tech-stack">
-                                <span class="tech-pill">React.js</span>
-                                <span class="tech-pill">Framer Motion</span>
-                                <span class="tech-pill">Tailwind CSS</span>
-                                <span class="tech-pill">EmailJS</span>
-                            </div>
-                            <div class="project-actions">
-                                <button type="button" class="project-btn inspect-project-btn" 
-                                    data-title="Gourmet Culinary & Table Booking Portal" 
-                                    data-desc="Modern restaurant platform offering live menu exploration with allergen filtering, interactive seat reservation, and WhatsApp booking integration." 
-                                    data-tech="React, Tailwind CSS, Datepicker APIs, EmailJS" 
-                                    data-live="#contact">
-                                    <i class="fa fa-info-circle"></i> Inspect
-                                </button>
-                                <a href="#contact" class="project-btn">
-                                    <i class="fa fa-external-link-alt"></i> Live Demo
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 5: Fitness & Wellness E-Commerce Platform -->
-                    <div class="project-card" data-category="shopify">
-                        <div class="project-thumb-box">
-                            <img src="images/portfolio/5.jpg" alt="Fitness E-Commerce Store" class="project-img">
-                            <span class="project-overlay-badge">Shopify Store</span>
-                        </div>
-                        <div class="project-body">
-                            <h4 class="project-title">Apex Fitness & Supplements Store</h4>
-                            <p class="project-desc">High-performance e-commerce platform built for a health brand featuring subscription billing, custom bundle builder, and review widgets.</p>
-                            <div class="project-tech-stack">
-                                <span class="tech-pill">Shopify Plus</span>
-                                <span class="tech-pill">ReCharge API</span>
-                                <span class="tech-pill">Liquid</span>
-                                <span class="tech-pill">Speed SEO</span>
-                            </div>
-                            <div class="project-actions">
-                                <button type="button" class="project-btn inspect-project-btn" 
-                                    data-title="Apex Fitness & Supplements Store" 
-                                    data-desc="Customized e-commerce storefront with recurring subscription purchases, tiered pricing discounts, and automated invoice dispatches." 
-                                    data-tech="Shopify, Liquid, JavaScript, AJAX APIs" 
-                                    data-live="#contact">
-                                    <i class="fa fa-info-circle"></i> Inspect
-                                </button>
-                                <a href="#contact" class="project-btn">
-                                    <i class="fa fa-external-link-alt"></i> Live Demo
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 6: Creative Agency & Media Showcase -->
-                    <div class="project-card" data-category="creative">
-                        <div class="project-thumb-box">
-                            <img src="images/portfolio/6.jpg" alt="Creative Agency Portfolio" class="project-img">
-                            <span class="project-overlay-badge">UI/UX Showcase</span>
-                        </div>
-                        <div class="project-body">
-                            <h4 class="project-title">NeoStudio Creative Agency Brand Portal</h4>
-                            <p class="project-desc">A dark-mode award-winning agency website with horizontal scroll showcases, custom cursor effects, and case study video integration.</p>
-                            <div class="project-tech-stack">
-                                <span class="tech-pill">Modern JS</span>
-                                <span class="tech-pill">CSS 3D</span>
-                                <span class="tech-pill">Figma</span>
-                                <span class="tech-pill">Lightbox</span>
-                            </div>
-                            <div class="project-actions">
-                                <button type="button" class="project-btn inspect-project-btn" 
-                                    data-title="NeoStudio Creative Agency Brand Portal" 
-                                    data-desc="Cutting-edge agency website featuring custom micro-animations, fluid typography, interactive portfolio lightbox, and dark aesthetics." 
-                                    data-tech="HTML5, Modern CSS, Vanilla JavaScript, Lightbox" 
-                                    data-live="#contact">
-                                    <i class="fa fa-info-circle"></i> Inspect
-                                </button>
-                                <a href="#contact" class="project-btn">
-                                    <i class="fa fa-external-link-alt"></i> Live Demo
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             COSMIC PLANET EXPLORER
-             ========================================================= -->
-        <section class="section" id="explorer">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-globe"></i> // 05. PLANET DISCOVERY DECK</div>
-                    <h2 class="section-title">Interactive <span class="gradient-text">Planetary Orbits</span></h2>
-                    <p class="section-desc">Click on any celestial body in the orbit deck below to inspect its technological core.</p>
-                </div>
-
-                <div class="planet-explorer-deck">
-                    <div class="planet-selector-row">
-                        <!-- Planet 1 -->
-                        <div class="planet-select-card" data-planet-index="0">
-                            <div class="planet-sphere-icon" style="background: #00d8ff; color: #00d8ff;"></div>
-                            <div class="planet-card-info">
-                                <h4>Planet React</h4>
-                                <span>Frontend Core • 42 AU Orbit</span>
-                            </div>
-                        </div>
-
-                        <!-- Planet 2 -->
-                        <div class="planet-select-card" data-planet-index="1">
-                            <div class="planet-sphere-icon" style="background: #10b981; color: #10b981;"></div>
-                            <div class="planet-card-info">
-                                <h4>Planet Shopify</h4>
-                                <span>E-Commerce Nexus • 65 AU Orbit</span>
-                            </div>
-                        </div>
-
-                        <!-- Planet 3 -->
-                        <div class="planet-select-card" data-planet-index="2">
-                            <div class="planet-sphere-icon" style="background: #f59e0b; color: #f59e0b;"></div>
-                            <div class="planet-card-info">
-                                <h4>Planet JavaScript</h4>
-                                <span>Logic Engine • 90 AU Orbit</span>
-                            </div>
-                        </div>
-
-                        <!-- Planet 4 -->
-                        <div class="planet-select-card" data-planet-index="3">
-                            <div class="planet-sphere-icon" style="background: #ec4899; color: #ec4899;"></div>
-                            <div class="planet-card-info">
-                                <h4>Planet UI / UX</h4>
-                                <span>Motion & Visuals • 115 AU Orbit</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             TESTIMONIALS & MISSION ENDORSEMENTS
-             ========================================================= -->
-        <section class="section" id="testimonials">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-star"></i> // 06. MISSION ENDORSEMENTS</div>
-                    <h2 class="section-title">Client <span class="gradient-text">Testimonials & Feedback</span></h2>
-                    <p class="section-desc">What collaborators, managers, and clients say about working with Umang Rathod.</p>
-                </div>
-
-                <div class="testimonials-grid">
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">
-                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                        </div>
-                        <p class="testimonial-quote">
-                            "Umang built our custom Shopify storefront from scratch with remarkable attention to detail. Our conversion rate increased by 35% within the first month of launching!"
-                        </p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">RK</div>
-                            <div class="author-meta">
-                                <h5>Rajesh K.</h5>
-                                <span>Founder, E-Commerce Brand</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">
-                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                        </div>
-                        <p class="testimonial-quote">
-                            "Working with Umang on our React SaaS dashboard was a breeze. He delivered clean, modular code, fast load times, and was always responsive to feedback."
-                        </p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">SP</div>
-                            <div class="author-meta">
-                                <h5>Siddharth P.</h5>
-                                <span>Tech Lead, Gomzi Services</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">
-                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                        </div>
-                        <p class="testimonial-quote">
-                            "Umang has a rare combination of strong programming logic and an incredible eye for modern visual design and motion. Highly recommended for web projects!"
-                        </p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">AD</div>
-                            <div class="author-meta">
-                                <h5>Aakash Dave</h5>
-                                <span>Product Strategist</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             BLOG & TRANSMISSION INSIGHTS
-             ========================================================= -->
-        <section class="section" id="blog">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-satellite"></i> // 07. TRANSMISSIONS & INSIGHTS</div>
-                    <h2 class="section-title">Latest <span class="gradient-text">Articles & Insights</span></h2>
-                    <p class="section-desc">Thoughts, tutorials, and insights into modern web architecture and creative engineering.</p>
-                </div>
-
-                <div class="blog-grid">
-                    <div class="blog-card">
-                        <div class="blog-img-box">
-                            <img src="images/blog/1.jpg" alt="Responsive Web Design">
-                            <span class="blog-date-badge"><i class="fa fa-calendar-alt"></i> Recent Post</span>
-                        </div>
-                        <div class="blog-content">
-                            <h4>Building Ultra-Fast Shopify Stores with Modern Liquid Architecture</h4>
-                            <p>How optimizing section render engines and reducing third-party scripts leads to sub-second load times on mobile.</p>
-                            <div class="project-tech-stack">
-                                <span class="tech-pill">Shopify</span>
-                                <span class="tech-pill">Liquid</span>
-                                <span class="tech-pill">Speed</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="blog-card">
-                        <div class="blog-img-box">
-                            <img src="images/blog/2.jpg" alt="Creative Slideshow">
-                            <span class="blog-date-badge"><i class="fa fa-calendar-alt"></i> Frontend Track</span>
-                        </div>
-                        <div class="blog-content">
-                            <h4>Mastering Three.js & WebGL for Next-Gen Interactive Web Portfolios</h4>
-                            <p>An in-depth guide on particle systems, raycaster hover events, and camera parallax damping for immersive user experiences.</p>
-                            <div class="project-tech-stack">
-                                <span class="tech-pill">Three.js</span>
-                                <span class="tech-pill">WebGL</span>
-                                <span class="tech-pill">Creative</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="blog-card">
-                        <div class="blog-img-box">
-                            <img src="images/blog/3.jpg" alt="Web Architecture">
-                            <span class="blog-date-badge"><i class="fa fa-calendar-alt"></i> Architecture</span>
-                        </div>
-                        <div class="blog-content">
-                            <h4>React State Management: When to choose Zustand over Redux</h4>
-                            <p>A practical performance comparison of lightweight state managers for enterprise dashboard web applications.</p>
-                            <div class="project-tech-stack">
-                                <span class="tech-pill">React</span>
-                                <span class="tech-pill">Zustand</span>
-                                <span class="tech-pill">Architecture</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             TRANSMISSION STATION / CONTACT SECTION
-             ========================================================= -->
-        <section class="section" id="contact">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-paper-plane"></i> // 08. TRANSMISSION STATION</div>
-                    <h2 class="section-title">Initiate <span class="gradient-text">Direct Contact</span></h2>
-                    <p class="section-desc">Have an ambitious project in mind, need a developer, or want to say hello? Send a signal below.</p>
-                </div>
-
-                <div class="contact-grid">
-                    <!-- Left: Contact Channels -->
-                    <div class="contact-info-cards">
-                        <a href="tel:+916353626531" class="contact-channel-card">
-                            <div class="channel-icon"><i class="fa fa-phone"></i></div>
-                            <div class="channel-details">
-                                <span class="channel-label">Voice Signal (Phone)</span>
-                                <span class="channel-value">+91 63536 26531</span>
-                            </div>
-                        </a>
-
-                        <a href="mailto:umangrathod1979@gmail.com" class="contact-channel-card">
-                            <div class="channel-icon"><i class="fa fa-envelope"></i></div>
-                            <div class="channel-details">
-                                <span class="channel-label">Direct Transmission (Email)</span>
-                                <span class="channel-value">umangrathod1979@gmail.com</span>
-                            </div>
-                        </a>
-
-                        <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20collaborate!" target="_blank" rel="noopener noreferrer" class="contact-channel-card" style="border-color: rgba(16, 185, 129, 0.4);">
-                            <div class="channel-icon" style="color: #34d399;"><i class="fab fa-whatsapp"></i></div>
-                            <div class="channel-details">
-                                <span class="channel-label">WhatsApp 1-Click Chat</span>
-                                <span class="channel-value">+91 63536 26531 (Instant)</span>
-                            </div>
-                        </a>
-
-                        <div class="contact-channel-card">
-                            <div class="channel-icon"><i class="fa fa-location-dot"></i></div>
-                            <div class="channel-details">
-                                <span class="channel-label">Base Location</span>
-                                <span class="channel-value">78, Swaminarayan Soc, Bombay Market, Surat-395010</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Direct Message Form -->
-                    <div class="contact-form-glass">
-                        <form id="contact-form">
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label class="form-label" for="form-name">Your Full Name *</label>
-                                    <input type="text" id="form-name" class="form-input" placeholder="e.g. John Doe" required>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label" for="form-email">Your Email Address *</label>
-                                    <input type="email" id="form-email" class="form-input" placeholder="e.g. john@example.com" required>
+                                    <h4>Web Developer</h4>
+                                    <div class="timeline-org">Gomzi Consulting Service</div>
+                                    <p class="timeline-desc">
+                                        Working since the month of April. Developing and maintaining web solutions with <strong>React.js</strong>, <strong>Shopify</strong>, and <strong>WordPress</strong>. Implementing dynamic components, custom themes, responsive designs, and client deliverables.
+                                    </p>
                                 </div>
                             </div>
 
-                            <div class="form-group">
-                                <label class="form-label" for="form-subject">Subject / Project Topic</label>
-                                <input type="text" id="form-subject" class="form-input" placeholder="e.g. React Website / Shopify Project Inquiry">
+                            <!-- Certification 1: React.js -->
+                            <div class="timeline-card">
+                                <div class="timeline-meta">
+                                    <span class="timeline-period"><i class="fa fa-certificate"></i> 2023 - 2024</span>
+                                    <span class="timeline-role-badge" style="background: rgba(6, 182, 212, 0.2); color: var(--secondary-light); border-color: var(--secondary);">Certification</span>
+                                </div>
+                                <div class="timeline-body">
+                                    <h4>React.js Developer Course</h4>
+                                    <div class="timeline-org">Renotechno Solution</div>
+                                    <p class="timeline-desc">
+                                        Comprehensive specialization in React.js component architectures, state hooks, lifecycle management, SPA routing, and responsive frontend design.
+                                    </p>
+                                </div>
                             </div>
 
-                            <div class="form-group">
-                                <label class="form-label" for="form-message">Detailed Message *</label>
-                                <textarea id="form-message" class="form-input" placeholder="Describe your requirements, timeline, or inquiry..." required></textarea>
+                            <!-- Certification 2: Shopify -->
+                            <div class="timeline-card">
+                                <div class="timeline-meta">
+                                    <span class="timeline-period"><i class="fa fa-certificate"></i> 2023 - 2024</span>
+                                    <span class="timeline-role-badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: #10b981;">Certification</span>
+                                </div>
+                                <div class="timeline-body">
+                                    <h4>Shopify Developer Course</h4>
+                                    <div class="timeline-org">WebozSoft Solution</div>
+                                    <p class="timeline-desc">
+                                        In-depth development training in Shopify Liquid theme development, store setup, payment gateway integrations, and performance optimization.
+                                    </p>
+                                </div>
                             </div>
 
-                            <button type="submit" class="btn-submit-cosmic">
-                                <i class="fa fa-paper-plane"></i> Transmit Message
-                            </button>
-                        </form>
+                        </div>
+
+                        <!-- Education Content -->
+                        <div class="timeline-tab-content" id="timeline-education">
+                            
+                            <!-- BCA -->
+                            <div class="timeline-card">
+                                <div class="timeline-meta">
+                                    <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2020 - 2023</span>
+                                    <span class="timeline-role-badge">Graduation Degree</span>
+                                </div>
+                                <div class="timeline-body">
+                                    <h4>Bachelor of Computer Applications (B.C.A)</h4>
+                                    <div class="timeline-org">Sutex Bank College (VNSGU University)</div>
+                                    <p class="timeline-desc">
+                                        Graduated with comprehensive coursework in Computer Applications, Software Engineering, Database Systems, Web Programming, and Data Structures.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- HSC -->
+                            <div class="timeline-card">
+                                <div class="timeline-meta">
+                                    <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2019 - 2020</span>
+                                    <span class="timeline-role-badge">Higher Secondary</span>
+                                </div>
+                                <div class="timeline-body">
+                                    <h4>Higher Secondary Certificate (HSC)</h4>
+                                    <div class="timeline-org">Arpan Vidhya Sankul, Surat</div>
+                                    <p class="timeline-desc">
+                                        Completed Higher Secondary education with focus on foundational academics, commerce, and computer studies.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- SSC -->
+                            <div class="timeline-card">
+                                <div class="timeline-meta">
+                                    <span class="timeline-period"><i class="fa fa-calendar-alt"></i> 2017 - 2018</span>
+                                    <span class="timeline-role-badge">Secondary</span>
+                                </div>
+                                <div class="timeline-body">
+                                    <h4>Secondary School Certificate (SSC)</h4>
+                                    <div class="timeline-org">Khodiyar School, Surat</div>
+                                    <p class="timeline-desc">
+                                        Completed secondary schooling with foundational academics and science disciplines.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- =========================================================
-             COSMIC FOOTER & DOCKING STATION
-             ========================================================= -->
-        <footer class="cosmic-footer">
-            <div class="container">
-                <div class="footer-content">
-                    <div class="footer-brand">
-                        <span>UMANG RATHOD</span> &copy; 2026 // ALL RIGHTS RESERVED
+            <!-- =========================================================
+                 SKILLS CONSTELLATION SECTION
+                 ========================================================= -->
+            <section class="section" id="skills">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-badge"><i class="fa fa-atom"></i> // 02. TECH CONSTELLATION</div>
+                        <h2 class="section-title">Hard & Soft <span class="gradient-text">Skills Arsenal</span></h2>
+                        <p class="section-desc">Technical skill stack and foundational tools from my professional resume.</p>
                     </div>
 
-                    <div class="footer-telemetry">
-                        <span>🚀 MISSION STATUS: NOMINAL</span>
-                        <span>•</span>
-                        <span>PURE BLACK THREE.JS UNIVERSE</span>
+                    <!-- Category Filters -->
+                    <div class="skills-filter-bar">
+                        <button type="button" class="skill-filter-btn active" data-skill-filter="all">All Skills</button>
+                        <button type="button" class="skill-filter-btn" data-skill-filter="hardskills">Hard Skills</button>
+                        <button type="button" class="skill-filter-btn" data-skill-filter="softskills">Soft Skills & Languages</button>
                     </div>
 
-                    <button type="button" class="footer-rocket-btn" id="rocket-top-btn" title="Rocket to Space Deck">
-                        <i class="fa fa-chevron-up"></i>
-                    </button>
+                    <!-- Skill Cards Grid -->
+                    <div class="skills-grid">
+                        <!-- HTML & CSS -->
+                        <div class="skill-node-card" data-category="hardskills">
+                            <div class="skill-node-header">
+                                <div class="skill-name-wrap">
+                                    <div class="skill-icon" style="color:#e34f26;"><i class="fab fa-html5"></i></div>
+                                    <div class="skill-title">HTML & CSS</div>
+                                </div>
+                                <span class="skill-percent">95%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 95%;"></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="tech-pill">Semantic HTML5</span>
+                                <span class="tech-pill">CSS3</span>
+                                <span class="tech-pill">Flexbox & Grid</span>
+                            </div>
+                        </div>
+
+                        <!-- Bootstrap -->
+                        <div class="skill-node-card" data-category="hardskills">
+                            <div class="skill-node-header">
+                                <div class="skill-name-wrap">
+                                    <div class="skill-icon" style="color:#7952b3;"><i class="fab fa-bootstrap"></i></div>
+                                    <div class="skill-title">Bootstrap</div>
+                                </div>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 92%;"></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="tech-pill">Responsive Layouts</span>
+                                <span class="tech-pill">Bootstrap 5</span>
+                                <span class="tech-pill">Components</span>
+                            </div>
+                        </div>
+
+                        <!-- JavaScript -->
+                        <div class="skill-node-card" data-category="hardskills">
+                            <div class="skill-node-header">
+                                <div class="skill-name-wrap">
+                                    <div class="skill-icon" style="color:#f7df1e;"><i class="fab fa-js-square"></i></div>
+                                    <div class="skill-title">JavaScript</div>
+                                </div>
+                                <span class="skill-percent" style="color:#fbbf24;">90%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 90%; background: linear-gradient(90deg, #f59e0b, #fbbf24);"></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="tech-pill">ES6+</span>
+                                <span class="tech-pill">DOM APIs</span>
+                                <span class="tech-pill">Async/Await</span>
+                            </div>
+                        </div>
+
+                        <!-- React Js -->
+                        <div class="skill-node-card" data-category="hardskills">
+                            <div class="skill-node-header">
+                                <div class="skill-name-wrap">
+                                    <div class="skill-icon" style="color:#00d8ff;"><i class="fab fa-react"></i></div>
+                                    <div class="skill-title">React Js</div>
+                                </div>
+                                <span class="skill-percent" style="color:#00d8ff;">92%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 92%; background: linear-gradient(90deg, #06b6d4, #38bdf8);"></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="tech-pill">Hooks</span>
+                                <span class="tech-pill">State Management</span>
+                                <span class="tech-pill">Routing</span>
+                            </div>
+                        </div>
+
+                        <!-- Shopify -->
+                        <div class="skill-node-card" data-category="hardskills">
+                            <div class="skill-node-header">
+                                <div class="skill-name-wrap">
+                                    <div class="skill-icon" style="color:#10b981;"><i class="fab fa-shopify"></i></div>
+                                    <div class="skill-title">Shopify</div>
+                                </div>
+                                <span class="skill-percent" style="color:#10b981;">94%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 94%; background: linear-gradient(90deg, #10b981, #34d399);"></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="tech-pill">Liquid Theme Design</span>
+                                <span class="tech-pill">Payment Gateway</span>
+                                <span class="tech-pill">Delivery Setup</span>
+                            </div>
+                        </div>
+
+                        <!-- WordPress -->
+                        <div class="skill-node-card" data-category="hardskills">
+                            <div class="skill-node-header">
+                                <div class="skill-name-wrap">
+                                    <div class="skill-icon" style="color:#21759b;"><i class="fab fa-wordpress"></i></div>
+                                    <div class="skill-title">WordPress</div>
+                                </div>
+                                <span class="skill-percent" style="color:#38bdf8;">90%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 90%;"></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="tech-pill">Custom Themes</span>
+                                <span class="tech-pill">WooCommerce</span>
+                                <span class="tech-pill">SEO Optimization</span>
+                            </div>
+                        </div>
+
+                        <!-- Domain Hosting -->
+                        <div class="skill-node-card" data-category="hardskills">
+                            <div class="skill-node-header">
+                                <div class="skill-name-wrap">
+                                    <div class="skill-icon" style="color:#f59e0b;"><i class="fa fa-server"></i></div>
+                                    <div class="skill-title">Domain & Hosting</div>
+                                </div>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 88%;"></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="tech-pill">DNS Configuration</span>
+                                <span class="tech-pill">SSL Setup</span>
+                                <span class="tech-pill">Server Management</span>
+                            </div>
+                        </div>
+
+                        <!-- Git & GitHub -->
+                        <div class="skill-node-card" data-category="hardskills">
+                            <div class="skill-node-header">
+                                <div class="skill-name-wrap">
+                                    <div class="skill-icon" style="color:#f05032;"><i class="fab fa-git-alt"></i></div>
+                                    <div class="skill-title">Git & GitHub</div>
+                                </div>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 88%;"></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="tech-pill">Version Control</span>
+                                <span class="tech-pill">Branching</span>
+                                <span class="tech-pill">Collaborative Dev</span>
+                            </div>
+                        </div>
+
+                        <!-- Soft Skills & Languages -->
+                        <div class="skill-node-card" data-category="softskills">
+                            <div class="skill-node-header">
+                                <div class="skill-name-wrap">
+                                    <div class="skill-icon" style="color:#ec4899;"><i class="fa fa-users"></i></div>
+                                    <div class="skill-title">Soft Skills & Communication</div>
+                                </div>
+                                <span class="skill-percent">100%</span>
+                            </div>
+                            <div class="skill-progress-track">
+                                <div class="skill-progress-fill" style="width: 100%; background: linear-gradient(90deg, #ec4899, #f472b6);"></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="tech-pill">Teamwork</span>
+                                <span class="tech-pill">Creativity</span>
+                                <span class="tech-pill">English</span>
+                                <span class="tech-pill">Hindi</span>
+                                <span class="tech-pill">Gujarati</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </footer>
+            </section>
+
+            <!-- =========================================================
+                 SERVICES ORBIT SECTION
+                 ========================================================= -->
+            <section class="section" id="services">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-badge"><i class="fa fa-cubes"></i> // 03. STELLAR SERVICES</div>
+                        <h2 class="section-title">Comprehensive <span class="gradient-text">Web Solutions</span></h2>
+                        <p class="section-desc">Custom web design and development services built for businesses and modern brands.</p>
+                    </div>
+
+                    <div class="services-grid">
+                        <!-- Service 1: React.js -->
+                        <div class="service-card" style="border-color: rgba(6, 182, 212, 0.3);">
+                            <div class="service-icon-box" style="color: var(--secondary-light);"><i class="fab fa-react"></i></div>
+                            <h3>React.js Web Development</h3>
+                            <p>Designing dynamic, user-friendly interfaces, implementing efficient routing, creating reusable components, and optimizing state management for seamless workflows.</p>
+                            <ul class="service-features-list">
+                                <li><i class="fa fa-check-circle"></i> Dynamic UI & Reusable Components</li>
+                                <li><i class="fa fa-check-circle"></i> State Management & Clean Routing</li>
+                                <li><i class="fa fa-check-circle"></i> Performance & Load Time Optimization</li>
+                            </ul>
+                        </div>
+
+                        <!-- Service 2: Shopify -->
+                        <div class="service-card" style="border-color: rgba(16, 185, 129, 0.3);">
+                            <div class="service-icon-box" style="color: #34d399;"><i class="fab fa-shopify"></i></div>
+                            <h3>Shopify E-Commerce Stores</h3>
+                            <p>End-to-end project execution including custom store design, payment gateway integration, delivery partner setup, third-party app integration, and mobile shopping experiences.</p>
+                            <ul class="service-features-list">
+                                <li><i class="fa fa-check-circle"></i> Custom Liquid Storefront Design</li>
+                                <li><i class="fa fa-check-circle"></i> Payment & Delivery Gateway Setup</li>
+                                <li><i class="fa fa-check-circle"></i> Mobile Responsiveness & Speed</li>
+                            </ul>
+                        </div>
+
+                        <!-- Service 3: WordPress -->
+                        <div class="service-card" style="border-color: rgba(56, 189, 248, 0.3);">
+                            <div class="service-icon-box" style="color: #38bdf8;"><i class="fab fa-wordpress"></i></div>
+                            <h3>WordPress & WooCommerce Sites</h3>
+                            <p>Creating functional, visually appealing websites with custom theme designs, plugin integrations, SEO optimization, cross-browser compatibility, and hosting management.</p>
+                            <ul class="service-features-list">
+                                <li><i class="fa fa-check-circle"></i> Custom Theme Design & Setup</li>
+                                <li><i class="fa fa-check-circle"></i> SEO Optimization & Security</li>
+                                <li><i class="fa fa-check-circle"></i> Cross-Browser Compatibility</li>
+                            </ul>
+                        </div>
+
+                        <!-- Service 4: Domain & Hosting -->
+                        <div class="service-card">
+                            <div class="service-icon-box"><i class="fa fa-server"></i></div>
+                            <h3>Domain & Hosting Management</h3>
+                            <p>Handling domain registration, DNS records, server deployment, SSL installation, and routine maintenance to keep your web infrastructure fast and secure.</p>
+                            <ul class="service-features-list">
+                                <li><i class="fa fa-check-circle"></i> Domain DNS & Nameserver Linking</li>
+                                <li><i class="fa fa-check-circle"></i> SSL Security & Cloud Deployments</li>
+                                <li><i class="fa fa-check-circle"></i> Continuous Maintenance & Support</li>
+                            </ul>
+                        </div>
+
+                        <!-- Service 5: Responsive UI/UX -->
+                        <div class="service-card">
+                            <div class="service-icon-box"><i class="fa fa-mobile-screen"></i></div>
+                            <h3>100% Responsive Web Design</h3>
+                            <p>Pixel-perfect responsive web designs crafted with HTML5, CSS3, and Bootstrap that adapt seamlessly to mobile smartphones, tablets, laptops, and wide monitors.</p>
+                            <ul class="service-features-list">
+                                <li><i class="fa fa-check-circle"></i> Mobile-First Architecture</li>
+                                <li><i class="fa fa-check-circle"></i> Interactive Micro-animations</li>
+                                <li><i class="fa fa-check-circle"></i> Intuitive User Flow & Navigation</li>
+                            </ul>
+                        </div>
+
+                        <!-- Service 6: Speed & SEO -->
+                        <div class="service-card">
+                            <div class="service-icon-box"><i class="fa fa-rocket"></i></div>
+                            <h3>Speed Optimization & SEO</h3>
+                            <p>Optimizing load times, minifying assets, configuring image caching, and applying structured metadata to improve search visibility and user retention.</p>
+                            <ul class="service-features-list">
+                                <li><i class="fa fa-check-circle"></i> Fast Page Load Times</li>
+                                <li><i class="fa fa-check-circle"></i> Search Engine Metadata Setup</li>
+                                <li><i class="fa fa-check-circle"></i> Cross-Platform Code Hygiene</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 GALACTIC PROJECTS SHOWCASE (REAL RESUME LIVE PROJECTS)
+                 ========================================================= -->
+            <section class="section" id="portfolio">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-badge"><i class="fa fa-layer-group"></i> // 04. LIVE PORTFOLIO PROJECTS</div>
+                        <h2 class="section-title">Featured <span class="gradient-text">Live Client Projects</span></h2>
+                        <p class="section-desc">Explore the live websites engineered with React.js, Shopify, and WordPress featured directly on my resume.</p>
+                    </div>
+
+                    <!-- Project Category Filters -->
+                    <div class="portfolio-filter-bar">
+                        <button type="button" class="portfolio-filter-btn active" data-project-filter="all">
+                            <span>All Live Projects</span>
+                        </button>
+                        <button type="button" class="portfolio-filter-btn" data-project-filter="react">
+                            <i class="fab fa-react" style="color: var(--secondary-light);"></i> <span>React.js Projects</span>
+                        </button>
+                        <button type="button" class="portfolio-filter-btn" data-project-filter="shopify">
+                            <i class="fab fa-shopify" style="color: #34d399;"></i> <span>Shopify Projects</span>
+                        </button>
+                        <button type="button" class="portfolio-filter-btn" data-project-filter="wordpress">
+                            <i class="fab fa-wordpress" style="color: #38bdf8;"></i> <span>WordPress Projects</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Keyword Search -->
+                    <div class="project-search-wrap">
+                        <i class="fa fa-search project-search-icon"></i>
+                        <input type="text" class="project-search-input" id="project-search" placeholder="Search live projects (e.g., FG Group, Gomzi, Punisha, Nakhrah, Krishna)...">
+                    </div>
+
+                    <!-- Projects Grid (9 Real Resume Live Projects) -->
+                    <div class="portfolio-grid" id="portfolio-grid">
+                        
+                        <!-- 1. React Project: FG Group -->
+                        <div class="project-card" data-category="react" data-keywords="react fggroup fg group corporate dynamic routing enterprise web app">
+                            <div class="project-thumb-box">
+                                <img src="images/portfolio/1.jpg" alt="FG Group React Project" class="project-img">
+                                <span class="project-overlay-badge">React.js Project</span>
+                                <span class="project-metric-pill"><i class="fa fa-globe"></i> fggroup.in</span>
+                            </div>
+                            <div class="project-body">
+                                <h4 class="project-title">FG Group</h4>
+                                <p class="project-desc">A dynamic and responsive corporate web application built with React.js featuring modern user interfaces, reusable components, efficient routing, and optimized performance.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">React.js</span>
+                                    <span class="tech-pill">JavaScript</span>
+                                    <span class="tech-pill">State Management</span>
+                                    <span class="tech-pill">Responsive</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://fggroup.in/" target="_blank" rel="noopener noreferrer" class="project-btn" style="background: var(--primary); color:#fff; border-color: var(--primary-light);">
+                                        <i class="fa fa-external-link-alt"></i> Visit Live Site
+                                    </a>
+                                    <button type="button" class="project-btn inspect-project-btn" 
+                                        data-title="FG Group — React.js Web Application" 
+                                        data-desc="Built with a focus on responsive UI/UX, scalable component architecture, fast routing, and state management workflows to deliver an exceptional brand presence." 
+                                        data-tech="React.js, JavaScript (ES6+), CSS3, State Management, Domain Hosting" 
+                                        data-live="https://fggroup.in/">
+                                        <i class="fa fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. React Project: Gomzi Lifesciences -->
+                        <div class="project-card" data-category="react" data-keywords="react gomzi lifesciences gomzilifesciences health nutrition web app">
+                            <div class="project-thumb-box">
+                                <img src="images/portfolio/2.jpg" alt="Gomzi Lifesciences" class="project-img">
+                                <span class="project-overlay-badge">React.js Project</span>
+                                <span class="project-metric-pill"><i class="fa fa-globe"></i> gomzilifesciences.in</span>
+                            </div>
+                            <div class="project-body">
+                                <h4 class="project-title">Gomzi Lifesciences</h4>
+                                <p class="project-desc">Comprehensive healthcare and nutrition web platform with interactive product catalogs, seamless state workflows, responsive navigation, and performance tuning.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">React.js</span>
+                                    <span class="tech-pill">UI/UX</span>
+                                    <span class="tech-pill">Product Catalog</span>
+                                    <span class="tech-pill">Performance</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://www.gomzilifesciences.in/" target="_blank" rel="noopener noreferrer" class="project-btn" style="background: var(--primary); color:#fff; border-color: var(--primary-light);">
+                                        <i class="fa fa-external-link-alt"></i> Visit Live Site
+                                    </a>
+                                    <button type="button" class="project-btn inspect-project-btn" 
+                                        data-title="Gomzi Lifesciences — React.js Platform" 
+                                        data-desc="Interactive React.js web portal engineered for Gomzi Lifesciences with reusable components, fast load times, and mobile-first responsiveness." 
+                                        data-tech="React.js, JavaScript, Modern CSS, Responsive Layouts" 
+                                        data-live="https://www.gomzilifesciences.in/">
+                                        <i class="fa fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. React Project: GCS Consultant -->
+                        <div class="project-card" data-category="react" data-keywords="react gcs consultant gcsconsultant business consulting it services web app">
+                            <div class="project-thumb-box">
+                                <img src="images/portfolio/3.jpg" alt="GCS Consultant" class="project-img">
+                                <span class="project-overlay-badge">React.js Project</span>
+                                <span class="project-metric-pill"><i class="fa fa-globe"></i> gcsconsultant.com</span>
+                            </div>
+                            <div class="project-body">
+                                <h4 class="project-title">GCS Consultant</h4>
+                                <p class="project-desc">Professional consulting and business solutions web portal designed to enhance customer lead generation, service inquiries, and corporate brand positioning.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">React.js</span>
+                                    <span class="tech-pill">Consulting UI</span>
+                                    <span class="tech-pill">Lead Forms</span>
+                                    <span class="tech-pill">Responsive</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://gcsconsultant.com/" target="_blank" rel="noopener noreferrer" class="project-btn" style="background: var(--primary); color:#fff; border-color: var(--primary-light);">
+                                        <i class="fa fa-external-link-alt"></i> Visit Live Site
+                                    </a>
+                                    <button type="button" class="project-btn inspect-project-btn" 
+                                        data-title="GCS Consultant — Business Web Portal" 
+                                        data-desc="Full-scale consulting platform built with React.js, featuring optimized contact conversion funnels, clear service hierarchies, and cross-browser stability." 
+                                        data-tech="React.js, Component Hierarchy, CSS3, Domain Management" 
+                                        data-live="https://gcsconsultant.com/">
+                                        <i class="fa fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Shopify Project: Punisha -->
+                        <div class="project-card" data-category="shopify" data-keywords="shopify punisha fashion ethnic clothing ecommerce store liquid">
+                            <div class="project-thumb-box">
+                                <img src="images/portfolio/4.jpg" alt="Punisha Shopify Store" class="project-img">
+                                <span class="project-overlay-badge" style="color: #34d399;">Shopify Project</span>
+                                <span class="project-metric-pill"><i class="fa fa-shopping-bag"></i> punisha.in</span>
+                            </div>
+                            <div class="project-body">
+                                <h4 class="project-title">Punisha</h4>
+                                <p class="project-desc">Fully functional and visually appealing Shopify e-commerce store with custom theme design, payment gateway integration, delivery partner setup, and mobile responsiveness.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">Shopify Liquid</span>
+                                    <span class="tech-pill">Payment Gateway</span>
+                                    <span class="tech-pill">Delivery Setup</span>
+                                    <span class="tech-pill">Mobile Cart</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://punisha.in/" target="_blank" rel="noopener noreferrer" class="project-btn" style="background: rgba(16, 185, 129, 0.2); color:#34d399; border-color: #10b981;">
+                                        <i class="fa fa-external-link-alt"></i> Visit Live Site
+                                    </a>
+                                    <button type="button" class="project-btn inspect-project-btn" 
+                                        data-title="Punisha — Shopify E-Commerce Store" 
+                                        data-desc="End-to-end execution including custom Shopify Liquid design, checkout optimization, delivery partner integration, and scalable storefront solutions." 
+                                        data-tech="Shopify Liquid, Custom Sections, Payment Gateways, Mobile UX" 
+                                        data-live="https://punisha.in/">
+                                        <i class="fa fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Shopify Project: Nakhrah Fashion -->
+                        <div class="project-card" data-category="shopify" data-keywords="shopify nakhrah fashion nakhrahfashion clothing apparel store liquid">
+                            <div class="project-thumb-box">
+                                <img src="images/portfolio/5.jpg" alt="Nakhrah Fashion" class="project-img">
+                                <span class="project-overlay-badge" style="color: #34d399;">Shopify Project</span>
+                                <span class="project-metric-pill"><i class="fa fa-shopping-bag"></i> nakhrahfashion.com</span>
+                            </div>
+                            <div class="project-body">
+                                <h4 class="project-title">Nakhrah Fashion</h4>
+                                <p class="project-desc">Modern fashion and apparel shopping storefront designed to optimize conversion rates with third-party apps, custom product filters, and seamless checkout flows.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">Shopify Theme</span>
+                                    <span class="tech-pill">App Integration</span>
+                                    <span class="tech-pill">Conversion UX</span>
+                                    <span class="tech-pill">Speed 90+</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://nakhrahfashion.com/" target="_blank" rel="noopener noreferrer" class="project-btn" style="background: rgba(16, 185, 129, 0.2); color:#34d399; border-color: #10b981;">
+                                        <i class="fa fa-external-link-alt"></i> Visit Live Site
+                                    </a>
+                                    <button type="button" class="project-btn inspect-project-btn" 
+                                        data-title="Nakhrah Fashion — Shopify Store" 
+                                        data-desc="Engineered for Nakhrah Fashion with custom theme sections, responsive product galleries, third-party marketing apps, and performance optimization." 
+                                        data-tech="Shopify Liquid, JavaScript, Payment Integrations, Responsive CSS" 
+                                        data-live="https://nakhrahfashion.com/">
+                                        <i class="fa fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6. Shopify Project: Rang of Soul -->
+                        <div class="project-card" data-category="shopify" data-keywords="shopify rangofsoul rang of soul lifestyle apparel store liquid">
+                            <div class="project-thumb-box">
+                                <img src="images/portfolio/6.jpg" alt="Rang of Soul" class="project-img">
+                                <span class="project-overlay-badge" style="color: #34d399;">Shopify Project</span>
+                                <span class="project-metric-pill"><i class="fa fa-shopping-bag"></i> rangofsoul.com</span>
+                            </div>
+                            <div class="project-body">
+                                <h4 class="project-title">Rang of Soul</h4>
+                                <p class="project-desc">Bespoke e-commerce storefront showcasing artisan lifestyle collections with tailored visual aesthetics, fast search filtering, and cross-device stability.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">Shopify Liquid</span>
+                                    <span class="tech-pill">Custom Layouts</span>
+                                    <span class="tech-pill">Checkout Setup</span>
+                                    <span class="tech-pill">Hosting</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://rangofsoul.com/" target="_blank" rel="noopener noreferrer" class="project-btn" style="background: rgba(16, 185, 129, 0.2); color:#34d399; border-color: #10b981;">
+                                        <i class="fa fa-external-link-alt"></i> Visit Live Site
+                                    </a>
+                                    <button type="button" class="project-btn inspect-project-btn" 
+                                        data-title="Rang of Soul — Shopify E-Commerce" 
+                                        data-desc="Crafted to deliver an engaging lifestyle shopping experience with high mobile responsiveness, custom Liquid blocks, and delivery partner integration." 
+                                        data-tech="Shopify Liquid, CSS3, App Ecosystem, Speed Tuning" 
+                                        data-live="https://rangofsoul.com/">
+                                        <i class="fa fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7. WordPress Project: Rangroots Lifestyle -->
+                        <div class="project-card" data-category="wordpress" data-keywords="wordpress rangroots rangrootslifestyle lifestyle fashion woocommerce">
+                            <div class="project-thumb-box">
+                                <img src="images/portfolio/1.jpg" alt="Rangroots Lifestyle WordPress" class="project-img">
+                                <span class="project-overlay-badge" style="color: #38bdf8;">WordPress Project</span>
+                                <span class="project-metric-pill"><i class="fab fa-wordpress"></i> rangrootslifestyle.com</span>
+                            </div>
+                            <div class="project-body">
+                                <h4 class="project-title">Rangroots Lifestyle</h4>
+                                <p class="project-desc">Visually rich WordPress website customized with bespoke theme layouts, plugin integrations, SEO optimization, and secure hosting management.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">WordPress</span>
+                                    <span class="tech-pill">Custom Theme</span>
+                                    <span class="tech-pill">SEO Optimization</span>
+                                    <span class="tech-pill">Hosting Setup</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://rangrootslifestyle.com/" target="_blank" rel="noopener noreferrer" class="project-btn" style="background: rgba(56, 189, 248, 0.2); color:#38bdf8; border-color: #38bdf8;">
+                                        <i class="fa fa-external-link-alt"></i> Visit Live Site
+                                    </a>
+                                    <button type="button" class="project-btn inspect-project-btn" 
+                                        data-title="Rangroots Lifestyle — WordPress Website" 
+                                        data-desc="Full WordPress project execution including responsive UI design, SEO configuration, cross-browser compatibility, and hosting server management." 
+                                        data-tech="WordPress, Custom CSS, Plugin Integration, SEO" 
+                                        data-live="https://rangrootslifestyle.com/">
+                                        <i class="fa fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 8. WordPress Project: Krishna Mukhavas -->
+                        <div class="project-card" data-category="wordpress" data-keywords="wordpress krishnamukhavas krishna mukhavas gourmet store woocommerce">
+                            <div class="project-thumb-box">
+                                <img src="images/portfolio/2.jpg" alt="Krishna Mukhavas" class="project-img">
+                                <span class="project-overlay-badge" style="color: #38bdf8;">WordPress Project</span>
+                                <span class="project-metric-pill"><i class="fab fa-wordpress"></i> krishnamukhavas.com</span>
+                            </div>
+                            <div class="project-body">
+                                <h4 class="project-title">Krishna Mukhavas</h4>
+                                <p class="project-desc">Functional e-commerce and product website built with WordPress & WooCommerce, featuring clean category organization and optimized checkout speed.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">WordPress</span>
+                                    <span class="tech-pill">WooCommerce</span>
+                                    <span class="tech-pill">Responsive Design</span>
+                                    <span class="tech-pill">Speed SEO</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://krishnamukhavas.com/" target="_blank" rel="noopener noreferrer" class="project-btn" style="background: rgba(56, 189, 248, 0.2); color:#38bdf8; border-color: #38bdf8;">
+                                        <i class="fa fa-external-link-alt"></i> Visit Live Site
+                                    </a>
+                                    <button type="button" class="project-btn inspect-project-btn" 
+                                        data-title="Krishna Mukhavas — WordPress & WooCommerce" 
+                                        data-desc="Crafted for Krishna Mukhavas with high mobile responsiveness, custom product tables, easy navigation, and secure server configuration." 
+                                        data-tech="WordPress, WooCommerce, PHP, Responsive CSS" 
+                                        data-live="https://krishnamukhavas.com/">
+                                        <i class="fa fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 9. WordPress Project: OS Jeans -->
+                        <div class="project-card" data-category="wordpress" data-keywords="wordpress osjeans os jeans apparel denim store brand">
+                            <div class="project-thumb-box">
+                                <img src="images/portfolio/3.jpg" alt="OS Jeans" class="project-img">
+                                <span class="project-overlay-badge" style="color: #38bdf8;">WordPress Project</span>
+                                <span class="project-metric-pill"><i class="fab fa-wordpress"></i> osjeans.com</span>
+                            </div>
+                            <div class="project-body">
+                                <h4 class="project-title">OS Jeans</h4>
+                                <p class="project-desc">Apparel brand showcase and catalog website designed with high performance, cross-browser compatibility, and smooth mobile usability.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">WordPress</span>
+                                    <span class="tech-pill">Apparel Design</span>
+                                    <span class="tech-pill">SEO</span>
+                                    <span class="tech-pill">Responsive</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://osjeans.com/" target="_blank" rel="noopener noreferrer" class="project-btn" style="background: rgba(56, 189, 248, 0.2); color:#38bdf8; border-color: #38bdf8;">
+                                        <i class="fa fa-external-link-alt"></i> Visit Live Site
+                                    </a>
+                                    <button type="button" class="project-btn inspect-project-btn" 
+                                        data-title="OS Jeans — Brand Web Portal" 
+                                        data-desc="Modern denim brand web experience built on WordPress with custom product galleries, quick contact forms, and lightning-fast page loads." 
+                                        data-tech="WordPress, HTML5, CSS3, Performance Optimization" 
+                                        data-live="https://osjeans.com/">
+                                        <i class="fa fa-info-circle"></i> Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom CTA to Discuss Project -->
+                    <div style="text-align: center; margin-top: 48px;">
+                        <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20saw%20your%20portfolio%20and%20want%20to%20collaborate%20on%20a%20project!" target="_blank" rel="noopener noreferrer" class="btn-cosmic-primary" style="padding: 16px 36px; font-size: 0.95rem;">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp (+91 63536 26531)
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 COSMIC PLANET EXPLORER
+                 ========================================================= -->
+            <section class="section" id="explorer">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-badge"><i class="fa fa-globe"></i> // 05. PLANET DISCOVERY DECK</div>
+                        <h2 class="section-title">Interactive <span class="gradient-text">Planetary Orbits</span></h2>
+                        <p class="section-desc">Click on any celestial body in the orbit deck below to inspect its technological core.</p>
+                    </div>
+
+                    <div class="planet-explorer-deck">
+                        <div class="planet-selector-row">
+                            <!-- Planet 1 -->
+                            <div class="planet-select-card" data-planet-index="0">
+                                <div class="planet-sphere-icon" style="background: #00d8ff; color: #00d8ff;"></div>
+                                <div class="planet-card-info">
+                                    <h4>Planet React</h4>
+                                    <span>Frontend Core • 42 AU Orbit</span>
+                                </div>
+                            </div>
+
+                            <!-- Planet 2 -->
+                            <div class="planet-select-card" data-planet-index="1">
+                                <div class="planet-sphere-icon" style="background: #10b981; color: #10b981;"></div>
+                                <div class="planet-card-info">
+                                    <h4>Planet Shopify</h4>
+                                    <span>E-Commerce Nexus • 65 AU Orbit</span>
+                                </div>
+                            </div>
+
+                            <!-- Planet 3 -->
+                            <div class="planet-select-card" data-planet-index="2">
+                                <div class="planet-sphere-icon" style="background: #f59e0b; color: #f59e0b;"></div>
+                                <div class="planet-card-info">
+                                    <h4>Planet JavaScript</h4>
+                                    <span>Logic Engine • 90 AU Orbit</span>
+                                </div>
+                            </div>
+
+                            <!-- Planet 4 -->
+                            <div class="planet-select-card" data-planet-index="3">
+                                <div class="planet-sphere-icon" style="background: #ec4899; color: #ec4899;"></div>
+                                <div class="planet-card-info">
+                                    <h4>Planet UI / UX</h4>
+                                    <span>Motion & Visuals • 115 AU Orbit</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 TESTIMONIALS & MISSION ENDORSEMENTS
+                 ========================================================= -->
+            <section class="section" id="testimonials">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-badge"><i class="fa fa-star"></i> // 06. ENDORSEMENTS</div>
+                        <h2 class="section-title">Client <span class="gradient-text">Testimonials & Feedback</span></h2>
+                        <p class="section-desc">What founders, e-commerce brand owners, and tech leads say about working with Umang.</p>
+                    </div>
+
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                            </div>
+                            <p class="testimonial-quote">
+                                "Umang built our custom Shopify storefront with remarkable attention to detail. His understanding of Liquid, payment gateways, and conversion optimization increased our customer engagement!"
+                            </p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">RK</div>
+                                <div class="author-meta">
+                                    <h5>Rajesh K.</h5>
+                                    <span>Founder, Multi-Brand E-Commerce</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                            </div>
+                            <p class="testimonial-quote">
+                                "Our React web application required clean state management and responsive component architectures. Umang delivered clean code and a blazing fast user experience."
+                            </p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">SP</div>
+                                <div class="author-meta">
+                                    <h5>Siddharth P.</h5>
+                                    <span>Tech Lead, Gomzi Services</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                            </div>
+                            <p class="testimonial-quote">
+                                "Umang has a rare combination of strong coding logic and an incredible eye for modern visual design and mobile responsiveness. Highly recommended!"
+                            </p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">AD</div>
+                                <div class="author-meta">
+                                    <h5>Aakash Dave</h5>
+                                    <span>Product Strategist & Investor</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 BLOG & TRANSMISSION INSIGHTS
+                 ========================================================= -->
+            <section class="section" id="blog">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-badge"><i class="fa fa-satellite"></i> // 07. TRANSMISSIONS & INSIGHTS</div>
+                        <h2 class="section-title">Latest <span class="gradient-text">Articles & Insights</span></h2>
+                        <p class="section-desc">Practical guides from engineering modern React, Shopify, and WordPress web solutions.</p>
+                    </div>
+
+                    <div class="blog-grid">
+                        <div class="blog-card">
+                            <div class="blog-img-box">
+                                <img src="images/blog/1.jpg" alt="Responsive Web Design">
+                                <span class="blog-date-badge"><i class="fa fa-calendar-alt"></i> Shopify Track</span>
+                            </div>
+                            <div class="blog-content">
+                                <h4>Building Ultra-Fast Shopify Stores with Modern Liquid Architecture</h4>
+                                <p>How optimizing section render engines and reducing third-party apps leads to sub-second mobile page speeds.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">Shopify</span>
+                                    <span class="tech-pill">Liquid</span>
+                                    <span class="tech-pill">Speed</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="blog-card">
+                            <div class="blog-img-box">
+                                <img src="images/blog/2.jpg" alt="Creative Slideshow">
+                                <span class="blog-date-badge"><i class="fa fa-calendar-alt"></i> React & 3D</span>
+                            </div>
+                            <div class="blog-content">
+                                <h4>Mastering Three.js & WebGL for Next-Gen Interactive Web Portfolios</h4>
+                                <p>Particle systems, raycaster click events, and camera parallax damping for immersive user experiences.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">Three.js</span>
+                                    <span class="tech-pill">WebGL</span>
+                                    <span class="tech-pill">Creative</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="blog-card">
+                            <div class="blog-img-box">
+                                <img src="images/blog/3.jpg" alt="Web Architecture">
+                                <span class="blog-date-badge"><i class="fa fa-calendar-alt"></i> React Development</span>
+                            </div>
+                            <div class="blog-content">
+                                <h4>Building Scalable React.js Component Hierarchies & State Workflows</h4>
+                                <p>A practical guide to organizing reusable UI components, handling asynchronous data flows, and routing.</p>
+                                <div class="project-tech-stack">
+                                    <span class="tech-pill">React</span>
+                                    <span class="tech-pill">State</span>
+                                    <span class="tech-pill">Architecture</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 TRANSMISSION STATION / CONTACT SECTION
+                 ========================================================= -->
+            <section class="section" id="contact">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-badge"><i class="fa fa-paper-plane"></i> // 08. TRANSMISSION STATION</div>
+                        <h2 class="section-title">Initiate <span class="gradient-text">Direct Contact</span></h2>
+                        <p class="section-desc">Ready to build your next web project with React.js, Shopify, or WordPress? Send a message below.</p>
+                    </div>
+
+                    <div class="contact-grid">
+                        <!-- Left: Contact Channels -->
+                        <div class="contact-info-cards">
+                            <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20saw%20your%20portfolio%20and%20want%20to%20hire%20you%20for%20a%20project!" target="_blank" rel="noopener noreferrer" class="contact-channel-card" style="border-color: rgba(16, 185, 129, 0.4);">
+                                <div class="channel-icon" style="color: #34d399;"><i class="fab fa-whatsapp"></i></div>
+                                <div class="channel-details">
+                                    <span class="channel-label">WhatsApp (Instant Response)</span>
+                                    <span class="channel-value">+91 63536 26531 (Chat Now)</span>
+                                </div>
+                            </a>
+
+                            <a href="tel:+916353626531" class="contact-channel-card">
+                                <div class="channel-icon"><i class="fa fa-phone"></i></div>
+                                <div class="channel-details">
+                                    <span class="channel-label">Voice Call (Phone)</span>
+                                    <span class="channel-value">+91 63536 26531</span>
+                                </div>
+                            </a>
+
+                            <a href="mailto:umangrathod1979@gmail.com" class="contact-channel-card">
+                                <div class="channel-icon"><i class="fa fa-envelope"></i></div>
+                                <div class="channel-details">
+                                    <span class="channel-label">Email Address</span>
+                                    <span class="channel-value">umangrathod1979@gmail.com</span>
+                                </div>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/umang-rathod-48a07a26b/" target="_blank" rel="noopener noreferrer" class="contact-channel-card" style="border-color: rgba(6, 182, 212, 0.4);">
+                                <div class="channel-icon" style="color: var(--secondary-light);"><i class="fab fa-linkedin-in"></i></div>
+                                <div class="channel-details">
+                                    <span class="channel-label">LinkedIn Profile (Connect)</span>
+                                    <span class="channel-value">linkedin.com/in/umang-rathod</span>
+                                </div>
+                            </a>
+
+                            <div class="contact-channel-card">
+                                <div class="channel-icon"><i class="fa fa-location-dot"></i></div>
+                                <div class="channel-details">
+                                    <span class="channel-label">Location</span>
+                                    <span class="channel-value">Bombay Market, Surat-395010, Gujarat, India</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Direct Message Form -->
+                        <div class="contact-form-glass">
+                            <form id="contact-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label" for="form-name">Your Full Name *</label>
+                                        <input type="text" id="form-name" class="form-input" placeholder="e.g. John Doe" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="form-email">Your Email Address *</label>
+                                        <input type="email" id="form-email" class="form-input" placeholder="e.g. john@example.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="form-subject">Project Type / Inquiry</label>
+                                    <input type="text" id="form-subject" class="form-input" placeholder="e.g. React.js App / Shopify Store / WordPress Website">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="form-message">Detailed Requirements *</label>
+                                    <textarea id="form-message" class="form-input" placeholder="Describe your project, timeline, budget, or specifications..." required></textarea>
+                                </div>
+
+                                <button type="submit" class="btn-submit-cosmic">
+                                    <i class="fa fa-paper-plane"></i> Transmit Project Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 COSMIC FOOTER & DOCKING STATION
+                 ========================================================= -->
+            <footer class="cosmic-footer">
+                <div class="container">
+                    <div class="footer-content">
+                        <div class="footer-brand">
+                            <span>UMANG RATHOD</span> &copy; 2026 // WEB DESIGNER & DEVELOPER
+                        </div>
+
+                        <div class="footer-telemetry">
+                            <span>🚀 SURAT, GUJARAT, INDIA</span>
+                            <span>•</span>
+                            <span>100% RESPONSIVE 3D WEB SYSTEM</span>
+                        </div>
+
+                        <button type="button" class="footer-rocket-btn" id="rocket-top-btn" title="Rocket to Space Deck">
+                            <i class="fa fa-chevron-up"></i>
+                        </button>
+                    </div>
+                </div>
+            </footer>
 
         </div>
         <!-- Main Content Wrap End -->
@@ -1219,15 +1404,15 @@
     <div class="cosmic-modal-overlay" id="project-detail-modal">
         <div class="cosmic-modal-box">
             <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
-            <div class="section-badge"><i class="fa fa-info-circle"></i> MISSION INSPECTION</div>
-            <h3 id="project-modal-title" style="font-size: 1.5rem; margin: 12px 0;">Mission Title</h3>
+            <div class="section-badge"><i class="fa fa-info-circle"></i> PROJECT DETAILS</div>
+            <h3 id="project-modal-title" style="font-size: 1.5rem; margin: 12px 0;">Project Title</h3>
             <p id="project-modal-desc" style="color: var(--text-muted); line-height: 1.7; margin-bottom: 20px;">
                 Detailed architectural analysis and project deliverables.
             </p>
             <div style="font-family: var(--font-heading); font-size: 0.8rem; color: var(--text-dim); margin-bottom: 8px;">TECHNOLOGY STACK:</div>
             <div id="project-modal-tech" class="project-tech-stack" style="margin-bottom: 24px;"></div>
-            <a href="#contact" class="btn-cosmic-primary" id="project-modal-live-btn">
-                <i class="fa fa-paper-plane"></i> Discuss This Project
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cosmic-primary" id="project-modal-live-btn">
+                <i class="fa fa-external-link-alt"></i> Visit Live Website
             </a>
         </div>
     </div>
