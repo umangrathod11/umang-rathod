@@ -744,14 +744,31 @@
           </div>
         </div>
         <div class="form-field">
-          <label for="cf-service">What do you need?</label>
-          <select id="cf-service">
-            <option>Custom Shopify Store</option>
-            <option>Shopify Redesign / Speed Fix</option>
-            <option>React.js Web Application</option>
-            <option>WordPress / WooCommerce Site</option>
-            <option>Ongoing Maintenance &amp; Support</option>
-          </select>
+          <label id="cf-service-label">What do you need?</label>
+          <input type="hidden" id="cf-service" value="Custom Shopify Store">
+          <div class="custom-select" id="custom-service-select">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cf-service-label">
+              <span class="cs-value">Custom Shopify Store</span>
+              <i class="fa-solid fa-chevron-down cs-arrow"></i>
+            </button>
+            <ul class="custom-select-menu" role="listbox" tabindex="-1">
+              <li class="cs-option selected" role="option" aria-selected="true" data-value="Custom Shopify Store">
+                <i class="fa-brands fa-shopify"></i> Custom Shopify Store <i class="fa-solid fa-check cs-check"></i>
+              </li>
+              <li class="cs-option" role="option" aria-selected="false" data-value="Shopify Redesign / Speed Fix">
+                <i class="fa-solid fa-bolt"></i> Shopify Redesign / Speed Fix <i class="fa-solid fa-check cs-check"></i>
+              </li>
+              <li class="cs-option" role="option" aria-selected="false" data-value="React.js Web Application">
+                <i class="fa-brands fa-react"></i> React.js Web Application <i class="fa-solid fa-check cs-check"></i>
+              </li>
+              <li class="cs-option" role="option" aria-selected="false" data-value="WordPress / WooCommerce Site">
+                <i class="fa-brands fa-wordpress"></i> WordPress / WooCommerce Site <i class="fa-solid fa-check cs-check"></i>
+              </li>
+              <li class="cs-option" role="option" aria-selected="false" data-value="Ongoing Maintenance & Support">
+                <i class="fa-solid fa-screwdriver-wrench"></i> Ongoing Maintenance &amp; Support <i class="fa-solid fa-check cs-check"></i>
+              </li>
+            </ul>
+          </div>
         </div>
         <div class="form-field">
           <label for="cf-message">Project Details *</label>

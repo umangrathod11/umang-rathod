@@ -61,6 +61,13 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      const openSelect = document.querySelector('.custom-select.open');
+      if (openSelect) {
+        openSelect.classList.remove('open');
+        const trig = openSelect.querySelector('.custom-select-trigger');
+        if (trig) trig.setAttribute('aria-expanded', 'false');
+        return;
+      }
       document.querySelectorAll('.modal-overlay.open').forEach(closeModal);
       const drawer = document.getElementById('mobile-drawer');
       if (drawer && drawer.classList.contains('open')) drawer.classList.remove('open');
@@ -423,6 +430,51 @@
     });
   });
 
+  // Custom Dark-Glass Service Dropdown
+  const customSelect = document.getElementById('custom-service-select');
+  const serviceHiddenInput = document.getElementById('cf-service');
+  if (customSelect && serviceHiddenInput) {
+    const trigger = customSelect.querySelector('.custom-select-trigger');
+    const valSpan = customSelect.querySelector('.cs-value');
+    const options = Array.from(customSelect.querySelectorAll('.cs-option'));
+
+    function setSelectOpen(isOpen) {
+      customSelect.classList.toggle('open', isOpen);
+      if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function selectOption(opt) {
+      const value = opt.dataset.value || opt.textContent.trim();
+      serviceHiddenInput.value = value;
+      if (valSpan) valSpan.textContent = value;
+      options.forEach((o) => {
+        const active = o === opt;
+        o.classList.toggle('selected', active);
+        o.setAttribute('aria-selected', String(active));
+      });
+      setSelectOpen(false);
+      playUiSound('click');
+    }
+
+    if (trigger) {
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setSelectOpen(!customSelect.classList.contains('open'));
+      });
+    }
+
+    options.forEach((opt) => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectOption(opt);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!customSelect.contains(e.target)) setSelectOpen(false);
+    });
+  }
+
   // Contact Form -> sends nicely formatted WhatsApp message + confirmation toast
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
@@ -430,7 +482,7 @@
       e.preventDefault();
       const name = document.getElementById('cf-name')?.value.trim() || 'Client';
       const email = document.getElementById('cf-email')?.value.trim() || '';
-      const service = document.getElementById('cf-service')?.value || 'Shopify Store';
+      const service = document.getElementById('cf-service')?.value || 'Custom Shopify Store';
       const message = document.getElementById('cf-message')?.value.trim() || '';
 
       const waText = encodeURIComponent(
@@ -439,6 +491,17 @@
       window.open(`https://wa.me/916353626531?text=${waText}`, '_blank', 'noopener,noreferrer');
       closeModal(document.getElementById('contact-modal'));
       contactForm.reset();
+      if (customSelect && serviceHiddenInput) {
+        const opts = customSelect.querySelectorAll('.cs-option');
+        const firstVal = opts[0]?.dataset.value || 'Custom Shopify Store';
+        serviceHiddenInput.value = firstVal;
+        const valSpan = customSelect.querySelector('.cs-value');
+        if (valSpan) valSpan.textContent = firstVal;
+        opts.forEach((o, i) => {
+          o.classList.toggle('selected', i === 0);
+          o.setAttribute('aria-selected', String(i === 0));
+        });
+      }
       showToast('Opening WhatsApp with your message!');
     });
   }
