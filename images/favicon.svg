@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111a0f"/>
+      <stop offset="55%" stop-color="#080c07"/>
+      <stop offset="100%" stop-color="#050705"/>
+    </linearGradient>
+    <radialGradient id="limeGlow" cx="28%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#94ff2e" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#94ff2e" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#94ff2e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="limeInk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4ff7e"/>
+      <stop offset="55%" stop-color="#94ff2e"/>
+      <stop offset="100%" stop-color="#52d61f"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94ff2e" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#94ff2e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#b8ff6e" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Obsidian Squircle Tile -->
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bgGrad)"/>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#limeGlow)"/>
+  <rect x="5" y="5" width="118" height="118" rx="29" fill="none" stroke="url(#borderGrad)" stroke-width="3.5"/>
+
+  <!-- Bold Monogram U (Electric Lime) + R (Crisp White) -->
+  <g font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-weight="900" font-size="60" letter-spacing="-3">
+    <text x="20" y="86" fill="url(#limeInk)">U</text>
+    <text x="64" y="86" fill="#f6f8f4">R</text>
+  </g>
+
+  <!-- Subtle glowing accent dot -->
+  <circle cx="101" cy="30" r="5" fill="#94ff2e"/>
+  <circle cx="101" cy="30" r="9" fill="#94ff2e" fill-opacity="0.28"/>
+</svg>
