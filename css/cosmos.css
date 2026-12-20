@@ -326,6 +326,35 @@ body {
     gap: 10px;
 }
 
+.sidebar-audio-toggle {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.sidebar-audio-toggle:hover {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: var(--accent-shopify-light);
+    color: #ffffff;
+}
+
+.sidebar-audio-toggle.active {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--accent-shopify);
+    color: var(--accent-shopify-light);
+    box-shadow: 0 0 12px var(--accent-shopify-glow);
+}
+
 .sidebar-wa-btn {
     background: var(--accent-shopify);
     color: #060911;
@@ -769,61 +798,62 @@ body {
 /* ==========================================================================
    ABOUT & PROFILE DOSSIER
    ========================================================================== */
-.about-grid {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 36px;
+.about-wrapper {
+    width: 100%;
 }
 
-.about-portrait-card {
-    position: relative;
+.about-dossier-card {
+    padding: 36px 38px;
     border-radius: var(--radius-lg);
-    overflow: hidden;
+    background: var(--bg-card);
     border: 1px solid var(--border-card);
-    height: 420px;
     box-shadow: var(--shadow-card);
+    backdrop-filter: blur(20px);
 }
 
-.about-portrait-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-}
-
-.about-portrait-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 20px;
-    background: linear-gradient(to top, rgba(6, 9, 17, 0.95) 15%, transparent 100%);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.about-card-header {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
 }
 
 .telemetry-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-top: 22px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+    .telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 540px) {
+    .telemetry-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-dossier-card {
+        padding: 24px 20px;
+    }
 }
 
 .telemetry-item {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: 14px 18px;
+    padding: 16px 20px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     transition: var(--transition);
 }
 
 .telemetry-item:hover {
     border-color: var(--border-hover);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(16, 185, 129, 0.06);
+    transform: translateY(-2px);
 }
 
 .telemetry-key {
@@ -1825,7 +1855,7 @@ textarea.form-input {
         max-width: 360px;
     }
 
-    .about-grid, .contact-grid {
+    .contact-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -1911,3 +1941,523 @@ textarea.form-input {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   ADVANCED ANIMATIONS, 3D SPOTLIGHT & INTERACTIVE FX SYSTEM
+   ========================================================================== */
+
+/* 1. Dynamic 3D Card Tilt & Mouse Spotlight */
+.store-card, .bento-card, .service-card, .stat-card, .workbench-card, .timeline-item {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.store-card::before, .bento-card::before, .service-card::before, .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(52, 211, 153, 0.12),
+        transparent 60%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 2;
+    border-radius: inherit;
+}
+
+.store-card:hover::before, .bento-card:hover::before, .service-card:hover::before, .stat-card:hover::before {
+    opacity: 1;
+}
+
+/* 2. Scroll Reveal Transitions */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered Delays */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* 3. Magnetic Hover Buttons */
+.magnetic-item {
+    display: inline-flex;
+    transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+}
+
+/* 4. Glowing Badge & Live Pulse */
+.live-pulse-glow {
+    position: relative;
+}
+.live-pulse-glow::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    background: inherit;
+    opacity: 0.4;
+    filter: blur(8px);
+    z-index: -1;
+    animation: pulseAura 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseAura {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.06); }
+}
+
+/* 5. Interactive Code Workbench Copy Button */
+.workbench-copy-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-secondary);
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+    margin-left: auto;
+}
+
+.workbench-copy-btn:hover {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--accent-shopify-light);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.workbench-copy-btn.copied {
+    background: rgba(16, 185, 129, 0.35);
+    border-color: #34d399;
+    color: #34d399;
+}
+
+/* 6. Custom Cosmic Cursor Glow (Desktop Only) */
+@media (hover: hover) and (pointer: fine) {
+    .cosmic-cursor-glow {
+        position: fixed;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, rgba(52, 211, 153, 0.35) 0%, rgba(56, 189, 248, 0.1) 60%, transparent 80%);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+        box-shadow: 0 0 15px rgba(52, 211, 153, 0.3);
+        transition: width 0.2s ease, height 0.2s ease, background 0.2s ease, opacity 0.3s ease;
+        z-index: 9999;
+        mix-blend-mode: screen;
+    }
+
+    .cosmic-cursor-glow.hovered {
+        width: 54px;
+        height: 54px;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(52, 211, 153, 0.2) 60%, transparent 80%);
+        border-color: rgba(56, 189, 248, 0.7);
+        box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+    }
+}
+
+/* ==========================================================================
+   7. EKKAYI-INSPIRED 3D UNIVERSE SPHERE & COSMIC PRODUCT GALAXY
+   ========================================================================== */
+.universe-stage-section {
+    padding-top: 35px;
+    padding-bottom: 50px;
+    position: relative;
+}
+
+.sphere-viewport-wrapper {
+    position: relative;
+    border-radius: var(--radius-lg);
+    background: #000000;
+    border: 1px solid rgba(197, 167, 92, 0.35);
+    box-shadow: 
+        0 25px 70px -15px rgba(0, 0, 0, 0.95),
+        0 0 50px rgba(45, 76, 58, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.sphere-canvas-container {
+    position: relative;
+    width: 100%;
+    height: 640px;
+    background: radial-gradient(circle at 50% 50%, rgba(45, 76, 58, 0.45) 0%, rgba(20, 36, 28, 0.65) 45%, #070908 85%);
+    overflow: hidden;
+    user-select: none;
+}
+
+#product-universe-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+}
+
+#product-universe-canvas:active {
+    cursor: grabbing;
+}
+
+/* EKKAYI Cinematic Zoom In Overlay */
+.zoom-cinematic-overlay {
+    position: absolute;
+    inset: 0;
+    background: #000000;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 25;
+}
+
+.zoom-cinematic-overlay.active {
+    opacity: 0.75;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* EKKAYI Luxury Floating Tooltip (Follows Cursor) */
+.sphere-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(18, 24, 21, 0.95);
+    border: 1px solid rgba(197, 167, 92, 0.45);
+    border-radius: 10px;
+    padding: 12px 18px;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.85), 
+        0 0 20px rgba(45, 76, 58, 0.4);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    transform: scale(0.94) translateY(6px);
+    display: none;
+    min-width: 200px;
+}
+
+.sphere-tooltip.visible {
+    opacity: 1;
+    display: block;
+    transform: scale(1) translateY(0);
+}
+
+.tt-group {
+    font-size: 0.68rem;
+    color: #ac6644;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    margin-bottom: 2px;
+}
+
+.tt-name {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 3px 0 6px;
+    letter-spacing: 0.04em;
+}
+
+.tt-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.tt-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #f0e8dd;
+    font-family: var(--font-mono);
+}
+
+.tt-action {
+    font-size: 0.68rem;
+    color: #c5a75c;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(197, 167, 92, 0.18);
+    border: 1px solid rgba(197, 167, 92, 0.4);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* EKKAYI Floating Control Buttons (Bottom Right) */
+.sphere-controls-dock {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.sphere-ctrl-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(18, 24, 21, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    transition: all 0.25s ease;
+    font-size: 0.88rem;
+}
+
+.sphere-ctrl-btn:hover {
+    border-color: #c5a75c;
+    color: #c5a75c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(197, 167, 92, 0.4);
+}
+
+.sphere-ctrl-btn.active {
+    color: #c5a75c;
+    border-color: #c5a75c;
+    box-shadow: 0 0 14px rgba(197, 167, 92, 0.5);
+}
+
+/* EKKAYI Center Bottom Pill */
+.sphere-center-pill {
+    position: absolute;
+    bottom: 1.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 7px 18px;
+    border-radius: 30px;
+    background: rgba(18, 24, 21, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(197, 167, 92, 0.38);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
+}
+
+.pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #c5a75c;
+    box-shadow: 0 0 8px #c5a75c;
+    animation: pulseGlow 1.8s infinite;
+}
+
+.pill-text {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    color: #f0e8dd;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    white-space: nowrap;
+}
+
+/* EKKAYI-Style Store Dossier Modal */
+.sphere-store-modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.92);
+    width: 440px;
+    max-width: calc(100% - 32px);
+    background: rgba(14, 20, 18, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(197, 167, 92, 0.45);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.9),
+        0 0 35px rgba(45, 76, 58, 0.4);
+    z-index: 40;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sphere-store-modal.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-icon-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.modal-store-icon {
+    font-size: 2.2rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 12px rgba(197, 167, 92, 0.5));
+}
+
+.modal-cat-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #c5a75c;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.modal-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-top: 2px;
+}
+
+.modal-desc-text {
+    font-size: 0.88rem;
+    color: #dac8b1;
+    line-height: 1.65;
+    margin-bottom: 16px;
+}
+
+.modal-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 22px;
+}
+
+.modal-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-cta-row .btn-primary {
+    flex: 1;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    background: #2d4c3a;
+    border: 1px solid #c5a75c;
+    color: #f0e8dd;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.modal-cta-row .btn-primary:hover {
+    background: #3d684f;
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(197, 167, 92, 0.45);
+}
+
+.modal-cta-row .btn-outline {
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(218, 200, 177, 0.3);
+    color: #dac8b1;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.modal-cta-row .btn-outline:hover {
+    border-color: #c5a75c;
+    color: #ffffff;
+    background: rgba(45, 76, 58, 0.35);
+}
+
+/* Fullscreen Universe Mode */
+.sphere-viewport-wrapper.is-fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 99999 !important;
+    border-radius: 0 !important;
+    border: none !important;
+}
+
+.sphere-viewport-wrapper.is-fullscreen .sphere-canvas-container {
+    height: 100vh !important;
+}
+
+@media (max-width: 991px) {
+    .sphere-canvas-container {
+        height: 520px;
+    }
+}
+
+@media (max-width: 640px) {
+    .sphere-canvas-container {
+        height: 440px;
+    }
+    .sphere-controls-dock {
+        bottom: 1.2rem;
+        right: 1.2rem;
+    }
+    .sphere-center-pill {
+        bottom: 1.2rem;
+        padding: 5px 12px;
+    }
+    .pill-text {
+        font-size: 0.62rem;
+    }
+    .sphere-store-modal {
+        width: 90%;
+        padding: 20px;
+    }
+}
+
+
+

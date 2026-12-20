@@ -1,2025 +1,839 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Umang Rathod | Shopify Developer & Web Designer Portfolio</title>
-    
-    <!-- Meta & SEO Optimization -->
-    <meta name="description" content="Official Portfolio of Umang Rathod — Shopify Developer at Shopno E-commerce with 60+ live Shopify websites built, React.js & WordPress Specialist, Class of 2023 BCA Graduate from Surat, Gujarat.">
-    <meta name="keywords" content="Umang Rathod, Shopno E-commerce, Shopify Developer, Web Designer Surat, React.js Developer, Shopify Expert 60+ stores, WordPress Developer, Sutex Bank College, VNSGU">
-    <meta name="author" content="Umang Rathod">
-    <meta property="og:title" content="Umang Rathod | Shopify Developer & Web Designer">
-    <meta property="og:description" content="Shopify Developer at Shopno E-commerce with 60+ Shopify websites built. Explore 50+ live client stores across fashion, jewellery, cosmetics, healthcare, and lifestyle.">
-    <meta property="og:type" content="website">
-    <link rel="icon" href="images/u.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umang Rathod — Modern Shopify &amp; 3D Web Portfolio</title>
+  <meta name="description" content="Official Portfolio of Umang Rathod — Frontend & Shopify Developer at Shopno E-commerce with 60+ live Shopify websites built, React.js & WordPress specialist from Surat, Gujarat.">
+  <meta name="keywords" content="Umang Rathod, Shopify Developer, Shopno E-commerce, React.js Developer, Web Designer Surat, WordPress, 3D Portfolio, eCommerce">
+  <meta name="author" content="Umang Rathod">
+  <meta property="og:title" content="Umang Rathod — Shopify & Frontend Developer">
+  <meta property="og:description" content="I build modern Shopify stores & interactive web experiences that grow your business. 60+ live client stores.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/u.png" type="image/png">
 
-    <!-- Google Fonts: Orbitron, Plus Jakarta Sans & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts: Editorial Fraunces + Plus Jakarta Sans + Caveat Signature + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- FontAwesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- Three.js 3D Universe Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Preload Key Hero Media -->
+  <link rel="preload" as="image" href="images/generated/hero-mountains-bg.png">
+  <link rel="preload" as="image" href="images/generated/umang-hero-clean.jpg">
 
-    <!-- Universe & Sidebar Design System -->
-    <link rel="stylesheet" href="css/cosmos.css">
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="css/portfolio-3d.css">
 </head>
 <body>
 
-    <!-- 3D Three.js Universe Canvas & Deep Space Black Overlay -->
-    <div id="cosmos-canvas-container"></div>
-    <div class="universe-black-overlay"></div>
-    <div class="ambient-light-glow"></div>
+  <!-- Ambient Film Grain, Cursor Spotlight & Top Scroll Progress -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
+  <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Mobile Top Navigation Header -->
-    <header class="mobile-top-bar">
-        <button type="button" class="mobile-menu-trigger" id="mobile-menu-btn" aria-label="Toggle navigation">
-            <i class="fa fa-bars"></i>
+  <!-- ========================================================================
+       HEADER NAVIGATION
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-mark" aria-label="Umang Rathod Home">
+        <span class="brand-monogram"><span class="u">U</span><span class="r">R</span></span>
+        <span>Umang Rathod</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#universe-panel" class="nav-link">3D Galaxy</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-pill-btn" id="audio-toggle-btn" title="Enable Ambient Sound" aria-label="Toggle Ambient Sound">
+          <i class="fa-solid fa-volume-xmark"></i>
         </button>
-        <div style="font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; color: #ffffff; letter-spacing: 0.5px;">
-            &lt;UR /&gt; <span style="font-size: 0.8rem; color: var(--accent-shopify-light); font-family: var(--font-mono);">Shopify Dev</span>
-        </div>
-        <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20saw%20your%20portfolio!" target="_blank" rel="noopener noreferrer" style="color: #34d399; font-size: 1.3rem;">
-            <i class="fab fa-whatsapp"></i>
+        <a href="#contact" class="nav-talk-btn" data-open-modal="contact-modal">
+          Let's Talk <i class="fa-solid fa-arrow-right btn-arrow"></i>
         </a>
-    </header>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#universe-panel">3D Galaxy</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="resume.pdf" download="Umang_Rathod_Resume.pdf" class="btn btn-lime" style="margin-top: 14px;">
+      <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+    </a>
+  </div>
 
-    <!-- Master App Layout -->
-    <div class="app-layout">
+  <main>
+    <!-- ======================================================================
+         01. HERO SECTION — MOODY MOUNTAINS + 3D PARTICLES + EDITORIAL PORTRAIT
+         ====================================================================== -->
+    <section class="hero" id="home">
+      <div class="hero-bg-photo" aria-hidden="true"></div>
+      <div class="hero-bg-scrim" aria-hidden="true"></div>
+      <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
 
-        <!-- =========================================================
-             FIXED DESKTOP LEFT SIDEBAR
-             ========================================================= -->
-        <aside class="app-sidebar" id="app-sidebar">
-            
-            <!-- Sidebar Profile Card -->
-            <div class="sidebar-profile">
-                <div class="sidebar-avatar-wrap">
-                    <img src="images/umang-creative.png" alt="Umang Rathod" class="sidebar-avatar-img" onerror="this.src='images/umang.jpeg'">
-                    <span class="sidebar-status-pulse" title="Available for Projects"></span>
-                </div>
-                <h2 class="sidebar-name">UMANG RATHOD</h2>
-                <div class="sidebar-role">Shopify &amp; Web Developer</div>
-                <div class="sidebar-company-tag">
-                    <i class="fab fa-shopify"></i> Shopno E-commerce &bull; 60+ Stores
-                </div>
+      <div class="container hero-grid">
+        <!-- Left Copy & Actions -->
+        <div class="hero-left reveal is-visible">
+          <div class="hero-badge">
+            <span class="live-dot"></span>
+            <span>👋 Hi, I'm Umang Rathod</span>
+          </div>
+
+          <h1 class="hero-title">
+            I Build Modern<br>
+            <span class="shopify-word">Shopify</span> Stores<br>
+            That Grow Your Business
+          </h1>
+
+          <p class="hero-subtitle">
+            <span>Frontend &amp; Shopify Developer</span>
+            <span class="pipe">|</span>
+            <span>React Enthusiast</span>
+          </p>
+
+          <p class="hero-desc">
+            I design and engineer high-performing, responsive, and conversion-focused eCommerce websites. Currently crafting scalable storefronts at <strong style="color: var(--text-primary);">Shopno E-commerce</strong> with <strong style="color: var(--lime);">60+ live Shopify stores</strong> delivered.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-lime">
+              Explore My Work <i class="fa-solid fa-arrow-right btn-arrow"></i>
+            </a>
+            <button type="button" class="btn btn-ghost" data-open-modal="contact-modal">
+              Let's Talk <i class="fa-regular fa-comment-dots"></i>
+            </button>
+            <a href="resume.pdf" download="Umang_Rathod_Resume.pdf" class="btn btn-ghost" title="Download Umang Rathod Resume PDF">
+              <i class="fa-solid fa-file-arrow-down"></i> CV
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social Links">
+            <a href="https://www.linkedin.com/in/umang-rathod-48a07a26b/" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20saw%20your%20portfolio!" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp" aria-label="WhatsApp">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://x.com/Umangrathod11_" target="_blank" rel="noopener noreferrer" class="social-btn" title="X / Twitter" aria-label="X / Twitter">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="https://www.instagram.com/umangrathod11_/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="mailto:umangrathod1979@gmail.com" class="social-btn" title="Email" aria-label="Email">
+              <i class="fa-regular fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Portrait Stage with Animated Lime Blob & 3D Tilt -->
+        <div class="hero-right">
+          <div class="hero-blob-wrap" aria-hidden="true">
+            <svg class="hero-blob-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="limeBlobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#b8ff6e" />
+                  <stop offset="55%" stop-color="#8cff2e" />
+                  <stop offset="100%" stop-color="#3eb418" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#limeBlobGrad)" d="M378,108Q428,166,435,244Q442,322,388,376Q334,430,256,432Q178,434,122,382Q66,330,68,251Q70,172,126,118Q182,64,258,57Q334,50,378,108Z"/>
+            </svg>
+          </div>
+
+          <div class="hero-signature" aria-hidden="true">Umang<br>Rathod</div>
+
+          <div class="hero-portrait-stage" id="hero-portrait-stage">
+            <div class="hero-portrait-frame">
+              <img src="images/generated/umang-hero-clean.jpg" alt="Umang Rathod — Shopify & Frontend Developer" class="hero-portrait-img" fetchpriority="high">
             </div>
 
-            <!-- Sidebar Navigation Links -->
-            <nav>
-                <ul class="sidebar-nav">
-                    <li><a href="#hero" class="sidebar-nav-link active"><i class="fa fa-home"></i> Overview</a></li>
-                    <li><a href="#about" class="sidebar-nav-link"><i class="fa fa-user-astronaut"></i> About Dossier</a></li>
-                    <li><a href="#experience" class="sidebar-nav-link"><i class="fa fa-briefcase"></i> Experience &amp; Edu</a></li>
-                    <li><a href="#skills" class="sidebar-nav-link"><i class="fa fa-layer-group"></i> Skills Matrix</a></li>
-                    <li><a href="#portfolio" class="sidebar-nav-link"><i class="fa fa-shopping-bag"></i> 60+ Live Stores</a></li>
-                    <li><a href="#services" class="sidebar-nav-link"><i class="fa fa-cubes"></i> Services Orbit</a></li>
-                    <li><a href="#workbench" class="sidebar-nav-link"><i class="fa fa-code"></i> Code Workbench</a></li>
-                    <li><a href="#contact" class="sidebar-nav-link"><i class="fa fa-paper-plane"></i> Contact Station</a></li>
-                </ul>
-            </nav>
-
-            <!-- Sidebar Bottom Actions & Socials -->
-            <div class="sidebar-footer">
-                <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20saw%20your%20portfolio%20and%20want%20to%20hire%20you!" target="_blank" rel="noopener noreferrer" class="sidebar-wa-btn">
-                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-                </a>
-                <a href="resume.pdf" download="Umang_Rathod_Resume.pdf" class="sidebar-resume-btn">
-                    <i class="fa fa-file-pdf"></i> Download Resume
-                </a>
-
-                <div class="sidebar-social-row">
-                    <a href="https://www.linkedin.com/in/umang-rathod-48a07a26b/" target="_blank" rel="noopener noreferrer" class="sidebar-social-link" title="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="https://x.com/Umangrathod11_" target="_blank" rel="noopener noreferrer" class="sidebar-social-link" title="Twitter / X">
-                        <i class="fab fa-x-twitter"></i>
-                    </a>
-                    <a href="https://www.instagram.com/umangrathod11_/" target="_blank" rel="noopener noreferrer" class="sidebar-social-link" title="Instagram">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="mailto:umangrathod1979@gmail.com" class="sidebar-social-link" title="Email">
-                        <i class="fa fa-envelope"></i>
-                    </a>
-                </div>
+            <div class="hero-float-chip hero-float-chip--stores">
+              <div class="chip-icon"><i class="fa-brands fa-shopify"></i></div>
+              <div>
+                <div class="chip-title">60+ Live Stores</div>
+                <div class="chip-sub">Shopno E-commerce</div>
+              </div>
             </div>
 
-        </aside>
-
-        <!-- =========================================================
-             MAIN SCROLLABLE CONTENT WRAPPER
-             ========================================================= -->
-        <main class="app-main-content">
-
-            <!-- =========================================================
-                 01. HERO SECTION (PHOTO SPOTLIGHT & VALUE PROPOSITION)
-                 ========================================================= -->
-            <section class="section hero-section" id="hero">
-                <div class="hero-grid">
-                    
-                    <!-- Left: Bio & Highlights -->
-                    <div class="hero-content">
-                        <div class="hero-status-tag">
-                            <span class="pulse-dot"></span>
-                            <span>RUNNING COMPANY // SHOPIFY DEVELOPER @ SHOPNO E-COMMERCE</span>
-                        </div>
-
-                        <h1 class="hero-title">
-                            Crafting <span class="gradient-text">High-Converting Shopify Stores</span> &amp; Scalable Web Apps.
-                        </h1>
-
-                        <!-- Dynamic Terminal Typing Box -->
-                        <div class="hero-typing-box">
-                            <span style="color: var(--accent-code);">&gt;</span>
-                            <span id="typing-text">Shopify Developer @ Shopno E-commerce</span>
-                            <span class="typing-cursor">_</span>
-                        </div>
-
-                        <p class="hero-bio">
-                            BCA Graduate &amp; Shopify Developer currently working at <strong>Shopno E-commerce (Feb 2025 - Present)</strong> with <strong>60+ live Shopify websites</strong> built. Specializing in creating visually appealing, user-friendly, and high-converting e-commerce experiences with <strong>Shopify Liquid</strong>, <strong>React.js</strong>, and <strong>WordPress</strong> that drive real revenue.
-                        </p>
-
-                        <!-- Hero Action Buttons -->
-                        <div class="hero-cta-wrap">
-                            <a href="#portfolio" class="btn-primary-hero">
-                                <i class="fa fa-shopping-bag"></i> Explore 60+ Live Stores
-                            </a>
-                            <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20want%20to%20collaborate%20on%20a%20Shopify%20/%20Web%20Project!" target="_blank" rel="noopener noreferrer" class="btn-glass-hero" style="border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
-                                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-                            </a>
-                            <a href="resume.pdf" download="Umang_Rathod_Resume.pdf" class="btn-glass-hero">
-                                <i class="fa fa-download"></i> Download CV
-                            </a>
-                        </div>
-
-                        <!-- Verified Stats Counter -->
-                        <div class="hero-stats-row">
-                            <div class="stat-box">
-                                <div class="stat-num">60+</div>
-                                <div class="stat-label">Shopify Stores</div>
-                            </div>
-                            <div class="stat-box">
-                                <div class="stat-num">50+</div>
-                                <div class="stat-label">Live Client Sites</div>
-                            </div>
-                            <div class="stat-box">
-                                <div class="stat-num">2+</div>
-                                <div class="stat-label">Years Experience</div>
-                            </div>
-                            <div class="stat-box">
-                                <div class="stat-num">100%</div>
-                                <div class="stat-label">Mobile Responsive</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Hero Photo Stage with Floating Badges -->
-                    <div class="hero-photo-stage">
-                        <div class="photo-card-wrap">
-                            <img src="images/umang-creative.png" alt="Umang Rathod" class="photo-card-img" onerror="this.src='images/umang.jpeg'">
-                            
-                            <!-- Floating Badge Top Right -->
-                            <div class="floating-badge badge-top-right">
-                                <i class="fab fa-shopify" style="font-size: 1.3rem; color: #34d399;"></i>
-                                <div>
-                                    <div style="font-size: 0.88rem; color: #ffffff;">60+ Stores Built</div>
-                                    <div style="font-size: 0.72rem; color: var(--text-muted);">Shopno E-commerce</div>
-                                </div>
-                            </div>
-
-                            <!-- Floating Badge Bottom Left -->
-                            <div class="floating-badge badge-bottom-left">
-                                <i class="fab fa-react" style="font-size: 1.3rem; color: #38bdf8;"></i>
-                                <div>
-                                    <div style="font-size: 0.88rem; color: #ffffff;">React.js &amp; Liquid</div>
-                                    <div style="font-size: 0.72rem; color: var(--text-muted);">Full-Stack Web UI</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- =========================================================
-                 02. ABOUT & MISSION DOSSIER SECTION
-                 ========================================================= -->
-            <section class="section" id="about">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-user-astronaut"></i> // 01. PROFILE DOSSIER</div>
-                    <h2 class="section-title">About <span class="gradient-text">Umang Rathod</span></h2>
-                    <p class="section-desc">Web Designer, Shopify Developer, and React Specialist dedicated to building conversion-focused digital experiences.</p>
-                </div>
-
-                <div class="about-grid">
-                    <!-- Portrait Card -->
-                    <div class="about-portrait-card">
-                        <img src="images/umang-portrait.jpg" alt="Umang Rathod Portrait" onerror="this.src='images/about.jpg'">
-                        <div class="about-portrait-overlay">
-                            <div>
-                                <div style="font-weight: 800; font-size: 1.15rem; color: #ffffff;">UMANG RATHOD</div>
-                                <div style="font-size: 0.8rem; color: var(--accent-shopify-light); font-family: var(--font-mono);"><i class="fa fa-location-dot"></i> Surat, Gujarat, India</div>
-                            </div>
-                            <span class="shopno-stats-badge" style="font-size: 0.74rem;"><i class="fa fa-check-circle"></i> Verified</span>
-                        </div>
-                    </div>
-
-                    <!-- Bio & Telemetry Grid -->
-                    <div class="glass-card">
-                        <h3 style="font-size: 1.5rem; margin-bottom: 14px;">Building Scalable E-Commerce &amp; Web Infrastructure</h3>
-                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px;">
-                            A dedicated and results-driven <strong>Web Designer, Shopify Developer, and React.js Developer</strong> with extensive hands-on experience in building scalable e-commerce stores and responsive corporate websites. Currently working at <strong>Shopno E-commerce</strong> since February 2025, where I have designed and delivered over <strong>60+ high-performing Shopify websites</strong>.
-                        </p>
-                        <p style="color: var(--text-secondary); line-height: 1.8;">
-                            Skilled in custom Liquid development, third-party app integrations, checkout optimization, seamless payment gateway setups, delivery partner logistics, domain &amp; hosting management, and modern React.js web portals.
-                        </p>
-
-                        <!-- Verified Telemetry Details -->
-                        <div class="telemetry-grid">
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Phone (Direct)</span>
-                                <span class="telemetry-val"><a href="tel:+916353626531" style="color: var(--accent-shopify-light); text-decoration: none;">+91 63536 26531</a></span>
-                            </div>
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Email Address</span>
-                                <span class="telemetry-val"><a href="mailto:umangrathod1979@gmail.com" style="color: #38bdf8; text-decoration: none;">umangrathod1979@gmail.com</a></span>
-                            </div>
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Location</span>
-                                <span class="telemetry-val">Bombay Market, Surat-395010</span>
-                            </div>
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">LinkedIn</span>
-                                <span class="telemetry-val"><a href="https://www.linkedin.com/in/umang-rathod-48a07a26b/" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: underline;">linkedin.com/in/umang-rathod</a></span>
-                            </div>
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Languages</span>
-                                <span class="telemetry-val">English, Hindi, Gujarati</span>
-                            </div>
-                            <div class="telemetry-item">
-                                <span class="telemetry-key">Soft Skills</span>
-                                <span class="telemetry-val">Teamwork, Creativity, Problem Solving</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================================
-                 03. EXPERIENCE & EDUCATION TIMELINE SECTION
-                 ========================================================= -->
-            <section class="section" id="experience">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-briefcase"></i> // 02. CAREER &amp; ACADEMICS</div>
-                    <h2 class="section-title">Experience &amp; <span class="gradient-text">Qualifications</span></h2>
-                    <p class="section-desc">Verified professional experience and educational background from my resume.</p>
-                </div>
-
-                <!-- Timeline Tabs -->
-                <div class="timeline-nav-tabs">
-                    <button type="button" class="timeline-tab-btn active" data-timeline-tab="tab-work">
-                        <i class="fa fa-briefcase"></i> Work Experience
-                    </button>
-                    <button type="button" class="timeline-tab-btn" data-timeline-tab="tab-edu">
-                        <i class="fa fa-graduation-cap"></i> Education (BCA)
-                    </button>
-                    <button type="button" class="timeline-tab-btn" data-timeline-tab="tab-certs">
-                        <i class="fa fa-certificate"></i> Certifications
-                    </button>
-                </div>
-
-                <!-- Work Experience Tab -->
-                <div class="timeline-tab-content active" id="tab-work">
-                    <!-- Current Role: Shopno E-commerce -->
-                    <div class="timeline-card" style="border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), var(--bg-card));">
-                        <div class="timeline-meta">
-                            <span class="timeline-period"><i class="fa fa-calendar-check"></i> Feb 2025 - Present</span>
-                            <span class="timeline-role-badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.4);">ACTIVE COMPANY</span>
-                        </div>
-                        <div class="timeline-body">
-                            <h4>Shopify Developer / Web Developer</h4>
-                            <div class="timeline-org" style="color: #34d399; font-weight: 700; font-size: 1.05rem;">Shopno E-commerce</div>
-                            <p class="timeline-desc">
-                                Leading end-to-end Shopify website development with over <strong>60+ live Shopify websites built</strong>. Specialized in custom Liquid theme creation, responsive storefronts, third-party app integration, payment gateway setups, delivery partner logistics, performance optimization, and conversion-focused e-commerce design.
-                            </p>
-                            <div class="skill-tags" style="margin-top: 12px;">
-                                <span class="tech-pill" style="color: #34d399; border-color: rgba(16, 185, 129, 0.4);"><i class="fab fa-shopify"></i> Shopify Liquid</span>
-                                <span class="tech-pill">60+ Live Stores</span>
-                                <span class="tech-pill">Payment Gateways</span>
-                                <span class="tech-pill">Delivery Logistics</span>
-                                <span class="tech-pill">Third-Party Apps</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Previous Role: Gomzi Consulting Service -->
-                    <div class="timeline-card">
-                        <div class="timeline-meta">
-                            <span class="timeline-period"><i class="fa fa-calendar-alt"></i> April 2024 - Feb 2025</span>
-                            <span class="timeline-role-badge">WEB DEVELOPER</span>
-                        </div>
-                        <div class="timeline-body">
-                            <h4>Web Developer (React.js, Shopify, WordPress)</h4>
-                            <div class="timeline-org">Gomzi Consulting Service</div>
-                            <p class="timeline-desc">
-                                Developed and maintained responsive web applications with React.js, built custom e-commerce stores with Shopify, and created customized WordPress websites. Optimized performance, implemented domain and hosting setups, and resolved technical issues across various client projects.
-                            </p>
-                            <div class="skill-tags" style="margin-top: 12px;">
-                                <span class="tech-pill">React.js</span>
-                                <span class="tech-pill">Shopify</span>
-                                <span class="tech-pill">WordPress</span>
-                                <span class="tech-pill">Hosting &amp; DNS</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Education Tab -->
-                <div class="timeline-tab-content" id="tab-edu">
-                    <!-- BCA -->
-                    <div class="timeline-card">
-                        <div class="timeline-meta">
-                            <span class="timeline-period"><i class="fa fa-graduation-cap"></i> 2020 - 2023</span>
-                            <span class="timeline-role-badge" style="color: #38bdf8;">GRADUATION</span>
-                        </div>
-                        <div class="timeline-body">
-                            <h4>B.C.A — Bachelor of Computer Applications</h4>
-                            <div class="timeline-org">Sutex Bank College (VNSGU University, Surat)</div>
-                            <p class="timeline-desc">Graduated with deep foundational training in computer science, software engineering, web application development, database management systems, and modern object-oriented programming.</p>
-                        </div>
-                    </div>
-
-                    <!-- HSC -->
-                    <div class="timeline-card">
-                        <div class="timeline-meta">
-                            <span class="timeline-period"><i class="fa fa-school"></i> 2019 - 2020</span>
-                            <span class="timeline-role-badge">HIGHER SECONDARY</span>
-                        </div>
-                        <div class="timeline-body">
-                            <h4>HSC — Higher Secondary Certificate</h4>
-                            <div class="timeline-org">Arpan Vidhya Sankul, Surat</div>
-                            <p class="timeline-desc">Successfully completed Higher Secondary Education with focus on general science, computer studies, and mathematics.</p>
-                        </div>
-                    </div>
-
-                    <!-- SSC -->
-                    <div class="timeline-card">
-                        <div class="timeline-meta">
-                            <span class="timeline-period"><i class="fa fa-school"></i> 2017 - 2018</span>
-                            <span class="timeline-role-badge">SECONDARY SCHOOL</span>
-                        </div>
-                        <div class="timeline-body">
-                            <h4>SSC — Secondary School Certificate</h4>
-                            <div class="timeline-org">Khodiyar School, Surat</div>
-                            <p class="timeline-desc">Successfully completed Secondary School Certificate with foundational academic excellence.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Certifications Tab -->
-                <div class="timeline-tab-content" id="tab-certs">
-                    <!-- React Certification -->
-                    <div class="timeline-card">
-                        <div class="timeline-meta">
-                            <span class="timeline-period"><i class="fa fa-award"></i> 2023 - 2024</span>
-                            <span class="timeline-role-badge" style="color: #38bdf8;">CERTIFIED</span>
-                        </div>
-                        <div class="timeline-body">
-                            <h4>React.js Developer Course</h4>
-                            <div class="timeline-org">Renotechno Solution</div>
-                            <p class="timeline-desc">Intensive professional training in modern React.js, component lifecycle, hooks, state management workflows, routing, and scalable web architecture.</p>
-                        </div>
-                    </div>
-
-                    <!-- Shopify Certification -->
-                    <div class="timeline-card">
-                        <div class="timeline-meta">
-                            <span class="timeline-period"><i class="fa fa-award"></i> 2023 - 2024</span>
-                            <span class="timeline-role-badge" style="color: #34d399;">CERTIFIED</span>
-                        </div>
-                        <div class="timeline-body">
-                            <h4>Shopify Developer Course</h4>
-                            <div class="timeline-org">WebozSoft Solution</div>
-                            <p class="timeline-desc">Specialized training in custom Liquid templating, bespoke theme development, app integrations, store setups, and e-commerce conversion optimization.</p>
-                        </div>
-                    </div>
-                </div>
-
-            </section>
-
-            <!-- =========================================================
-                 04. SKILLS & COMPETENCIES SECTION
-                 ========================================================= -->
-            <section class="section" id="skills">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-layer-group"></i> // 03. TECHNICAL CAPABILITIES</div>
-                    <h2 class="section-title">Core <span class="gradient-text">Skills Matrix</span></h2>
-                    <p class="section-desc">Technologies, frameworks, and proficiencies mastered across client deployments.</p>
-                </div>
-
-                <div class="skills-grid">
-                    
-                    <!-- Shopify Liquid -->
-                    <div class="skill-node-card">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon" style="color: #34d399;"><i class="fab fa-shopify"></i></div>
-                                <div>
-                                    <div class="skill-title">Shopify &amp; Liquid</div>
-                                    <div style="font-size: 0.74rem; color: var(--text-muted);">60+ Stores Built</div>
-                                </div>
-                            </div>
-                            <span class="skill-percent">96%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 96%; background: linear-gradient(90deg, #10b981, #34d399);"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Liquid</span>
-                            <span class="tech-pill">Custom Sections</span>
-                            <span class="tech-pill">Payment Gateways</span>
-                            <span class="tech-pill">Delivery Setup</span>
-                            <span class="tech-pill">Apps</span>
-                        </div>
-                    </div>
-
-                    <!-- React.js -->
-                    <div class="skill-node-card">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon" style="color: #38bdf8;"><i class="fab fa-react"></i></div>
-                                <div>
-                                    <div class="skill-title">React.js</div>
-                                    <div style="font-size: 0.74rem; color: var(--text-muted);">Component Architecture</div>
-                                </div>
-                            </div>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 90%; background: linear-gradient(90deg, #06b6d4, #38bdf8);"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Components</span>
-                            <span class="tech-pill">Hooks</span>
-                            <span class="tech-pill">Routing</span>
-                            <span class="tech-pill">State</span>
-                            <span class="tech-pill">Vite</span>
-                        </div>
-                    </div>
-
-                    <!-- JavaScript ES6+ -->
-                    <div class="skill-node-card">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon" style="color: #fbbf24;"><i class="fab fa-js"></i></div>
-                                <div>
-                                    <div class="skill-title">JavaScript (ES6+)</div>
-                                    <div style="font-size: 0.74rem; color: var(--text-muted);">Logic &amp; Interactions</div>
-                                </div>
-                            </div>
-                            <span class="skill-percent">92%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 92%; background: linear-gradient(90deg, #f59e0b, #fbbf24);"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">ES6+</span>
-                            <span class="tech-pill">DOM APIs</span>
-                            <span class="tech-pill">Async/Await</span>
-                            <span class="tech-pill">JSON</span>
-                        </div>
-                    </div>
-
-                    <!-- WordPress & WooCommerce -->
-                    <div class="skill-node-card">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon" style="color: #38bdf8;"><i class="fab fa-wordpress"></i></div>
-                                <div>
-                                    <div class="skill-title">WordPress &amp; WooCommerce</div>
-                                    <div style="font-size: 0.74rem; color: var(--text-muted);">Theme &amp; Plugins</div>
-                                </div>
-                            </div>
-                            <span class="skill-percent">88%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 88%; background: linear-gradient(90deg, #0284c7, #38bdf8);"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Themes</span>
-                            <span class="tech-pill">WooCommerce</span>
-                            <span class="tech-pill">Elementor</span>
-                            <span class="tech-pill">SEO</span>
-                        </div>
-                    </div>
-
-                    <!-- HTML5 & Modern CSS3 -->
-                    <div class="skill-node-card">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon" style="color: #f43f5e;"><i class="fab fa-html5"></i></div>
-                                <div>
-                                    <div class="skill-title">HTML5 &amp; Modern CSS3</div>
-                                    <div style="font-size: 0.74rem; color: var(--text-muted);">Responsive Design</div>
-                                </div>
-                            </div>
-                            <span class="skill-percent">95%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 95%; background: linear-gradient(90deg, #f43f5e, #fb7185);"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">Flexbox &amp; Grid</span>
-                            <span class="tech-pill">Bootstrap</span>
-                            <span class="tech-pill">Animations</span>
-                            <span class="tech-pill">UI/UX</span>
-                        </div>
-                    </div>
-
-                    <!-- Domain, Hosting & Git -->
-                    <div class="skill-node-card">
-                        <div class="skill-node-header">
-                            <div class="skill-name-wrap">
-                                <div class="skill-icon" style="color: #818cf8;"><i class="fa fa-server"></i></div>
-                                <div>
-                                    <div class="skill-title">Domain, Hosting &amp; Git</div>
-                                    <div style="font-size: 0.74rem; color: var(--text-muted);">DevOps &amp; Security</div>
-                                </div>
-                            </div>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 90%; background: linear-gradient(90deg, #6366f1, #818cf8);"></div>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="tech-pill">DNS Records</span>
-                            <span class="tech-pill">SSL Setup</span>
-                            <span class="tech-pill">cPanel</span>
-                            <span class="tech-pill">Git / GitHub</span>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- =========================================================
-                 05. STELLAR SERVICES SECTION
-                 ========================================================= -->
-            <section class="section" id="services">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-cubes"></i> // 04. SERVICE OFFERINGS</div>
-                    <h2 class="section-title">Comprehensive <span class="gradient-text">Web Solutions</span></h2>
-                    <p class="section-desc">Custom web design and development services built for scalable businesses and modern brands.</p>
-                </div>
-
-                <div class="services-grid">
-                    <!-- Shopify Stores -->
-                    <div class="service-card" style="border-color: rgba(16, 185, 129, 0.4); background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), var(--bg-card));">
-                        <div class="service-icon-box" style="color: #34d399;"><i class="fab fa-shopify"></i></div>
-                        <div style="display: flex; align-items: center; justify-content: space-between;">
-                            <h3>Shopify E-Commerce Stores</h3>
-                            <span class="shopno-stats-badge" style="font-size: 0.74rem;"><i class="fa fa-check-circle"></i> 60+ Stores</span>
-                        </div>
-                        <p>End-to-end project execution including custom theme design, payment gateway integration, delivery partner setup, and hosting management. Optimizing performance, ensuring mobile responsiveness, and integrating third-party apps for seamless shopping experiences.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Custom Liquid Storefronts &amp; Sections</li>
-                            <li><i class="fa fa-check-circle"></i> Payment Gateways &amp; Delivery Logistics</li>
-                            <li><i class="fa fa-check-circle"></i> Third-Party App Ecosystem &amp; Speed 90+</li>
-                        </ul>
-                    </div>
-
-                    <!-- React.js Development -->
-                    <div class="service-card" style="border-color: rgba(6, 182, 212, 0.35);">
-                        <div class="service-icon-box" style="color: #38bdf8;"><i class="fab fa-react"></i></div>
-                        <h3>React.js Web Applications</h3>
-                        <p>Designing dynamic, user-friendly interfaces, implementing efficient routing, and creating reusable components to enhance functionality and user experience with clean state management.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Dynamic UI &amp; Component Architecture</li>
-                            <li><i class="fa fa-check-circle"></i> State Workflows &amp; Fast Routing</li>
-                            <li><i class="fa fa-check-circle"></i> Scalable Single Page Applications</li>
-                        </ul>
-                    </div>
-
-                    <!-- WordPress & WooCommerce -->
-                    <div class="service-card" style="border-color: rgba(56, 189, 248, 0.35);">
-                        <div class="service-icon-box" style="color: #38bdf8;"><i class="fab fa-wordpress"></i></div>
-                        <h3>WordPress &amp; WooCommerce</h3>
-                        <p>Specializing in creating fully functional and visually appealing websites with custom theme design, plugin integration, SEO optimization, cross-browser compatibility, and hosting management.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Custom Theme Design &amp; Setup</li>
-                            <li><i class="fa fa-check-circle"></i> SEO Optimization &amp; Security</li>
-                            <li><i class="fa fa-check-circle"></i> Cross-Browser Compatibility &amp; Speed</li>
-                        </ul>
-                    </div>
-
-                    <!-- Domain & Hosting -->
-                    <div class="service-card">
-                        <div class="service-icon-box"><i class="fa fa-server"></i></div>
-                        <h3>Domain &amp; Hosting Setup</h3>
-                        <p>Handling domain registration, DNS records, server deployment, SSL installation, and routine maintenance to keep your web infrastructure fast and secure.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> DNS Records &amp; Nameserver Setup</li>
-                            <li><i class="fa fa-check-circle"></i> SSL Security &amp; Deployment</li>
-                            <li><i class="fa fa-check-circle"></i> Git / GitHub Version Control</li>
-                        </ul>
-                    </div>
-
-                    <!-- 100% Responsive UI -->
-                    <div class="service-card">
-                        <div class="service-icon-box"><i class="fa fa-mobile-screen"></i></div>
-                        <h3>100% Responsive UI/UX</h3>
-                        <p>Pixel-perfect responsive web designs crafted with HTML5, CSS3, and Bootstrap that adapt seamlessly to mobile smartphones, tablets, laptops, and wide monitors.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Mobile-First Architecture</li>
-                            <li><i class="fa fa-check-circle"></i> Interactive Micro-animations</li>
-                            <li><i class="fa fa-check-circle"></i> Frictionless Checkout &amp; Navigation</li>
-                        </ul>
-                    </div>
-
-                    <!-- Speed & SEO -->
-                    <div class="service-card">
-                        <div class="service-icon-box"><i class="fa fa-rocket"></i></div>
-                        <h3>Speed Optimization &amp; SEO</h3>
-                        <p>Optimizing load times, minifying assets, configuring image caching, and applying structured metadata to improve search visibility and user retention.</p>
-                        <ul class="service-features-list">
-                            <li><i class="fa fa-check-circle"></i> Fast Core Web Vitals</li>
-                            <li><i class="fa fa-check-circle"></i> Structured SEO Schema &amp; Tags</li>
-                            <li><i class="fa fa-check-circle"></i> Clean Code Standards</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================================
-                 06. COMPREHENSIVE 50+ LIVE SHOPIFY & WEB PORTFOLIO
-                 ========================================================= -->
-            <section class="section" id="portfolio">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-shopping-bag"></i> // 05. LIVE CLIENT DIRECTORY</div>
-                    <h2 class="section-title">Shopify Portfolio &amp; <span class="gradient-text">Live Client Stores</span></h2>
-                    <p class="section-desc">Explore over 50+ real e-commerce websites and client web platforms engineered across multiple industries.</p>
-                </div>
-
-                <!-- Shopno E-commerce 60+ Live Shopify Stores Milestone Feature -->
-                <div class="shopno-milestone-card">
-                    <div class="shopno-content">
-                        <span class="shopno-stats-badge"><i class="fab fa-shopify"></i> RUNNING COMPANY // FEB 2025 - PRESENT</span>
-                        <h3 style="margin-top: 10px;">Shopno E-commerce &mdash; <span class="gradient-text">60+ Live Shopify Stores</span> Built &amp; Scaled</h3>
-                        <p>
-                            Currently working at <strong>Shopno E-commerce</strong> since February 2025. Successfully built and launched over <strong>60+ high-performing Shopify websites</strong>. Driving end-to-end e-commerce execution including custom Liquid theme architecture, third-party app ecosystem integrations, payment gateway setups, delivery partner logistics, speed enhancement, and conversion rate optimization.
-                        </p>
-                        <div class="skill-tags">
-                            <span class="tech-pill" style="border-color: rgba(16, 185, 129, 0.4); color: #34d399;"><i class="fab fa-shopify"></i> Shopify Liquid</span>
-                            <span class="tech-pill" style="border-color: rgba(16, 185, 129, 0.4); color: #34d399;">60+ Live Stores</span>
-                            <span class="tech-pill">Custom Sections</span>
-                            <span class="tech-pill">Payment Gateways</span>
-                            <span class="tech-pill">Delivery Logistics</span>
-                            <span class="tech-pill">Speed 90+</span>
-                        </div>
-                    </div>
-                    <div class="shopno-metrics-box">
-                        <div class="shopno-metrics-num">60+</div>
-                        <div class="shopno-metrics-label">Shopify Stores</div>
-                    </div>
-                </div>
-
-                <!-- Category Filter Bar (Categorized by Industry) -->
-                <div class="portfolio-filter-bar">
-                    <button type="button" class="portfolio-filter-btn active" data-project-filter="all">
-                        <span>All Stores</span>
-                        <span class="filter-count-badge">55+</span>
-                    </button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="fashion">
-                        <span>👗 Fashion &amp; Apparel</span>
-                        <span class="filter-count-badge">24</span>
-                    </button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="cosmetic">
-                        <span>💄 Cosmetic &amp; Wellness</span>
-                        <span class="filter-count-badge">3</span>
-                    </button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="jewellery">
-                        <span>💎 Jewellery &amp; Gems</span>
-                        <span class="filter-count-badge">2</span>
-                    </button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="food">
-                        <span>🍔 Food &amp; Beverages</span>
-                        <span class="filter-count-badge">4</span>
-                    </button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="ayurveda">
-                        <span>🌿 Ayurveda &amp; Health</span>
-                        <span class="filter-count-badge">4</span>
-                    </button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="kids">
-                        <span>🧸 Kids &amp; Toys</span>
-                        <span class="filter-count-badge">5</span>
-                    </button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="home">
-                        <span>🏡 Home &amp; Lifestyle</span>
-                        <span class="filter-count-badge">10</span>
-                    </button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="react">
-                        <span>⚛️ React.js</span>
-                        <span class="filter-count-badge">3</span>
-                    </button>
-                    <button type="button" class="portfolio-filter-btn" data-project-filter="wordpress">
-                        <span>🌐 WordPress</span>
-                        <span class="filter-count-badge">3</span>
-                    </button>
-                </div>
-
-                <!-- Instant Realtime Search Bar -->
-                <div class="project-search-wrap">
-                    <i class="fa fa-search project-search-icon"></i>
-                    <input type="text" class="project-search-input" id="project-search" placeholder="Search live stores by name or niche (e.g. Huddo, Mediskin, Varnora, Dotivala, Saree)...">
-                </div>
-
-                <!-- 50+ Real Live Stores Grid -->
-                <div class="portfolio-grid" id="portfolio-grid">
-                    
-                    <!-- ================= COSMETIC & WELLNESS ================= -->
-                    <div class="store-card" data-category="cosmetic" data-keywords="mediskin care mediskin.care cosmetic beauty wellness skincare shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Mediskin Care</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> mediskin.care</span>
-                            </div>
-                            <span class="store-cat-badge cosmetic">💄 Cosmetic &amp; Wellness</span>
-                        </div>
-                        <p class="store-desc">Advanced skincare and clinical beauty e-commerce storefront with intuitive catalog filtering, verified payment gateway, and high mobile speed.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://mediskin.care/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="cosmetic" data-keywords="merena merena.in beauty cosmetics wellness makeup shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Merena</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> merena.in</span>
-                            </div>
-                            <span class="store-cat-badge cosmetic">💄 Cosmetic &amp; Wellness</span>
-                        </div>
-                        <p class="store-desc">Luxury cosmetic and beauty store built on Shopify with custom Liquid product highlights, frictionless cart drawer, and responsive UI.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://merena.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="cosmetic" data-keywords="korish korish.in wellness skincare cosmetics organic shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Korish</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> korish.in</span>
-                            </div>
-                            <span class="store-cat-badge cosmetic">💄 Cosmetic &amp; Wellness</span>
-                        </div>
-                        <p class="store-desc">Organic wellness and personal care storefront tailored for modern shoppers with third-party app reviews, quick checkout, and fast performance.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://korish.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ================= JEWELLERY & GEMS ================= -->
-                    <div class="store-card" data-category="jewellery" data-keywords="varnora jewellery varnorajewellery.com gems gold diamond luxury store shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Varnora Jewellery</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> varnorajewellery.com</span>
-                            </div>
-                            <span class="store-cat-badge jewellery">💎 Jewellery &amp; Gems</span>
-                        </div>
-                        <p class="store-desc">High-end bespoke jewellery storefront with high-resolution image galleries, custom Liquid luxury styling, and secure payment setups.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://varnorajewellery.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="jewellery" data-keywords="vhv diamonds vhvdiamonds.com diamonds gems fine jewellery shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>VHV Diamonds</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> vhvdiamonds.com</span>
-                            </div>
-                            <span class="store-cat-badge jewellery">💎 Jewellery &amp; Gems</span>
-                        </div>
-                        <p class="store-desc">Precision diamond &amp; fine gems online catalog featuring bespoke filters, certificate verification UI, and conversion-optimized flow.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://vhvdiamonds.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ================= FOOD & BEVERAGES ================= -->
-                    <div class="store-card" data-category="food" data-keywords="dotivala bakery dotivala.com bakery cookies biscuits food shopify surat">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Dotivala Bakery</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> dotivala.com</span>
-                            </div>
-                            <span class="store-cat-badge food">🍔 Food &amp; Beverages</span>
-                        </div>
-                        <p class="store-desc">Heritage bakery and gourmet confectionery store built on Shopify with regional delivery logistics, fresh product menus, and seamless cart flow.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://dotivala.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="food" data-keywords="teem tee kofii teemteekofii.com tea coffee beverage cafe shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Teem Tee Kofii</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> teemteekofii.com</span>
-                            </div>
-                            <span class="store-cat-badge food">🍔 Food &amp; Beverages</span>
-                        </div>
-                        <p class="store-desc">Artisan tea and specialty coffee brand e-commerce portal with subscription bundle options, taste profiles, and express checkout.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://teemteekofii.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                            <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="food" data-keywords="joharbucks joharbucks.com food snacks cafe beverage shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Joharbucks</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> joharbucks.com</span>
-                            </div>
-                            <span class="store-cat-badge food">🍔 Food &amp; Beverages</span>
-                        </div>
-                        <p class="store-desc">Trendy food and beverage brand storefront with engaging visual layouts, promotional banner integration, and mobile responsiveness.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://joharbucks.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="food" data-keywords="joyable foods joyablefoods.com food grocery snacks delicacies shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Joyable Foods</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> joyablefoods.com</span>
-                            </div>
-                            <span class="store-cat-badge food">🍔 Food &amp; Beverages</span>
-                        </div>
-                        <p class="store-desc">Packaged gourmet snacks and culinary staples store with bulk purchasing, discount workflows, and delivery partner tracking.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://joyablefoods.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ================= AYURVEDA, HEALTHCARE & ORGANIC ================= -->
-                    <div class="store-card" data-category="ayurveda" data-keywords="orange organic pharma orangeorganicpharma.com ayurveda healthcare pharma organic shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Orange Organic Pharma</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> orangeorganicpharma.com</span>
-                            </div>
-                            <span class="store-cat-badge ayurveda">🌿 Ayurveda &amp; Health</span>
-                        </div>
-                        <p class="store-desc">Organic pharmaceutical and wellness products store with custom Liquid health categories, prescription notes, and secure checkout.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://orangeorganicpharma.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="ayurveda" data-keywords="ayu nutra care ayunutracare.com ayurveda nutrition health supplements shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Ayu Nutra Care</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> ayunutracare.com</span>
-                            </div>
-                            <span class="store-cat-badge ayurveda">🌿 Ayurveda &amp; Health</span>
-                        </div>
-                        <p class="store-desc">Ayurvedic dietary nutrition and health supplements store engineered for high conversions with customer ratings and multi-tiered discounts.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://ayunutracare.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="ayurveda" data-keywords="ruvansh agro ayurved ruvanshagroayurved.com ayurveda herbs organic natural shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Ruvansh Agro Ayurved</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> ruvanshagroayurved.com</span>
-                            </div>
-                            <span class="store-cat-badge ayurveda">🌿 Ayurveda &amp; Health</span>
-                        </div>
-                        <p class="store-desc">Herbal and organic agro-ayurvedic formulations store with structured search filters, fast mobile layouts, and express payment options.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://ruvanshagroayurved.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="ayurveda" data-keywords="the anelisa natural theanelisanatural.com natural organic skincare health shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>The Anelisa Natural</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> theanelisanatural.com</span>
-                            </div>
-                            <span class="store-cat-badge ayurveda">🌿 Ayurveda &amp; Health</span>
-                        </div>
-                        <p class="store-desc">Pure organic and natural health brand storefront featuring clean botanical aesthetics, verified reviews, and responsive cart drawers.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://theanelisanatural.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ================= FASHION & APPAREL ================= -->
-                    <div class="store-card" data-category="fashion" data-keywords="huddo shoes huddoshoes.com footwear shoes sneakers fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Huddo Shoes</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> huddoshoes.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Contemporary footwear &amp; shoe brand storefront with dynamic size selectors, fast multi-angle image previews, and high checkout speed.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://huddoshoes.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="kinjo fashion kinjofashion.in clothing ethnic modern fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Kinjo Fashion</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> kinjofashion.in</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Trending apparel and women's fashion store built on Shopify with custom Liquid collection grids and fast load times.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://kinjofashion.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="nj lifestyle njlifestyle.in lifestyle fashion clothing shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>NJ Lifestyle</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> njlifestyle.in</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Modern lifestyle fashion store with curated catalog collections, custom size guides, and delivery partner tracking.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://njlifestyle.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="saree sutra sareesutra.com saree ethnic sarees traditional fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Saree Sutra</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> sareesutra.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Premium ethnic saree boutique online with rich color filters, fabric selection UI, and frictionless payment integration.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://sareesutra.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="almaara almaara.in fashion boutique ethnic designer wear shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Almaara</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> almaara.in</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Designer wardrobe and apparel storefront crafted with bespoke Liquid blocks, Instagram feed integration, and fast speed.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://almaara.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="shiv shakti designs shivshaktidesigns.com ethnic wear fashion textile shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Shiv Shakti Designs</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> shivshaktidesigns.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Traditional and ethnic fashion design storefront with bulk order features, responsive mobile catalog, and secure checkout.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://shivshaktidesigns.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="the indian kurta theindiankurta.com kurta ethnic mens fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>The Indian Kurta</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> theindiankurta.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Men's ethnic kurta and festive wear brand store featuring occasion filters, rapid cart drawer, and high mobile usability.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://theindiankurta.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="moh by manjari mohbymanjari.com designer couture ethnic fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Moh by Manjari</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> mohbymanjari.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Artisan couture and luxury women's fashion storefront with elegant typography, lookbook galleries, and payment integrations.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://mohbymanjari.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="shantabaa shantabaa.com ethnic fashion sarees dresses shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Shantabaa</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> shantabaa.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Ethnic textile and clothing storefront with custom Liquid layouts, seasonal banners, and delivery logistics setups.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://shantabaa.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="aask store aaskstore.com clothing fashion apparel shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>AASK Store</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> aaskstore.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Versatile apparel store with multi-category product carousels, customer review widgets, and conversion-optimized flow.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://aaskstore.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="anetoonz anetoonz.com creative apparel fashion prints shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Anetoonz</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> anetoonz.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Creative printed apparel and casual fashion storefront with custom Liquid graphics, size guides, and fast load times.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://anetoonz.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="kurta club kurtaclub.in kurta ethnic mens apparel shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Kurta Club</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> kurtaclub.in</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Men's ethnic fashion portal featuring fabric categorization, quick cart popups, and delivery partner tracking.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://kurtaclub.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="kurta street kurtastreet.com ethnic apparel fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Kurta Street</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> kurtastreet.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">High-demand ethnic apparel storefront engineered for high volume traffic, responsive design, and smooth checkout.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://kurtastreet.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="parnavi parnavi.co.in women fashion ethnic boutique shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Parnavi</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> parnavi.co.in</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Exclusive designer ethnic wear store with tailored visual layouts, custom Liquid collection filters, and payment setup.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://parnavi.co.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="sanmati creation sanmaticreation.com textiles sarees ethnic fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Sanmati Creation</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> sanmaticreation.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Ethnic textile and bridal creation storefront featuring high-res imagery, bulk discount widgets, and mobile responsiveness.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://sanmaticreation.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="avirat designer studio aviratdesignerstudio.com designer boutique fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Avirat Designer Studio</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> aviratdesignerstudio.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Bespoke fashion studio storefront showcasing handcrafted ethnic collections with tailored product landing pages.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://aviratdesignerstudio.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="zegoom zegoom.com modern apparel fashion streetwear shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Zegoom</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> zegoom.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Contemporary streetwear and youth fashion store with vibrant UI blocks, social integrations, and fast load times.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://zegoom.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="varney fabrics varneyfabrics.com fabrics textile apparel shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Varney Fabrics</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> varneyfabrics.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Fine textile and fabric supply store with meter/yard selector calculators, color swatches, and multi-currency support.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://varneyfabrics.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="sajli sajli.com ethnic fashion suits sarees shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Sajli</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> sajli.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Graceful ethnic wear boutique on Shopify featuring custom banner sliders, collection filters, and payment gateways.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://sajli.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="tagdo tagdo.in apparel casual clothing fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Tagdo</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> tagdo.in</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Casual lifestyle clothing storefront built for swift browsing, responsive mobile views, and seamless checkout.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://www.tagdo.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="adwitam adwitam.com luxury ethnic fashion clothing shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Adwitam</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> adwitam.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Premium ethnic luxury brand store featuring customized theme sections, rich product storytelling, and fast speed.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://adwitam.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="flower velly flowervelly.com fashion ethnic floral wear shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Flower Velly</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> flowervelly.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Floral-themed apparel and women's fashion storefront with engaging lookbook grids and high mobile conversion UI.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://flowervelly.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="punisha punisha.in fashion ethnic clothing ecommerce store liquid shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Punisha</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> punisha.in</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Complete Shopify store execution including bespoke Liquid design, payment gateways, delivery logistics, and mobile shopping.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://punisha.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="nakhrah fashion nakhrahfashion.com clothing apparel store liquid shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Nakhrah Fashion</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> nakhrahfashion.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Modern apparel e-commerce store with custom theme sections, responsive product galleries, third-party apps, and speed 90+.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://nakhrahfashion.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="fashion" data-keywords="rang of soul rangofsoul.com lifestyle apparel store liquid shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Rang of Soul</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> rangofsoul.com</span>
-                            </div>
-                            <span class="store-cat-badge fashion">👗 Fashion &amp; Apparel</span>
-                        </div>
-                        <p class="store-desc">Bespoke lifestyle storefront delivering seamless shopping experiences tailored to client needs with custom Liquid blocks.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://rangofsoul.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ================= KIDS FASHION & TOYS ================= -->
-                    <div class="store-card" data-category="kids" data-keywords="kids culture kidsculturellp.com kids fashion toys baby children shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Kids Culture LLP</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> kidsculturellp.com</span>
-                            </div>
-                            <span class="store-cat-badge kids">🧸 Kids &amp; Toys</span>
-                        </div>
-                        <p class="store-desc">Playful kids clothing &amp; accessories store with age-based filters, vibrant UI components, and fast checkout.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://kidsculturellp.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="kids" data-keywords="kukus91 kukus91.com kids toys clothing apparel shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Kukus91</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> kukus91.com</span>
-                            </div>
-                            <span class="store-cat-badge kids">🧸 Kids &amp; Toys</span>
-                        </div>
-                        <p class="store-desc">Fun kids lifestyle and toy storefront built with responsive product showcases, customer review integration, and payment setup.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://kukus91.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="kids" data-keywords="moody spark moodyspark.com.au kids toys australia fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Moody Spark</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> moodyspark.com.au</span>
-                            </div>
-                            <span class="store-cat-badge kids">🧸 Kids &amp; Toys</span>
-                        </div>
-                        <p class="store-desc">Australian kids and baby lifestyle store with multi-currency setup, international shipping logistics, and smooth UI.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://moodyspark.com.au/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="kids" data-keywords="knot n tie knotntie.in kids accessories apparel fashion shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Knot N Tie</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> knotntie.in</span>
-                            </div>
-                            <span class="store-cat-badge kids">🧸 Kids &amp; Toys</span>
-                        </div>
-                        <p class="store-desc">Kids &amp; family accessories boutique on Shopify with custom bundle builders, gift wrap options, and fast speed.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://knotntie.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="kids" data-keywords="baby vibes store babyvibesstore.com baby infant kids toys shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Baby Vibes Store</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> babyvibesstore.com</span>
-                            </div>
-                            <span class="store-cat-badge kids">🧸 Kids &amp; Toys</span>
-                        </div>
-                        <p class="store-desc">Newborn &amp; toddler essentials store featuring safety certifications, parent reviews, and frictionless mobile ordering.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://babyvibesstore.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ================= HOME, LIFESTYLE & OTHERS ================= -->
-                    <div class="store-card" data-category="home" data-keywords="bukbasket bukbasket.com books stationery home shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>BukBasket</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> bukbasket.com</span>
-                            </div>
-                            <span class="store-cat-badge home">🏡 Home &amp; Lifestyle</span>
-                        </div>
-                        <p class="store-desc">Bookstore and educational lifestyle portal with multi-genre search, author catalogs, and secure payment setups.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://bukbasket.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="home" data-keywords="resin world resinworld.in resin art home decor crafts shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Resin World</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> resinworld.in</span>
-                            </div>
-                            <span class="store-cat-badge home">🏡 Home &amp; Lifestyle</span>
-                        </div>
-                        <p class="store-desc">Custom resin art and bespoke home decor storefront featuring video showcases, custom sizing, and express checkout.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://resinworld.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="home" data-keywords="divya tej solar divyatejsolar.com solar energy green home power shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Divya Tej Solar</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> divyatejsolar.com</span>
-                            </div>
-                            <span class="store-cat-badge home">🏡 Home &amp; Lifestyle</span>
-                        </div>
-                        <p class="store-desc">Clean solar energy &amp; power equipment website with ROI calculator widgets, product inquiries, and technical specs.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://divyatejsolar.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="home" data-keywords="sarvam cart sarvamcart.com home goods general lifestyle store shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Sarvam Cart</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> sarvamcart.com</span>
-                            </div>
-                            <span class="store-cat-badge home">🏡 Home &amp; Lifestyle</span>
-                        </div>
-                        <p class="store-desc">Multi-product home and daily utility e-commerce store with high catalog capacity and lightning-fast search.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://sarvamcart.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="home" data-keywords="a square art gallery asquareartgallery.com art paintings home decor shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>A Square Art Gallery</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> asquareartgallery.com</span>
-                            </div>
-                            <span class="store-cat-badge home">🏡 Home &amp; Lifestyle</span>
-                        </div>
-                        <p class="store-desc">Fine art paintings and gallery exhibition store featuring bespoke framing options, virtual wall previews, and SSL security.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://asquareartgallery.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="home" data-keywords="uma led umaled.com led lighting fixtures home electrical shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>UMA LED</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> umaled.com</span>
-                            </div>
-                            <span class="store-cat-badge home">🏡 Home &amp; Lifestyle</span>
-                        </div>
-                        <p class="store-desc">Modern LED lighting and home illumination storefront with wattage filters, warranty registration, and B2B pricing.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://umaled.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="home" data-keywords="better homes betterhomes.co.in home decor furniture interior shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Better Homes</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> betterhomes.co.in</span>
-                            </div>
-                            <span class="store-cat-badge home">🏡 Home &amp; Lifestyle</span>
-                        </div>
-                        <p class="store-desc">Premium home decor and interior styling storefront with custom Liquid layouts, room bundles, and fast checkout.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://betterhomes.co.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="home" data-keywords="cozyva comfort cozyvacomfort.com bedding mattress home comfort shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Cozyva Comfort</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> cozyvacomfort.com</span>
-                            </div>
-                            <span class="store-cat-badge home">🏡 Home &amp; Lifestyle</span>
-                        </div>
-                        <p class="store-desc">Bedding, pillows, and home comfort brand store with material selectors, trial guarantees, and customer reviews.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://cozyvacomfort.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="home" data-keywords="moods illumina moodsillumina.com lighting lamps home decor luxury shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Moods Illumina</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> moodsillumina.com</span>
-                            </div>
-                            <span class="store-cat-badge home">🏡 Home &amp; Lifestyle</span>
-                        </div>
-                        <p class="store-desc">Designer architectural lighting and ambient lamps store with luxury dark aesthetics, high-res galleries, and fast speed.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://www.moodsillumina.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="home" data-keywords="asiatique asiatique.in lifestyle international home luxury decor shopify">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Asiatique</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> asiatique.in</span>
-                            </div>
-                            <span class="store-cat-badge home">🏡 Home &amp; Lifestyle</span>
-                        </div>
-                        <p class="store-desc">Curated oriental and Asian lifestyle artifacts store built on Shopify with custom collection storytelling and payment gateways.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot"><span class="pulse-dot"></span> Live Store</span>
-                            <a href="https://asiatique.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ================= REACT.JS WEB APPLICATIONS ================= -->
-                    <div class="store-card" data-category="react" data-keywords="fg group fggroup.in react react.js web application corporate portal">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>FG Group</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> fggroup.in</span>
-                            </div>
-                            <span class="store-cat-badge react">⚛️ React.js App</span>
-                        </div>
-                        <p class="store-desc">A dynamic and responsive web application built with React.js. Specializing in user-friendly interfaces, efficient routing, and reusable components.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot" style="color: #38bdf8;"><span class="pulse-dot" style="background: #38bdf8;"></span> React.js</span>
-                            <a href="https://fggroup.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn" style="border-color: #38bdf8;">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="react" data-keywords="gomzi lifesciences gomzilifesciences.in react react.js health nutrition portal">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Gomzi Lifesciences</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> gomzilifesciences.in</span>
-                            </div>
-                            <span class="store-cat-badge react">⚛️ React.js App</span>
-                        </div>
-                        <p class="store-desc">Dynamic React.js healthcare &amp; nutrition web platform engineered with reusable component architectures, state management, and responsive layouts.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot" style="color: #38bdf8;"><span class="pulse-dot" style="background: #38bdf8;"></span> React.js</span>
-                            <a href="https://www.gomzilifesciences.in/" target="_blank" rel="noopener noreferrer" class="store-visit-btn" style="border-color: #38bdf8;">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="react" data-keywords="gcs consultant gcsconsultant.com react react.js consulting business portal">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>GCS Consultant</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> gcsconsultant.com</span>
-                            </div>
-                            <span class="store-cat-badge react">⚛️ React.js App</span>
-                        </div>
-                        <p class="store-desc">Professional consulting and business solutions web portal designed with React.js. Features intuitive routing, lead conversion forms, and cross-browser stability.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot" style="color: #38bdf8;"><span class="pulse-dot" style="background: #38bdf8;"></span> React.js</span>
-                            <a href="https://gcsconsultant.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn" style="border-color: #38bdf8;">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ================= WORDPRESS & WOOCOMMERCE ================= -->
-                    <div class="store-card" data-category="wordpress" data-keywords="rangroots lifestyle rangrootslifestyle.com wordpress woocommerce lifestyle clothing">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Rangroots Lifestyle</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> rangrootslifestyle.com</span>
-                            </div>
-                            <span class="store-cat-badge wordpress">🌐 WordPress</span>
-                        </div>
-                        <p class="store-desc">Fully functional and visually appealing WordPress website with custom theme design, plugin integration, SEO optimization, and hosting management.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot" style="color: #38bdf8;"><span class="pulse-dot" style="background: #38bdf8;"></span> WordPress</span>
-                            <a href="https://rangrootslifestyle.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn" style="border-color: #38bdf8;">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="wordpress" data-keywords="krishna mukhavas krishnamukhavas.com wordpress woocommerce food store">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>Krishna Mukhavas</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> krishnamukhavas.com</span>
-                            </div>
-                            <span class="store-cat-badge wordpress">🌐 WordPress</span>
-                        </div>
-                        <p class="store-desc">E-commerce and product website built with WordPress &amp; WooCommerce. End-to-end execution including custom styling, plugin setup, and easy navigation.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot" style="color: #38bdf8;"><span class="pulse-dot" style="background: #38bdf8;"></span> WordPress</span>
-                            <a href="https://krishnamukhavas.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn" style="border-color: #38bdf8;">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="store-card" data-category="wordpress" data-keywords="os jeans osjeans.com wordpress apparel denim brand store">
-                        <div class="store-card-header">
-                            <div class="store-info">
-                                <h4>OS Jeans</h4>
-                                <span class="store-domain"><i class="fa fa-globe"></i> osjeans.com</span>
-                            </div>
-                            <span class="store-cat-badge wordpress">🌐 WordPress</span>
-                        </div>
-                        <p class="store-desc">Apparel brand showcase and catalog website designed on WordPress with high performance, cross-browser compatibility, and smooth mobile usability.</p>
-                        <div class="store-footer">
-                            <span class="store-live-dot" style="color: #38bdf8;"><span class="pulse-dot" style="background: #38bdf8;"></span> WordPress</span>
-                            <a href="https://osjeans.com/" target="_blank" rel="noopener noreferrer" class="store-visit-btn" style="border-color: #38bdf8;">
-                                <i class="fa fa-external-link-alt"></i> Visit Site
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Bottom CTA to Discuss Project -->
-                <div style="text-align: center; margin-top: 50px;">
-                    <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20saw%20your%20Shopify%20portfolio%20and%20want%20to%20collaborate%20on%20a%20project!" target="_blank" rel="noopener noreferrer" class="btn-primary-hero" style="padding: 16px 38px; font-size: 1rem;">
-                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp (+91 63536 26531)
-                    </a>
-                </div>
-
-            </section>
-
-            <!-- =========================================================
-                 07. DEVELOPER ARCHITECTURE WORKBENCH (CODE PLAYGROUND)
-                 ========================================================= -->
-            <section class="section" id="workbench">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-code"></i> // 06. CODE ARCHITECTURE</div>
-                    <h2 class="section-title">Developer <span class="gradient-text">Workbench Snippets</span></h2>
-                    <p class="section-desc">Sample production patterns implemented across Shopify Liquid, React.js, and modern CSS.</p>
-                </div>
-
-                <div class="workbench-deck">
-                    <div class="workbench-tabs">
-                        <button type="button" class="workbench-tab-btn active" data-tab="liquid">
-                            <i class="fab fa-shopify" style="color: #34d399;"></i> product-hero.liquid
-                        </button>
-                        <button type="button" class="workbench-tab-btn" data-tab="react">
-                            <i class="fab fa-react" style="color: #38bdf8;"></i> AppRouter.jsx
-                        </button>
-                        <button type="button" class="workbench-tab-btn" data-tab="css">
-                            <i class="fab fa-css3-alt" style="color: #f43f5e;"></i> responsive-grid.css
-                        </button>
-                    </div>
-
-                    <!-- Tab 1: Shopify Liquid -->
-                    <div class="workbench-tab-content active" id="tab-liquid">
-<pre><code><span class="code-comment">&lt;!-- Shopify Liquid Custom Section Component --&gt;</span>
-{% <span class="code-keyword">schema</span> %}
-{
-  <span class="code-keyword">"name"</span>: <span class="code-str">"High-Converting Hero"</span>,
-  <span class="code-keyword">"settings"</span>: [
-    { <span class="code-keyword">"type"</span>: <span class="code-str">"text"</span>, <span class="code-keyword">"id"</span>: <span class="code-str">"heading"</span>, <span class="code-keyword">"label"</span>: <span class="code-str">"Main Heading"</span> },
-    { <span class="code-keyword">"type"</span>: <span class="code-str">"product"</span>, <span class="code-keyword">"id"</span>: <span class="code-str">"featured_product"</span>, <span class="code-keyword">"label"</span>: <span class="code-str">"Product"</span> }
-  ]
-}
-{% <span class="code-keyword">endschema</span> %}
-
-<span class="code-keyword">&lt;div</span> <span class="code-var">class</span>=<span class="code-str">"shopify-custom-hero"</span><span class="code-keyword">&gt;</span>
-  <span class="code-keyword">&lt;h2&gt;</span>{{ <span class="code-var">section.settings.heading</span> | <span class="code-func">escape</span> }}<span class="code-keyword">&lt;/h2&gt;</span>
-  {% <span class="code-keyword">assign</span> <span class="code-var">prod</span> = <span class="code-var">all_products[section.settings.featured_product]</span> %}
-  <span class="code-keyword">&lt;button</span> <span class="code-var">class</span>=<span class="code-str">"btn-instant-checkout"</span> <span class="code-var">data-variant-id</span>=<span class="code-str">"{{ prod.selected_or_first_available_variant.id }}"</span><span class="code-keyword">&gt;</span>
-    Quick Buy &bull; {{ <span class="code-var">prod.price</span> | <span class="code-func">money</span> }}
-  <span class="code-keyword">&lt;/button&gt;</span>
-<span class="code-keyword">&lt;/div&gt;</span></code></pre>
-                    </div>
-
-                    <!-- Tab 2: React.js -->
-                    <div class="workbench-tab-content" id="tab-react">
-<pre><code><span class="code-keyword">import</span> React, { useState, useEffect } <span class="code-keyword">from</span> <span class="code-str">'react'</span>;
-<span class="code-keyword">import</span> { BrowserRouter, Routes, Route } <span class="code-keyword">from</span> <span class="code-str">'react-router-dom'</span>;
-
-<span class="code-keyword">export default function</span> <span class="code-func">AppRouter</span>() {
-  <span class="code-keyword">const</span> [<span class="code-var">projects</span>, <span class="code-func">setProjects</span>] = <span class="code-func">useState</span>([]);
-
-  <span class="code-func">useEffect</span>(() =&gt; {
-    <span class="code-func">fetchClientPortfolio</span>().<span class="code-func">then</span>(<span class="code-var">data</span> =&gt; <span class="code-func">setProjects</span>(<span class="code-var">data</span>));
-  }, []);
-
-  <span class="code-keyword">return</span> (
-    <span class="code-keyword">&lt;BrowserRouter&gt;</span>
-      <span class="code-keyword">&lt;Routes&gt;</span>
-        <span class="code-keyword">&lt;Route</span> <span class="code-var">path</span>=<span class="code-str">"/"</span> <span class="code-var">element</span>={<span class="code-keyword">&lt;Home</span> <span class="code-var">items</span>={<span class="code-var">projects</span>} /&gt;} /&gt;
-        <span class="code-keyword">&lt;Route</span> <span class="code-var">path</span>=<span class="code-str">"/shopify"</span> <span class="code-var">element</span>={<span class="code-keyword">&lt;ShopifyHub</span> /&gt;} /&gt;
-      <span class="code-keyword">&lt;/Routes&gt;</span>
-    <span class="code-keyword">&lt;/BrowserRouter&gt;</span>
-  );
-}</code></pre>
-                    </div>
-
-                    <!-- Tab 3: CSS Grid -->
-                    <div class="workbench-tab-content" id="tab-css">
-<pre><code><span class="code-comment">/* Modern Responsive Glassmorphism Grid */</span>
-<span class="code-func">.portfolio-grid</span> {
-  <span class="code-keyword">display</span>: grid;
-  <span class="code-keyword">grid-template-columns</span>: <span class="code-func">repeat</span>(auto-fill, <span class="code-func">minmax</span>(<span class="code-num">310px</span>, <span class="code-num">1fr</span>));
-  <span class="code-keyword">gap</span>: <span class="code-num">24px</span>;
-}
-
-<span class="code-func">.store-card</span> {
-  <span class="code-keyword">background</span>: <span class="code-func">rgba</span>(<span class="code-num">12</span>, <span class="code-num">18</span>, <span class="code-num">32</span>, <span class="code-num">0.78</span>);
-  <span class="code-keyword">backdrop-filter</span>: <span class="code-func">blur</span>(<span class="code-num">20px</span>);
-  <span class="code-keyword">border</span>: <span class="code-num">1px</span> solid <span class="code-func">rgba</span>(<span class="code-num">255</span>, <span class="code-num">255</span>, <span class="code-num">255</span>, <span class="code-num">0.12</span>);
-  <span class="code-keyword">transition</span>: all <span class="code-num">0.25s</span> <span class="code-func">cubic-bezier</span>(<span class="code-num">0.16</span>, <span class="code-num">1</span>, <span class="code-num">0.3</span>, <span class="code-num">1</span>);
-}</code></pre>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================================
-                 08. TESTIMONIALS SECTION
-                 ========================================================= -->
-            <section class="section" id="testimonials">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-star"></i> // 07. CLIENT REPUTATION</div>
-                    <h2 class="section-title">Client <span class="gradient-text">Endorsements</span></h2>
-                    <p class="section-desc">What store owners and team leaders say about my Shopify and web development work.</p>
-                </div>
-
-                <div class="testimonials-grid">
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">
-                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                        </div>
-                        <p class="testimonial-quote">"Umang delivered our Shopify storefront ahead of schedule with flawless mobile checkout and payment gateway configuration. Our conversions jumped within the first week!"</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">MS</div>
-                            <div class="author-meta">
-                                <h5>Fashion Store Founder</h5>
-                                <span>Surat &bull; E-Commerce</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">
-                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                        </div>
-                        <p class="testimonial-quote">"Exceptional React.js and Liquid developer. His ability to understand brand vision and convert it into lightning-fast code is truly impressive."</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">RD</div>
-                            <div class="author-meta">
-                                <h5>IT Project Manager</h5>
-                                <span>Gomzi Consulting</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">
-                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                        </div>
-                        <p class="testimonial-quote">"Over 60+ stores built with Shopno E-commerce speaks for itself. Umang is highly dependable, dedicated, and master of Shopify architecture."</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">SE</div>
-                            <div class="author-meta">
-                                <h5>E-Commerce Director</h5>
-                                <span>Shopno E-commerce</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================================
-                 09. CONTACT TRANSMISSION STATION
-                 ========================================================= -->
-            <section class="section" id="contact">
-                <div class="section-header">
-                    <div class="section-badge"><i class="fa fa-paper-plane"></i> // 08. TRANSMISSION STATION</div>
-                    <h2 class="section-title">Initiate <span class="gradient-text">Direct Contact</span></h2>
-                    <p class="section-desc">Ready to build your next high-converting Shopify store or React web application? Reach out below.</p>
-                </div>
-
-                <div class="contact-grid">
-                    <!-- Left: Contact Channels -->
-                    <div class="contact-info-cards">
-                        <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20saw%20your%20portfolio%20and%20want%20to%20hire%20you%20for%20a%20project!" target="_blank" rel="noopener noreferrer" class="contact-channel-card" style="border-color: rgba(16, 185, 129, 0.45);">
-                            <div class="channel-icon" style="color: #34d399;"><i class="fab fa-whatsapp"></i></div>
-                            <div class="channel-details">
-                                <span class="channel-label">WhatsApp (Instant Chat)</span>
-                                <span class="channel-value">+91 63536 26531 (Chat Now)</span>
-                            </div>
-                        </a>
-
-                        <a href="tel:+916353626531" class="contact-channel-card">
-                            <div class="channel-icon"><i class="fa fa-phone"></i></div>
-                            <div class="channel-details">
-                                <span class="channel-label">Voice Call</span>
-                                <span class="channel-value">+91 63536 26531</span>
-                            </div>
-                        </a>
-
-                        <a href="mailto:umangrathod1979@gmail.com" class="contact-channel-card">
-                            <div class="channel-icon"><i class="fa fa-envelope"></i></div>
-                            <div class="channel-details">
-                                <span class="channel-label">Email Address</span>
-                                <span class="channel-value">umangrathod1979@gmail.com</span>
-                            </div>
-                        </a>
-
-                        <a href="https://www.linkedin.com/in/umang-rathod-48a07a26b/" target="_blank" rel="noopener noreferrer" class="contact-channel-card" style="border-color: rgba(6, 182, 212, 0.4);">
-                            <div class="channel-icon" style="color: #38bdf8;"><i class="fab fa-linkedin-in"></i></div>
-                            <div class="channel-details">
-                                <span class="channel-label">LinkedIn Profile</span>
-                                <span class="channel-value">linkedin.com/in/umang-rathod</span>
-                            </div>
-                        </a>
-
-                        <div class="contact-channel-card">
-                            <div class="channel-icon"><i class="fa fa-location-dot"></i></div>
-                            <div class="channel-details">
-                                <span class="channel-label">Location</span>
-                                <span class="channel-value">Bombay Market, Surat-395010, Gujarat, India</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Direct Message Form -->
-                    <div class="contact-form-glass">
-                        <form id="contact-form">
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label class="form-label" for="form-name">Your Full Name *</label>
-                                    <input type="text" id="form-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label" for="form-email">Your Email Address *</label>
-                                    <input type="email" id="form-email" class="form-input" placeholder="e.g. rahul@example.com" required>
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="form-label" for="form-subject">Project Type / Niche</label>
-                                <input type="text" id="form-subject" class="form-input" placeholder="e.g. Shopify Store / React.js App / WordPress Site">
-                            </div>
-
-                            <div class="form-group">
-                                <label class="form-label" for="form-message">Detailed Requirements *</label>
-                                <textarea id="form-message" class="form-input" placeholder="Describe your store vision, timeline, budget, or required features..." required></textarea>
-                            </div>
-
-                            <button type="submit" class="btn-submit-dev">
-                                <i class="fa fa-paper-plane"></i> Send Direct Message
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================================
-                 10. DEVELOPER FOOTER
-                 ========================================================= -->
-            <footer class="modern-footer">
-                <div class="footer-content">
-                    <div class="footer-brand">
-                        <span>UMANG RATHOD</span> &copy; 2026 &bull; SHOPIFY &amp; WEB DEVELOPER
-                    </div>
-
-                    <div class="footer-telemetry">
-                        <span>SURAT, GUJARAT, INDIA</span>
-                        <span>&bull;</span>
-                        <span>60+ LIVE SHOPIFY WEBSITES BUILT</span>
-                    </div>
-
-                    <button type="button" class="footer-rocket-btn" id="rocket-top-btn" title="Back to Top">
-                        <i class="fa fa-chevron-up"></i>
-                    </button>
-                </div>
-            </footer>
-
-        </main>
+            <div class="hero-float-chip hero-float-chip--rating">
+              <div class="chip-icon"><i class="fa-brands fa-react"></i></div>
+              <div>
+                <div class="chip-title">React &amp; Liquid</div>
+                <div class="chip-sub">Speed 95+ UI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02. STATS RIBBON (FLOATING GLASS BAR)
+         ====================================================================== -->
+    <section class="stats-section" aria-label="Key Career Metrics">
+      <div class="container">
+        <div class="stats-bar reveal">
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            <div>
+              <div class="stat-val" data-count="60" data-suffix="+">60+</div>
+              <div class="stat-lbl">Shopify Projects</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fa-solid fa-code"></i></div>
+            <div>
+              <div class="stat-val" data-count="2" data-suffix="+ Years">2+ Years</div>
+              <div class="stat-lbl">Experience</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fa-regular fa-face-smile"></i></div>
+            <div>
+              <div class="stat-val" data-count="100" data-suffix="%">100%</div>
+              <div class="stat-lbl">Client Satisfaction</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fa-solid fa-rocket"></i></div>
+            <div>
+              <div class="stat-val">Available</div>
+              <div class="stat-lbl">For Freelance</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03. MY SERVICES ("WHAT I DO?") + 3D GLOWING SHOPIFY BAG
+         ====================================================================== -->
+    <section class="section-block" id="services">
+      <div class="container">
+        <div class="services-layout">
+          <div class="services-intro reveal">
+            <span class="eyebrow">My Services</span>
+            <h2 class="serif-heading">What I <span class="lime-text">Do?</span></h2>
+            <p class="section-copy">I offer end-to-end Shopify, React, and WordPress development services to bring ambitious brands to life.</p>
+            <button type="button" class="btn btn-lime" data-open-modal="career-modal">
+              View Full Stack <i class="fa-solid fa-arrow-right btn-arrow"></i>
+            </button>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card tilt-card reveal reveal-delay-1">
+              <div class="service-card-icon"><i class="fa-brands fa-shopify"></i></div>
+              <h3>Shopify Development</h3>
+              <p>Custom Liquid themes, sections &amp; conversion-ready storefronts built to scale.</p>
+            </article>
+            <article class="service-card tilt-card reveal reveal-delay-2">
+              <div class="service-card-icon"><i class="fa-brands fa-react"></i></div>
+              <h3>Frontend Development</h3>
+              <p>Modern React.js web applications, clean state flows &amp; responsive UI architecture.</p>
+            </article>
+            <article class="service-card tilt-card reveal reveal-delay-3">
+              <div class="service-card-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+              <h3>E-commerce Solutions</h3>
+              <p>Checkout UX, payment gateways, shipping logistics &amp; stores that sell more.</p>
+            </article>
+            <article class="service-card tilt-card reveal reveal-delay-1">
+              <div class="service-card-icon"><i class="fa-solid fa-palette"></i></div>
+              <h3>UI/UX Design</h3>
+              <p>Editorial layouts, micro-interactions &amp; pixel-sharp mobile-first experiences.</p>
+            </article>
+            <article class="service-card tilt-card reveal reveal-delay-2">
+              <div class="service-card-icon"><i class="fa-solid fa-bolt"></i></div>
+              <h3>Performance &amp; SEO</h3>
+              <p>Core Web Vitals tuning, faster load times, schema &amp; clean semantic markup.</p>
+            </article>
+            <article class="service-card tilt-card reveal reveal-delay-3">
+              <div class="service-card-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+              <h3>Third-Party Integration</h3>
+              <p>Apps, reviews, WhatsApp flows, analytics, domain DNS &amp; hosting setup.</p>
+            </article>
+          </div>
+
+          <!-- Interactive 3D Levitating Shopify Bag Render -->
+          <div class="shopify-bag-stage reveal reveal-delay-2">
+            <div class="bag-aura" aria-hidden="true"></div>
+            <div class="bag-3d-wrap tilt-card">
+              <div class="bag-orbit-ring" aria-hidden="true"></div>
+              <img src="images/generated/shopify-3d-bag.png" alt="3D Glowing Electric Lime Shopify Shopping Bag on Pedestal" loading="lazy">
+            </div>
+            <span class="bag-caption"><i class="fa-solid fa-cube"></i> 3D Shopify Craft</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04. LIVE CLIENTS & TECH MARQUEE
+         ====================================================================== -->
+    <div class="marquee-strip" aria-label="Featured Client Brands & Technologies">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot"></span> Shopify Liquid</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Varnora Jewellery</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Merena</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> React.js</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Mediskin Care</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Ayu Nutra Care</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Dotivala Bakery</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Huddo Shoes</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> WordPress &amp; Woo</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> FG Group</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Almaara</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Korish</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="marquee-item"><span class="marquee-dot"></span> Shopify Liquid</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Varnora Jewellery</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Merena</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> React.js</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Mediskin Care</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Ayu Nutra Care</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Dotivala Bakery</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Huddo Shoes</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> WordPress &amp; Woo</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> FG Group</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Almaara</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Korish</span>
+      </div>
     </div>
 
-    <!-- Core Scripts -->
-    <script src="js/audio.js"></script>
-    <script src="js/cosmos.js"></script>
-    <script src="js/main.js"></script>
+    <!-- ======================================================================
+         05. RECENT PROJECTS ("MY LATEST WORK") + 3D GALAXY & FULL 47+ DIRECTORY
+         ====================================================================== -->
+    <section class="section-block" id="projects">
+      <div class="container">
+        <div class="projects-top-layout">
+          <div class="projects-intro reveal">
+            <span class="eyebrow">Recent Projects</span>
+            <h2 class="serif-heading">My Latest <span class="lime-text">Work</span></h2>
+            <p class="section-copy">Curated featured storefronts paired with an interactive 3D galaxy of all 47 live client builds.</p>
+            <button type="button" class="btn btn-ghost" data-jump-directory>
+              View All 47 Projects <i class="fa-solid fa-arrow-right btn-arrow"></i>
+            </button>
+          </div>
+
+          <div>
+            <!-- Featured Row: 3 Live Luxury Storefront Mockups -->
+            <div class="featured-mockups-grid">
+              <article class="mockup-card tilt-card reveal reveal-delay-1" data-featured="jewellery" role="button" tabindex="0">
+                <div class="mockup-browser">
+                  <div class="mockup-chrome">
+                    <span class="mockup-dots"><span></span><span></span><span></span></span>
+                    <span>varnorajewellery.com</span>
+                    <i class="fa-regular fa-gem"></i>
+                  </div>
+                  <img src="images/generated/project-jewellery.png" alt="Varnora Jewellery fine diamonds Shopify store" class="mockup-browser-img" loading="lazy">
+                  <div class="mockup-overlay dark-theme">
+                    <span class="mo-brand">Varnora Jewellery</span>
+                    <span class="mo-title">Crafted to Shine</span>
+                    <span class="mo-btn">View Collection →</span>
+                  </div>
+                </div>
+                <div class="mockup-meta">
+                  <div>
+                    <h3>Varnora Jewellery</h3>
+                    <p>Fine Gems &amp; Luxury Shopify</p>
+                  </div>
+                  <span class="mockup-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </div>
+              </article>
+
+              <article class="mockup-card tilt-card reveal reveal-delay-2" data-featured="ayurveda" role="button" tabindex="0">
+                <div class="mockup-browser">
+                  <div class="mockup-chrome light">
+                    <span class="mockup-dots"><span></span><span></span><span></span></span>
+                    <span>ayunutracare.com</span>
+                    <i class="fa-solid fa-leaf"></i>
+                  </div>
+                  <img src="images/generated/project-herbal.png" alt="Ayu Nutra Care organic ayurvedic wellness Shopify store" class="mockup-browser-img" loading="lazy">
+                  <div class="mockup-overlay sage-theme">
+                    <span class="mo-brand">Ayu Nutra Care</span>
+                    <span class="mo-title">Pure Herbal Wellness.</span>
+                    <span class="mo-btn">Explore →</span>
+                  </div>
+                </div>
+                <div class="mockup-meta">
+                  <div>
+                    <h3>Ayu Nutra Care</h3>
+                    <p>Ayurveda &amp; Health Shopify</p>
+                  </div>
+                  <span class="mockup-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </div>
+              </article>
+
+              <article class="mockup-card tilt-card reveal reveal-delay-3" data-featured="skincare" role="button" tabindex="0">
+                <div class="mockup-browser">
+                  <div class="mockup-chrome">
+                    <span class="mockup-dots"><span></span><span></span><span></span></span>
+                    <span>mediskin.care</span>
+                    <i class="fa-solid fa-spa"></i>
+                  </div>
+                  <img src="images/generated/project-skincare.png" alt="Mediskin Care clinical skincare Shopify store" class="mockup-browser-img" loading="lazy">
+                  <div class="mockup-overlay dark-theme">
+                    <span class="mo-brand">Mediskin Care</span>
+                    <span class="mo-title">Clinical Glow Rituals</span>
+                    <span class="mo-btn">Shop Skincare →</span>
+                  </div>
+                </div>
+                <div class="mockup-meta">
+                  <div>
+                    <h3>Mediskin Care</h3>
+                    <p>Clinical Beauty &amp; D2C Store</p>
+                  </div>
+                  <span class="mockup-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             INTERACTIVE 3D STORE UNIVERSE SPHERE + FULL 47 LIVE DIRECTORY
+             ================================================================== -->
+        <div class="universe-panel reveal" id="universe-panel">
+          <div class="universe-toolbar">
+            <div>
+              <span class="eyebrow">Interactive 3D Archive</span>
+              <h3 class="serif-heading">Explore All <span class="lime-text">47 Live Client Stores</span></h3>
+            </div>
+
+            <div class="view-switcher" role="tablist" aria-label="Portfolio view mode">
+              <button type="button" class="view-tab-btn active" data-view="galaxy" role="tab">
+                <i class="fa-solid fa-globe"></i> 3D Store Galaxy
+              </button>
+              <button type="button" class="view-tab-btn" data-view="directory" role="tab">
+                <i class="fa-solid fa-table-cells-large"></i> Full Directory (47)
+              </button>
+            </div>
+          </div>
+
+          <!-- Pane 1: 3D Golden Spiral Universe Sphere -->
+          <div class="view-pane active" id="pane-galaxy">
+            <div class="sphere-stage" id="sphere-stage">
+              <canvas id="product-universe-canvas"></canvas>
+
+              <div class="sphere-tooltip" id="sphere-tooltip">
+                <div class="tt-group" id="tt-group">SHOPIFY STORE</div>
+                <div class="tt-name" id="tt-name">Mediskin Care</div>
+                <div class="tt-meta">
+                  <span class="tt-badge" id="tt-badge">mediskin.care</span>
+                  <span class="tt-action">Inspect →</span>
+                </div>
+              </div>
+
+              <div class="sphere-hint-pill">
+                <span class="live-dot" style="width:7px;height:7px;"></span>
+                Drag 360° &bull; Scroll to Zoom &bull; Click any Card
+              </div>
+
+              <div class="sphere-controls">
+                <button type="button" class="sphere-ctrl-btn" id="ctrl-zoom-in" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+                <button type="button" class="sphere-ctrl-btn" id="ctrl-zoom-out" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+                <button type="button" class="sphere-ctrl-btn active" id="ctrl-auto-rotate" title="Toggle Auto-Rotate"><i class="fa-solid fa-pause"></i></button>
+                <button type="button" class="sphere-ctrl-btn" id="ctrl-reset" title="Reset View"><i class="fa-solid fa-rotate-left"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pane 2: Full Searchable & Filterable Store Directory -->
+          <div class="view-pane" id="pane-directory">
+            <div class="dir-controls">
+              <div class="dir-search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="dir-search-input" class="dir-search-input" placeholder="Search stores by name or niche (e.g. Varnora, Mediskin, Huddo, React)...">
+              </div>
+              <div class="dir-filter-row" id="dir-filter-row"></div>
+            </div>
+
+            <div class="dir-grid" id="dir-grid"></div>
+
+            <div class="dir-show-more-wrap" id="dir-show-more-wrap">
+              <button type="button" class="btn btn-ghost" id="dir-show-more-btn">
+                Load All 47 Live Stores <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         06. ABOUT ME ("TURNING IDEAS INTO IMPACT")
+         ====================================================================== -->
+    <section class="section-block" id="about">
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-photo-box reveal">
+            <div class="about-blob-accent" aria-hidden="true"></div>
+            <div class="about-photo-card tilt-card">
+              <img src="images/generated/umang-about-clean.jpg" alt="Umang Rathod wearing sunglasses portrait" loading="lazy">
+            </div>
+          </div>
+
+          <div class="about-copy reveal reveal-delay-1">
+            <span class="eyebrow">About Me</span>
+            <h2 class="serif-heading">Turning Ideas into <span class="lime-text">Impact</span></h2>
+            <p>I'm Umang Rathod, a passionate Frontend &amp; Shopify Developer from Surat, Gujarat. Currently at <strong>Shopno E-commerce</strong> building high-converting stores with 60+ live launches. I love crafting modern, fast, user-friendly websites that help businesses grow online.</p>
+            <button type="button" class="btn btn-ghost" data-open-modal="career-modal">
+              Know More About Me <i class="fa-solid fa-arrow-right btn-arrow"></i>
+            </button>
+          </div>
+
+          <ul class="about-skills-list reveal reveal-delay-2">
+            <li><i class="fa-brands fa-react"></i> React.js</li>
+            <li><i class="fa-brands fa-shopify"></i> Shopify &amp; Liquid</li>
+            <li><i class="fa-brands fa-js"></i> HTML, CSS, JavaScript</li>
+            <li><i class="fa-brands fa-wordpress"></i> WordPress &amp; Woo</li>
+            <li><i class="fa-solid fa-mobile-screen"></i> Responsive Design</li>
+            <li><i class="fa-solid fa-lightbulb"></i> Problem Solving</li>
+          </ul>
+
+          <div class="quote-card tilt-card reveal reveal-delay-3">
+            <div class="quote-mark">“</div>
+            <p class="quote-text">Let's build something amazing together!”</p>
+            <div class="quote-author">— Umang Rathod</div>
+          </div>
+        </div>
+
+        <!-- Compact Experience & Education Cards -->
+        <div class="experience-strip">
+          <div class="exp-card current reveal">
+            <span class="exp-period">FEB 2025 – PRESENT</span>
+            <h4>Shopify &amp; Web Developer</h4>
+            <div class="exp-org">Shopno E-commerce &bull; 60+ Stores</div>
+          </div>
+          <div class="exp-card reveal reveal-delay-1">
+            <span class="exp-period">APR 2024 – FEB 2025</span>
+            <h4>Web Developer</h4>
+            <div class="exp-org">Gomzi Consulting Service</div>
+          </div>
+          <div class="exp-card reveal reveal-delay-2">
+            <span class="exp-period">2020 – 2023</span>
+            <h4>B.C.A Graduate</h4>
+            <div class="exp-org">Sutex Bank College (VNSGU)</div>
+          </div>
+          <div class="exp-card reveal reveal-delay-3">
+            <span class="exp-period">CERTIFICATIONS</span>
+            <h4>React.js &amp; Shopify Dev</h4>
+            <div class="exp-org">Renotechno &bull; WebozSoft</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         07. CLIENT FEEDBACK ("WHAT CLIENTS SAY")
+         ====================================================================== -->
+    <section class="section-block" id="reviews">
+      <div class="container">
+        <div class="reviews-layout">
+          <div class="reviews-intro reveal">
+            <span class="eyebrow">Client Feedback</span>
+            <h2 class="serif-heading">What Clients <span class="lime-text">Say</span></h2>
+            <p class="section-copy">Trusted by store founders and teams for quality code, speed, and reliable delivery.</p>
+            <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I'd%20love%20to%20discuss%20a%20project!" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              Start a Conversation <i class="fa-solid fa-arrow-right btn-arrow"></i>
+            </a>
+          </div>
+
+          <div class="reviews-grid">
+            <article class="review-card tilt-card reveal reveal-delay-1">
+              <div class="review-head">
+                <div class="review-avatar">MS</div>
+                <div>
+                  <div class="review-name">Fashion Store Founder</div>
+                  <div class="review-loc">Surat &bull; Shopify Store</div>
+                </div>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-quote">“Umang delivered our Shopify storefront ahead of schedule with flawless mobile checkout and payment setup. Conversions jumped within week one!”</p>
+            </article>
+
+            <article class="review-card tilt-card reveal reveal-delay-2">
+              <div class="review-head">
+                <div class="review-avatar">RD</div>
+                <div>
+                  <div class="review-name">IT Project Manager</div>
+                  <div class="review-loc">Gomzi Consulting</div>
+                </div>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-quote">“Exceptional React.js and Liquid developer. His ability to turn brand vision into clean, lightning-fast interfaces is genuinely impressive.”</p>
+            </article>
+
+            <article class="review-card tilt-card reveal reveal-delay-3">
+              <div class="review-head">
+                <div class="review-avatar">SE</div>
+                <div>
+                  <div class="review-name">E-Commerce Director</div>
+                  <div class="review-loc">Shopno E-commerce</div>
+                </div>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-quote">“60+ stores launched speaks for itself. Umang is dependable, sharp on Shopify architecture, and consistently ships high-converting builds.”</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         08. GET IN TOUCH ("LET'S WORK TOGETHER") — HIKER SUNRISE BANNER
+         ====================================================================== -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-banner reveal">
+          <div class="contact-banner-bg" aria-hidden="true"></div>
+          <div class="contact-banner-scrim" aria-hidden="true"></div>
+
+          <div class="contact-banner-inner">
+            <div class="contact-cta-col">
+              <span class="eyebrow">Get In Touch</span>
+              <h2 class="serif-heading">Let's Work <span class="lime-text">Together</span></h2>
+              <p>Have a Shopify store, React app, or redesign in mind? Let's discuss how I can help you launch faster.</p>
+              <div class="contact-buttons">
+                <button type="button" class="btn btn-lime" data-open-modal="contact-modal">
+                  Send Message <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                </button>
+                <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20saw%20your%20portfolio%20and%20want%20to%20hire%20you!" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                  <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-details-col">
+              <button type="button" class="contact-info-row" data-copy="umangrathod1979@gmail.com" title="Click to copy email">
+                <span class="contact-info-icon"><i class="fa-regular fa-envelope"></i></span>
+                <span>
+                  <span class="contact-info-main">umangrathod1979@gmail.com</span>
+                  <span class="contact-info-sub">Click to copy email</span>
+                </span>
+              </button>
+
+              <a href="tel:+916353626531" class="contact-info-row">
+                <span class="contact-info-icon"><i class="fa-solid fa-phone"></i></span>
+                <span>
+                  <span class="contact-info-main">+91 63536 26531</span>
+                  <span class="contact-info-sub">Direct call or WhatsApp</span>
+                </span>
+              </a>
+
+              <div class="contact-info-row">
+                <span class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></span>
+                <span>
+                  <span class="contact-info-main">Surat, Gujarat, India</span>
+                  <span class="contact-info-sub">Bombay Market, 395010</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="contact-tagline-col">
+              <div class="contact-script">Dream. Develop. Grow.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#home" class="brand-mark">
+        <span class="brand-monogram"><span class="u">U</span><span class="r">R</span></span>
+        <span>Umang Rathod</span>
+      </a>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#universe-panel">3D Galaxy</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-right">
+        <span class="footer-copy">&copy; 2026 Umang Rathod</span>
+        <button type="button" class="back-to-top" id="back-to-top" title="Back to top" aria-label="Back to top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 1: STORE / PROJECT QUICK PREVIEW
+       ======================================================================== -->
+  <div class="modal-overlay" id="store-modal" role="dialog" aria-modal="true" aria-labelledby="sm-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <img id="sm-img" src="" alt="" class="modal-preview-img" style="display:none;">
+      <span class="eyebrow" id="sm-tag">SHOPIFY STORE</span>
+      <h3 class="modal-title" id="sm-title">Store Name</h3>
+      <p class="modal-desc" id="sm-desc"></p>
+      <div class="modal-pills" id="sm-pills"></div>
+      <div class="modal-actions">
+        <a href="#" id="sm-visit" target="_blank" rel="noopener noreferrer" class="btn btn-lime">
+          Visit Live Store <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <a href="https://wa.me/916353626531?text=Hi%20Umang,%20I%20want%20a%20similar%20Shopify%20store!" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          <i class="fa-brands fa-whatsapp"></i> Build Similar
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: INTERACTIVE CONTACT / PROJECT INQUIRY FORM
+       ======================================================================== -->
+  <div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <span class="eyebrow">Start a Project</span>
+      <h3 class="modal-title" id="cm-title">Let's Build Something <span class="lime-text">Great</span></h3>
+      <p class="modal-desc">Fill in your project details below — it opens directly in WhatsApp so we can reply right away.</p>
+
+      <form id="contact-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="cf-name">Full Name *</label>
+            <input type="text" id="cf-name" placeholder="Rahul Sharma" required>
+          </div>
+          <div class="form-field">
+            <label for="cf-email">Email Address *</label>
+            <input type="email" id="cf-email" placeholder="you@brand.com" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="cf-service">What do you need?</label>
+          <select id="cf-service">
+            <option>Custom Shopify Store</option>
+            <option>Shopify Redesign / Speed Fix</option>
+            <option>React.js Web Application</option>
+            <option>WordPress / WooCommerce Site</option>
+            <option>Ongoing Maintenance &amp; Support</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="cf-message">Project Details *</label>
+          <textarea id="cf-message" placeholder="Tell me about your brand, goals, and timeline..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-lime" style="width: 100%;">
+          <i class="fa-brands fa-whatsapp"></i> Send via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: FULL CAREER DOSSIER & RESUME
+       ======================================================================== -->
+  <div class="modal-overlay" id="career-modal" role="dialog" aria-modal="true" aria-labelledby="cr-title">
+    <div class="modal-dialog" style="max-width: 620px;">
+      <button type="button" class="modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <span class="eyebrow">Profile Dossier</span>
+      <h3 class="modal-title" id="cr-title">Experience, Skills &amp; <span class="lime-text">Credentials</span></h3>
+
+      <div style="display:flex; flex-direction:column; gap:14px; margin: 18px 0 24px;">
+        <div class="exp-card current">
+          <span class="exp-period">FEB 2025 – PRESENT // ACTIVE</span>
+          <h4>Shopify &amp; Web Developer — Shopno E-commerce</h4>
+          <p class="exp-org" style="margin-top:4px;">Delivered 60+ live Shopify storefronts across fashion, jewellery, skincare, food &amp; lifestyle. Custom Liquid blocks, payment gateways, delivery logistics, and conversion optimization.</p>
+        </div>
+        <div class="exp-card">
+          <span class="exp-period">APR 2024 – FEB 2025</span>
+          <h4>Web Developer — Gomzi Consulting Service</h4>
+          <p class="exp-org" style="margin-top:4px;">Built responsive React.js web portals (FG Group, Gomzi Lifesciences, GCS Consultant), WordPress/WooCommerce sites, DNS/SSL hosting setups, and SEO improvements.</p>
+        </div>
+        <div class="exp-card">
+          <span class="exp-period">2020 – 2023 // EDUCATION</span>
+          <h4>B.C.A — Sutex Bank College (VNSGU, Surat)</h4>
+          <p class="exp-org" style="margin-top:4px;">Certifications: React.js Developer (Renotechno Solution) &bull; Shopify Developer (WebozSoft Solution).</p>
+        </div>
+      </div>
+
+      <div class="modal-pills">
+        <span class="modal-pill">Shopify Liquid 96%</span>
+        <span class="modal-pill">HTML5 &amp; CSS3 95%</span>
+        <span class="modal-pill">JavaScript ES6+ 92%</span>
+        <span class="modal-pill">React.js 90%</span>
+        <span class="modal-pill">WordPress 88%</span>
+        <span class="modal-pill">English / Hindi / Gujarati</span>
+      </div>
+
+      <div class="modal-actions">
+        <a href="resume.pdf" download="Umang_Rathod_Resume.pdf" class="btn btn-lime">
+          <i class="fa-solid fa-file-arrow-down"></i> Download Resume PDF
+        </a>
+        <a href="https://www.linkedin.com/in/umang-rathod-48a07a26b/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          <i class="fa-brands fa-linkedin-in"></i> LinkedIn Profile
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Background Music Player Pill -->
+  <div class="music-dock" id="music-dock" aria-label="Background Music Player">
+    <button type="button" class="music-play-btn" id="music-play-btn" title="Play / Pause Background Music" aria-label="Play or pause background music">
+      <i class="fa-solid fa-play" id="music-play-icon"></i>
+    </button>
+    <div class="music-eq" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="music-meta">
+      <span class="music-title" id="music-title">Deep Cosmos</span>
+      <span class="music-sub" id="music-sub">Universe Sound</span>
+    </div>
+    <div class="music-vol-wrap">
+      <input type="range" class="music-vol-slider" id="music-vol-slider" min="0" max="1" step="0.05" value="0.45" aria-label="Music volume">
+    </div>
+    <button type="button" class="music-next-btn" id="music-next-btn" title="Next Track" aria-label="Switch background music track">
+      <i class="fa-solid fa-forward-step"></i>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast-notify" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/audio.js" defer></script>
+  <script src="js/stores-data.js" defer></script>
+  <script src="js/portfolio-3d.js" defer></script>
 </body>
 </html>

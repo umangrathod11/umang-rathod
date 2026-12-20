@@ -12,6 +12,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initContactForm();
     initScrollAndRocket();
     initMetricsCounter();
+    init3DTiltAndSpotlight();
+    initScrollReveal();
+    initMagneticButtons();
+    initCodeCopyButtons();
+    initCustomCursor();
+    initAudioControls();
 });
 
 /* ==========================================================================
@@ -334,3 +340,213 @@ function showToast(msg) {
         setTimeout(() => toast.remove(), 300);
     }, 2800);
 }
+
+/* ==========================================================================
+   9. 3D TILT & MOUSE SPOTLIGHT ENGINE
+   ========================================================================== */
+function init3DTiltAndSpotlight() {
+    // Only run high-fidelity 3D tilt on devices with hover capability
+    if (window.matchMedia('(hover: none)').matches) return;
+
+    const cards = document.querySelectorAll('.store-card, .bento-card, .service-card, .stat-card, .workbench-card, .contact-card');
+
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Set spotlight CSS variables
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+
+            // Calculate subtle tilt angle (max 6 degrees)
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -5;
+            const rotateY = ((x - centerX) / centerX) * 5;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+    });
+}
+
+/* ==========================================================================
+   10. SCROLL REVEAL & STAGGER OBSERVER
+   ========================================================================== */
+function initScrollReveal() {
+    const revealElements = document.querySelectorAll(
+        '.section-header, .bento-card, .store-card, .service-card, .timeline-item, .workbench-card, .contact-card, .skill-tag, .stat-card'
+    );
+
+    revealElements.forEach((el, index) => {
+        el.classList.add('reveal-on-scroll');
+        // Add subtle staggered delays for grids
+        const delayClass = `reveal-delay-${(index % 4) + 1}`;
+        el.classList.add(delayClass);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(el => observer.observe(el));
+}
+
+/* ==========================================================================
+   11. MAGNETIC BUTTONS PHYSICS
+   ========================================================================== */
+function initMagneticButtons() {
+    if (window.matchMedia('(hover: none)').matches) return;
+
+    const magneticTargets = document.querySelectorAll('.btn-hero-primary, .sidebar-wa-btn, .sidebar-resume-btn, .social-orb, .portfolio-filter-btn');
+
+    magneticTargets.forEach(btn => {
+        btn.classList.add('magnetic-item');
+
+        btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - (rect.left + rect.width / 2);
+            const y = e.clientY - (rect.top + rect.height / 2);
+
+            btn.style.transform = `translate(${x * 0.28}px, ${y * 0.28}px)`;
+        });
+
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate(0px, 0px)';
+        });
+    });
+}
+
+/* ==========================================================================
+   12. CODE WORKBENCH ONE-CLICK COPY
+   ========================================================================== */
+function initCodeCopyButtons() {
+    const workbenchCards = document.querySelectorAll('.workbench-tab-content');
+
+    workbenchCards.forEach(tab => {
+        const pre = tab.querySelector('pre');
+        const header = tab.querySelector('.code-header') || tab;
+
+        if (pre && !tab.querySelector('.workbench-copy-btn')) {
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'workbench-copy-btn';
+            copyBtn.innerHTML = '<i class="fa fa-copy"></i> Copy Snippet';
+
+            copyBtn.addEventListener('click', async () => {
+                const code = pre.textContent || '';
+                try {
+                    await navigator.clipboard.writeText(code);
+                    copyBtn.innerHTML = '<i class="fa fa-check"></i> Copied!';
+                    copyBtn.classList.add('copied');
+                    showToast('Snippet copied to clipboard!');
+                    setTimeout(() => {
+                        copyBtn.innerHTML = '<i class="fa fa-copy"></i> Copy Snippet';
+                        copyBtn.classList.remove('copied');
+                    }, 2200);
+                } catch (err) {
+                    showToast('Press Ctrl+C to copy snippet');
+                }
+            });
+
+            if (header.querySelector('.code-title')) {
+                header.appendChild(copyBtn);
+            } else {
+                tab.insertBefore(copyBtn, pre);
+            }
+        }
+    });
+}
+
+/* ==========================================================================
+   13. COSMIC CURSOR GLOW FOLLOWER (DESKTOP)
+   ========================================================================== */
+function initCustomCursor() {
+    if (window.matchMedia('(hover: none)').matches) return;
+
+    let cursorGlow = document.querySelector('.cosmic-cursor-glow');
+    if (!cursorGlow) {
+        cursorGlow = document.createElement('div');
+        cursorGlow.className = 'cosmic-cursor-glow';
+        document.body.appendChild(cursorGlow);
+    }
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let currentX = mouseX;
+    let currentY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
+
+    function renderCursor() {
+        // Smooth lerp follow
+        currentX += (mouseX - currentX) * 0.18;
+        currentY += (mouseY - currentY) * 0.18;
+
+        cursorGlow.style.left = `${currentX}px`;
+        cursorGlow.style.top = `${currentY}px`;
+
+        requestAnimationFrame(renderCursor);
+    }
+    requestAnimationFrame(renderCursor);
+
+    // Enlarge cursor over interactive targets
+    const interactives = document.querySelectorAll('a, button, input, .store-card, .bento-card, .service-card');
+    interactives.forEach(item => {
+        item.addEventListener('mouseenter', () => cursorGlow.classList.add('hovered'));
+        item.addEventListener('mouseleave', () => cursorGlow.classList.remove('hovered'));
+    });
+}
+
+/* ==========================================================================
+   14. AUDIO ENGINE INTEGRATION
+   ========================================================================== */
+function initAudioControls() {
+    const audioBtn = document.getElementById('audio-toggle-btn');
+    const audioIcon = document.getElementById('audio-icon');
+    const audioText = document.getElementById('audio-text');
+
+    if (audioBtn && window.cosmicAudio) {
+        audioBtn.addEventListener('click', () => {
+            const isPlaying = window.cosmicAudio.toggle();
+            if (isPlaying) {
+                audioBtn.classList.add('active');
+                if (audioIcon) audioIcon.className = 'fa fa-volume-up';
+                if (audioText) audioText.textContent = 'Cosmic Audio: On';
+                showToast('Cosmic space ambience & SFX active');
+            } else {
+                audioBtn.classList.remove('active');
+                if (audioIcon) audioIcon.className = 'fa fa-volume-mute';
+                if (audioText) audioText.textContent = 'Cosmic Audio: Off';
+                showToast('Cosmic audio muted');
+            }
+        });
+    }
+
+    // Attach gentle sound effects to key actions
+    const clickables = document.querySelectorAll('.sidebar-nav-link, .portfolio-filter-btn, .timeline-tab-btn, .workbench-tab-btn');
+    clickables.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (window.cosmicAudio && window.cosmicAudio.isEnabled) {
+                window.cosmicAudio.playClick();
+            }
+        });
+    });
+}
+
+
